@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render } from 'astro:content';
+import { photoSrc } from '../../lib/photo.js';
+import { services } from '../../data/services.js';
+import { typeLabels } from '../../lib/projects.js';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const relatedServices = services.filter((s) => d.services.includes(s.slug));
+---
+<Layout
+  title={`${d.title}, ${d.location} | Site Consultant Enterprises`}
+  description={d.summary}
+  image={photoSrc(d.photo)}
+>
+  <article>
+    <header class="head on-dark">
+      <div class="head__bg" aria-hidden="true">
+        <img src={photoSrc(d.photo)} width="1280" height="720" decoding="async" alt="" />
+      </div>
+      <div class="container head__inner">
+        <p class="crumb"><a href="/projects">All projects</a></p>
+        <h1>{d.title}</h1>
+        <p class="summary">{d.summary}</p>
+      </div>
+    </header>
+
+    <div class="container photo">
+      <div class="photo-frame photo-frame--gold">
+        <img src={photoSrc(d.photo)} width="1280" height="720" decoding="async" fetchpriority="high" alt={`${d.title}, ${d.location}`} />
+      </div>
+    </div>
+
+    <div class="container body">
+      <dl class="facts spec-ledger">
+        <div><dt>Location</dt><dd>{d.location}</dd></div>
+        <div><dt>Type</dt><dd>{typeLabels[d.type]}</dd></div>
+        <div><dt>Delivery</dt><dd>{d.delivery}</dd></div>
+        <div><dt>Timeline</dt><dd>{d.timeline}</dd></div>
+        {d.client && <div><dt>Client</dt><dd>{d.client}</dd></div>}
+        {d.showValue && d.value && <div><dt>Contract value</dt><dd>{d.value}</dd></div>}
+      </dl>
+
+      <div class="prose">
+        <Content />
+
+        {d.milestones.length > 0 && (
+          <>
+            <h2>Project timeline</h2>
+            <ul class="timeline">
+              {d.milestones.map((m) => (
+                <li>
+                  <strong>{m.period}</strong>
+                  <span>{m.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {d.scopeItems.length > 0 && (
+          <>
+            <h2>Scope of work</h2>
+            <ul>
+              {d.scopeItems.map((item) => <li>{item}</li>)}
+            </ul>
+          </>
+        )}
+
+        {relatedServices.length > 0 && (
+          <>
+            <h2>Services used on this project</h2>
+            <ul>
+              {relatedServices.map((s) => <li><a href={`/services#${s.slug}`}>{s.title}</a></li>)}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+
+    {d.gallery.length > 0 && (
+      <section class="gallery container" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Project photographs</h2>
+        <div class="gallery__grid">
+          {d.gallery.map((item, idx) => (
+            <figure>
+              <div class:list={['photo-frame', idx % 2 === 0 ? 'photo-frame--gold' : 'photo-frame--sky']}>
+                <img src={item.src} width="1280" height="720" loading="lazy" decoding="async" alt={item.caption} />
+              </div>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <CtaBand title="Planning something similar?" text="Tell us about your project and we will reply with questions or a quotation." />
+</Layout>
+
+<style>
+  .head {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink);
+    color: #fff;
+    padding-block: var(--space-7) var(--space-6);
+    margin-bottom: var(--space-6);
+    border-top: 3px solid var(--color-sky);
+    border-bottom: 5px solid var(--color-yellow);
+  }
+  .head__bg { position: absolute; inset: 0; }
+  .head__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
+  .head__bg::after { content: ''; position: absolute; inset: 0; background: rgba(14, 27, 61, 0.75); }
+  .head__inner { position: relative; z-index: 1; }
+  .crumb { margin-bottom: var(--space-4); font-weight: 600; }
+  .crumb a { color: var(--color-yellow); text-decoration-color: var(--color-yellow); }
+  h1 { font-size: var(--step-4); max-width: 22ch; color: #fff; }
+  .summary { font-size: var(--step-1); max-width: 40rem; margin: 0; color: #EEF1F5; }
+  .photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .body { display: grid; gap: var(--space-6); padding-block: var(--space-6) var(--space-7); align-items: start; }
+  .facts { margin: 0; display: grid; }
+  .facts > div { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line); }
+  .facts > div:last-child { border-bottom: 0; }
+  .facts dt { color: var(--color-steel); font-weight: 600; font-size: var(--step--1); }
+  .facts dd { margin: var(--space-1) 0 0; }
+  .prose h2 { font-size: var(--step-2); margin-top: var(--space-6); }
+  .prose :global(p) { max-width: 60ch; }
+  .prose ul { padding-left: 1.2rem; }
+  .prose li { margin-bottom: var(--space-1); }
+
+  .timeline { list-style: none; padding-left: 0; margin: 0 0 var(--space-4); border-left: 3px solid var(--color-blue); }
+  .timeline li { padding: var(--space-2) 0 var(--space-3) var(--space-4); display: grid; gap: var(--space-1); }
+  .timeline strong { color: var(--color-ink); }
+  .timeline span { color: var(--color-steel); max-width: 55ch; }
+
+  .gallery { padding-bottom: var(--space-8); border-top: 1px solid var(--color-line); padding-top: var(--space-7); }
+  .gallery h2 { font-size: var(--step-2); margin-bottom: var(--space-5); }
+  .gallery__grid { display: grid; gap: var(--space-5); }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .gallery figcaption { margin-top: var(--space-2); font-size: var(--step--1); color: var(--color-steel); }
+  @media (min-width: 48rem) { .gallery__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 56rem) { .body { grid-template-columns: 1fr 2fr; gap: var(--space-8); } }
+</style>

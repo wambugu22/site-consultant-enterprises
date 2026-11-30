@@ -1,0 +1,332 @@
+﻿---
+import Layout from '../layouts/BaseLayout.astro';
+import HowWeDeliver from '../components/HowWeDeliver.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { photoWebp, photoSrcSet } from '../lib/photo.js';
+import { sortProjects, yearLabel } from '../lib/projects.js';
+import { site } from '../data/site.js';
+
+const projects = sortProjects(await getCollection('projects'));
+const yearsInOperation = new Date().getFullYear() - 2022;
+const [lead, ...others] = projects;
+
+const capabilities = [
+  {
+    name: 'Residential and commercial buildings',
+    text: 'Reinforced concrete and masonry units, offices and school blocks built from approved drawings.',
+    href: '/services#building-construction',
+    accent: 'gold',
+  },
+  {
+    name: 'Steel-framed warehouses',
+    text: 'Industrial storage buildings from earthworks and foundations to roof trusses, cladding and electrical fit-out.',
+    href: '/services#warehouses-industrial',
+    accent: 'sky',
+  },
+  {
+    name: 'Design and build',
+    text: 'One contract covering design and construction, giving you a single team answering for cost, programme and quality.',
+    href: '/services#design-and-build',
+    accent: 'blue',
+  },
+  {
+    name: 'Civil and external works',
+    text: 'Boundary walling, gate houses, paved parking yards, stormwater drainage and site grading.',
+    href: '/services#external-works',
+    accent: 'amber',
+  },
+];
+---
+<Layout
+  title="Building and civil works contractor in Thika | Site Consultant Enterprises"
+  description="Site Consultant Enterprises Limited is a National Construction Authority Category NCA8 building and civil works contractor in Thika, Kiambu County, Kenya."
+  includeSchema={true}
+>
+  <section class="hero on-dark" id="hero" aria-labelledby="hero-title" data-done="false">
+    <div class="hero__sticky drafting-grid" id="hero-stage">
+      <div class="hero__photo" aria-hidden="true">
+        <img src={photoWebp('muthaiga-north-01')} srcset={photoSrcSet('muthaiga-north-01')} sizes="100vw" width="1280" height="720" fetchpriority="high" alt="" decoding="async" />
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1 id="hero-title" aria-label="No loose screws here!">
+            <span aria-hidden="true">No l<span class="bolt-o" id="hero-bolt"><svg class="bolt-o__shape" viewBox="0 0 24 34" preserveAspectRatio="none" focusable="false"><path fill="#D5DCE6" d="M1 0h22v8H1z" /><path fill="#F2B705" d="M0 8h24v3H0z" /><path fill="#8C97A8" d="M5 11h14v22H5z" /><path class="thread" d="M5 16h14M5 21h14M5 26h14M5 30h14" /></svg><span class="static-hook"><svg viewBox="0 0 44 110" focusable="false"><rect x="0" y="0" width="44" height="50" fill="#F2B705" /><rect x="0" y="19" width="44" height="11" fill="#0E1B3D" /><circle cx="22" cy="24.5" r="4" fill="#D5DCE6" /><rect x="18" y="50" width="8" height="14" fill="#D5DCE6" /><path d="M22 64a16 16 0 1 1-11.3 27.3" fill="none" stroke="#D5DCE6" stroke-width="8" /></svg></span></span>ose <span class="hero__accent">screws here!</span></span>
+          </h1>
+          <p class="hero__lead">Building and civil works contractor in Thika, Kiambu County. We supervise every job closely, so the work is right when we hand it over.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="/contact">Request a quote</a>
+            <a class="button button--secondary" href="/projects">See our projects</a>
+          </div>
+        </div>
+
+        <figure class="hero__plate" aria-hidden="true">
+          <div class="plate-main photo-frame photo-frame--sky">
+            <img src={photoWebp('muthaiga-north-01')} srcset={photoSrcSet('muthaiga-north-01')} sizes="(min-width: 56.25rem) 36vw, 10vw" width="1280" height="720" loading="lazy" alt="" decoding="async" />
+          </div>
+          <div class="plate-inset photo-frame photo-frame--gold tilt-left">
+            <img src={photoWebp('njiru-warehouse-01')} srcset={photoSrcSet('njiru-warehouse-01')} sizes="(min-width: 56.25rem) 20vw, 10vw" width="1280" height="720" loading="lazy" alt="" decoding="async" />
+          </div>
+          <figcaption class="plate-bar">
+            <span>Thika &amp; Nairobi</span>
+            <span>Category NCA8</span>
+            <span>Prime Contractor</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="hero__caption container">Residential units, Muthaiga North, Nairobi. Handed over July 2023.</p>
+    </div>
+  </section>
+
+  <section class="statement-band">
+    <div class="statement-band__bg" aria-hidden="true">
+      <img src="/assets/services/building-construction.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+    </div>
+    <div class="statement container">
+      <div class="statement__lead">
+        <h2>We build homes, warehouses and site works, and we answer for all of it.</h2>
+        <p>Site Consultant Enterprises Limited is a building and civil works contractor in Thika. We work as prime contractor for private developers, industrial clients and public institutions, and we take full responsibility for planning, supervision, subcontractors, quality, safety and handover.</p>
+        <p><a href="/services">Explore all six services</a></p>
+      </div>
+      <div class="capabilities spec-ledger">
+        {capabilities.map((cap, idx) => (
+          <div class={`cap-item cap-item--${cap.accent}`}>
+            <span class="cap-ico" aria-hidden="true">
+              {idx === 0 && <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z" /></svg>}
+              {idx === 1 && <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 21V7L12 3 2 7v14h5v-9h10v9h5zm-11-2H9v2h2v-2zm4 0h-2v2h2v-2z" /></svg>}
+              {idx === 2 && <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" /></svg>}
+              {idx === 3 && <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18h16v2H4v-2zm0-5h7v3H4v-3zm9 0h7v3h-7v-3zM4 8h11v3H4V8zm13 0h3v3h-3V8z" /></svg>}
+            </span>
+            <h3><a href={cap.href}>{cap.name}</a></h3>
+            <p>{cap.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="specs" aria-label="Company at a glance">
+    <div class="container">
+      <dl>
+        <div class="spec-highlight"><dt>Building Works Contractor, valid until July 2028</dt><dd>NCA8</dd></div>
+        <div><dt>Years in operation</dt><dd>{yearsInOperation}+</dd></div>
+        <div><dt>Major projects as prime contractor</dt><dd>{projects.length}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="featured container" aria-labelledby="featured-title">
+    <div class="featured__head">
+      <h2 id="featured-title">Recent projects</h2>
+      <a href="/projects">All projects</a>
+    </div>
+    <div class="featured__grid">
+      <article class="lead-project">
+        <a href={`/projects/${lead.id}`} class="media photo-frame photo-frame--gold"><img src={photoWebp(lead.data.photo)} srcset={photoSrcSet(lead.data.photo)} sizes="(min-width: 56rem) 55vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt={lead.data.title} /></a>
+        <h3><a href={`/projects/${lead.id}`}>{lead.data.title}</a></h3>
+        <p class="meta">{lead.data.location} &middot; {yearLabel(lead.data)}</p>
+        <p>{lead.data.summary}</p>
+      </article>
+      <div class="side-projects">
+        {others.map((p, idx) => (
+          <article>
+            <a href={`/projects/${p.id}`} class:list={['media', 'photo-frame', idx % 2 === 0 ? 'photo-frame--sky' : 'photo-frame--amber']}><img src={photoWebp(p.data.photo)} srcset={photoSrcSet(p.data.photo)} sizes="(min-width: 56rem) 192px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt={p.data.title} /></a>
+            <div>
+              <h3><a href={`/projects/${p.id}`}>{p.data.title}</a></h3>
+              <p class="meta">{p.data.location} &middot; {yearLabel(p.data)}</p>
+              <p>{p.data.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <HowWeDeliver />
+
+  <section class="compliance container" aria-labelledby="compliance-title">
+    <h2 id="compliance-title">Registered and cleared to work</h2>
+    <div class="compliance__box spec-ledger">
+      <p class="compliance__lead">{site.complianceStatement}</p>
+      <p>We hold the statutory registrations needed to bid for public and private contracts in Kenya. Our commitments on every site are quality built to approved drawings, safe working practices, realistic programmes and honest dealings with clients and subcontractors.</p>
+      <p class="compliance__link"><a href="/compliance">Read about our compliance</a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  /* ---------- Hero: high-contrast Survey Ink stage ---------- */
+  .hero { position: relative; background: var(--color-ink); color: #fff; }
+  .hero__sticky { position: relative; min-height: min(88svh, 46rem); display: grid; align-items: center; overflow: hidden; padding-block: var(--space-8); background-color: var(--color-ink); }
+  .hero__photo { position: absolute; inset: 0; }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__photo::after { content: ''; position: absolute; inset: 0; background: rgba(14, 27, 61, 0.68); }
+  .hero__grid { position: relative; z-index: 1; display: grid; gap: var(--space-6); align-items: center; }
+  .hero__content { position: relative; z-index: 1; }
+  .hero__plate { display: none; margin: 0; }
+  .hero h1 { max-width: 11ch; margin-bottom: var(--space-5); font-size: clamp(2.85rem, 1.2rem + 8vw, 5.25rem); line-height: 1.06; }
+  .hero__accent { text-decoration: underline; text-decoration-color: var(--color-yellow); text-decoration-thickness: 5px; text-underline-offset: 0.14em; }
+  .hero__lead { font-size: var(--step-1); max-width: 34rem; color: #EEF1F5; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .hero__caption { position: absolute; z-index: 1; left: 0; right: 0; bottom: var(--space-4); margin: 0 auto; font-size: var(--step--1); color: #EEF1F5; }
+
+  .bolt-o { position: relative; display: inline-block; width: 0.62em; height: 0.6em; vertical-align: -0.02em; margin-inline: 0.03em; }
+  .bolt-o__shape { width: 100%; height: 100%; }
+  .bolt-o__shape .thread { fill: none; stroke: #5B6676; stroke-width: 1.4; }
+  .static-hook { position: absolute; left: 50%; bottom: calc(100% + 0.15em); width: 0.54em; transform: translateX(-50%); }
+  .static-hook svg { width: 100%; height: auto; }
+  .static-hook::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 3px; height: 50vh; background: #8C97A8; transform: translateX(-50%); }
+  :global(.hero__canvas) { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+
+  /* Hero scroll sequence: desktop only, when motion is welcome and script is running. */
+  @media (min-width: 56.25rem) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero { height: calc(100svh - var(--header-h) + 150svh); }
+    :global(.js) .hero__sticky { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); min-height: 0; padding-block: 0; }
+    :global(.js) .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-7); }
+    :global(.js) .hero__photo { opacity: clamp(0.24, calc(0.24 + var(--p, 0) * 1.1), 1); }
+    :global(.js) .hero__content { opacity: clamp(0, calc(1 - (var(--p, 0) - 0.3) * 4), 1); }
+    :global(.js) .hero__plate {
+      display: grid; gap: var(--space-3); position: relative;
+      opacity: clamp(0, calc(1 - (var(--p, 0) - 0.15) * 4), 1);
+    }
+    :global(.js) .plate-main { border-color: rgba(255, 255, 255, 0.25); background: #162652; }
+    :global(.js) .plate-main img { aspect-ratio: 16 / 10; }
+    :global(.js) .plate-inset {
+      width: 54%; margin-top: -4.25rem; margin-left: auto; margin-right: var(--space-4);
+      position: relative; z-index: 1; background: #0E1B3D; border-color: var(--color-yellow);
+    }
+    :global(.js) .plate-inset img { aspect-ratio: 16 / 10; }
+    :global(.js) .plate-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4);
+      padding-top: var(--space-2); border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: var(--font-tech); font-size: var(--step--1); color: #EEF1F5;
+    }
+    :global(.js) .hero__caption { opacity: clamp(0, calc((var(--p, 0) - 0.8) * 5), 1); }
+    :global(.js) .hero[data-done='true'] .hero__content,
+    :global(.js) .hero[data-done='true'] .hero__plate { visibility: hidden; }
+    /* Once the 3D/2D scene is drawing, hide the static stand-ins but keep their space. */
+    :global(.js) .hero.is-3d .bolt-o__shape, :global(.js) .hero.is-3d .static-hook { visibility: hidden; }
+  }
+
+  /* ---------- Statement & Capability Matrix ---------- */
+  .statement-band { position: relative; overflow: hidden; }
+  .statement-band__bg { position: absolute; inset: 0; pointer-events: none; }
+  .statement-band__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.05; }
+  .statement { position: relative; z-index: 1; display: grid; gap: var(--space-6); padding-block: var(--space-8); align-items: start; }
+  .statement__lead h2 { margin-bottom: var(--space-4); }
+  .capabilities { display: grid; grid-template-columns: 1fr; }
+  .cap-item { padding: var(--space-5); border-bottom: 1px solid var(--color-line); border-left: 5px solid var(--color-blue); }
+  .cap-item--gold { border-left-color: var(--color-yellow); }
+  .cap-item--sky { border-left-color: var(--color-sky); }
+  .cap-item--amber { border-left-color: var(--color-amber); }
+  .cap-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; margin-bottom: var(--space-3);
+    background: var(--color-ice); color: var(--color-ink); border-radius: 2px;
+  }
+  .cap-item--gold .cap-ico { background: #FEF6DB; }
+  .cap-item--sky .cap-ico { background: #E3F1FF; color: #0058B8; }
+  .cap-item--amber .cap-ico { background: #FDF0DA; }
+  .cap-item:last-child { border-bottom: 0; }
+  .cap-item h3 { margin-bottom: var(--space-2); }
+  .cap-item h3 a { text-decoration: none; }
+  .cap-item h3 a:hover { text-decoration: underline; text-decoration-color: var(--color-blue); }
+  .cap-item p { margin: 0; color: var(--color-steel); }
+  @media (min-width: 40rem) {
+    .capabilities { grid-template-columns: 1fr 1fr; }
+    .cap-item { border-bottom: 1px solid var(--color-line); border-right: 1px solid var(--color-line); }
+    .cap-item:nth-child(2n) { border-right: 0; }
+    .cap-item:nth-last-child(-n+2) { border-bottom: 0; }
+  }
+  @media (min-width: 60rem) { .statement { grid-template-columns: 1fr 1.25fr; gap: var(--space-8); } }
+
+  /* ---------- Specs strip ---------- */
+  .specs { background: var(--color-surface); border-block: 1px solid var(--color-line); }
+  .specs dl { display: grid; margin: 0; }
+  .specs dl > div { padding: var(--space-5) 0; border-bottom: 1px solid var(--color-line); display: flex; flex-direction: column-reverse; }
+  .specs dl > div:last-child { border-bottom: 0; }
+  .specs dd { margin: 0; font-family: var(--font-tech); font-weight: 700; font-size: var(--step-4); line-height: 1.05; color: var(--color-ink); }
+  .specs dt { color: var(--color-steel); max-width: 22rem; margin-top: var(--space-2); }
+  @media (min-width: 48rem) {
+    .specs dl { grid-template-columns: repeat(3, 1fr); }
+    .specs dl > div { border-bottom: 0; border-left: 1px solid var(--color-line); border-top: 3px solid var(--color-blue); padding: var(--space-6) var(--space-5); }
+    .specs dl > div:first-child { border-left: 0; border-top-color: var(--color-yellow); padding-left: 0; }
+  }
+
+  /* ---------- Featured projects ---------- */
+  .featured { padding-block: var(--space-8); }
+  .featured__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+  .featured__head h2 { margin: 0; }
+  .featured__grid { display: grid; gap: var(--space-6); }
+  .media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .featured h3 { margin: var(--space-3) 0 var(--space-1); }
+  .featured h3 a { text-decoration: none; }
+  .featured h3 a:hover { text-decoration: underline; text-decoration-color: var(--color-blue); }
+  .meta { color: var(--color-steel); font-weight: 600; margin-bottom: var(--space-2); }
+  .lead-project h3 { font-size: var(--step-2); }
+  .side-projects { display: grid; gap: var(--space-5); align-content: start; }
+  .side-projects article { display: grid; gap: var(--space-3); }
+  @media (min-width: 56rem) {
+    .featured__grid { grid-template-columns: 1.35fr 1fr; gap: var(--space-7); }
+    .side-projects article { grid-template-columns: 12rem 1fr; gap: var(--space-4); align-items: start; }
+    .side-projects .media img { aspect-ratio: 4 / 3; }
+    .side-projects h3 { margin-top: 0; }
+  }
+
+  /* ---------- Compliance ---------- */
+  .compliance { display: grid; gap: var(--space-5); padding-block: var(--space-8); align-items: start; }
+  .compliance h2 { margin: 0; }
+  .compliance__box { padding: var(--space-6); border-left: 4px solid var(--color-blue); }
+  .compliance__lead { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
+  .compliance__link { margin-bottom: 0; }
+  @media (min-width: 56rem) { .compliance { grid-template-columns: 1fr 1.3fr; gap: var(--space-8); } }
+</style>
+
+<script>
+  const hero = document.getElementById('hero')!;
+  const stage = document.getElementById('hero-stage')!;
+  const bolt = document.getElementById('hero-bolt')!;
+  const motionOk = window.matchMedia('(min-width: 56.25rem) and (prefers-reduced-motion: no-preference)');
+  let progress = 0;
+
+  function update() {
+    const top = parseFloat(getComputedStyle(stage).top) || 0;
+    const range = hero.offsetHeight - stage.offsetHeight;
+    progress = range > 0 ? Math.min(1, Math.max(0, (top - hero.getBoundingClientRect().top) / range)) : 0;
+    hero.style.setProperty('--p', progress.toFixed(3));
+    hero.dataset.done = String(progress > 0.75);
+  }
+
+  if (motionOk.matches) {
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    // The page is usable first. Load the crane scene on first interaction or after initial TTI settle.
+    let started = false;
+    const load = () => {
+      if (started) return;
+      started = true;
+      import('../scripts/hero-scene.js')
+        .then((m) => m.startHeroScene({
+          stage, bolt,
+          getProgress: () => progress,
+          onReady: () => hero.classList.add('is-3d'),
+        }))
+        .catch(() => { /* The static composition stays in place. */ });
+    };
+    const schedule = () => {
+      const timer = setTimeout(load, 3200);
+      const trigger = () => { clearTimeout(timer); load(); };
+      window.addEventListener('scroll', trigger, { once: true, passive: true });
+      window.addEventListener('pointermove', trigger, { once: true, passive: true });
+      window.addEventListener('keydown', trigger, { once: true, passive: true });
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  }
+</script>

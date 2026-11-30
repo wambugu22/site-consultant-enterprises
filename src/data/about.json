@@ -1,0 +1,64 @@
+{
+  "director": {
+    "name": "Kellen N. Nyambura Irungu",
+    "role": "Director",
+    "text": "Oversees contracts, procurement, finance and client relations."
+  },
+  "team": [
+    {
+      "name": "Felix Okeyo Orwa",
+      "role": "Site agent and project manager",
+      "photo": "/assets/about/team-felix.jpg",
+      "alt": "Architectural construction plans, measuring tape and fasteners prepared for contract and design review.",
+      "text": [
+        "BSc Civil Engineering (First Class Honours), Jomo Kenyatta University of Agriculture and Technology. MSc Management and Organizational Development, USIU-Africa.",
+        "Background in civil works for high-voltage transmission lines and substations, access roads and pavement works. Experience in design review, construction supervision, quality control and safety compliance."
+      ]
+    },
+    {
+      "name": "Fredrick Waweru Wacera",
+      "role": "Site foreman",
+      "photo": "/assets/about/team-fredrick.jpg",
+      "alt": "Site crew wearing hard hats and high-visibility vests finishing a reinforced concrete slab.",
+      "text": [
+        "Diploma in Civil Engineering and a certificate in AutoCAD.",
+        "Experience supervising building and road construction, including steel fixing, formwork, concreting, drainage and subcontractors, and reading architectural and structural drawings."
+      ]
+    },
+    {
+      "name": "Wycliffe Mwaka Jumba",
+      "role": "Surveyor",
+      "photo": "/assets/about/team-wycliffe.jpg",
+      "alt": "An optical total station surveying instrument set up on an active construction site.",
+      "text": [
+        "B.Tech Surveying Technology, Technical University of Kenya. Diploma in Land Surveying. Technician Member, Institution of Surveyors of Kenya.",
+        "Over 10 years of engineering survey experience in roadworks, airstrip and runway construction, setting out, earthworks computation and as-built surveys, using GNSS, total stations and Civil 3D."
+      ]
+    }
+  ],
+  "plantGallery": [
+    {
+      "src": "/assets/about/plant-excavator.jpg",
+      "alt": "Hydraulic excavator bucket and boom operating on an earthworks site.",
+      "caption": "Excavation and site clearance plant"
+    },
+    {
+      "src": "/assets/about/plant-roller.jpg",
+      "alt": "Heavy three-drum steel road roller used for subgrade and sub-base compaction.",
+      "caption": "Earthmoving and compaction rollers"
+    },
+    {
+      "src": "/assets/about/plant-surveying.jpg",
+      "alt": "Total station on a tripod overlooking earthworks at a residential construction site.",
+      "caption": "In-house GNSS and total station surveying"
+    }
+  ],
+  "plant": [
+    { "name": "Earthmoving", "items": "Excavators, bulldozers and wheel loaders" },
+    { "name": "Haulage", "items": "Tippers and low loaders" },
+    { "name": "Compaction and grading", "items": "Single-drum and pneumatic rollers, motor graders and water bowsers" },
+    { "name": "Concrete", "items": "Concrete mixers and vibrators" },
+    { "name": "Light transport", "items": "Pick-ups" },
+    { "name": "Surveying", "items": "GNSS receivers, total stations and digital levels, used by our in-house surveyor" }
+  ]
+}

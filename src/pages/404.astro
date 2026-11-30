@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Layout
+  title="Page not found | Site Consultant Enterprises Limited"
+  description="The page you requested could not be found. Return to the Site Consultant Enterprises Limited homepage or explore our services and projects."
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <PageHeader
+    title="Page not found"
+    intro="The page you asked for is not here, or it may have moved."
+    image="/assets/about/company-site.jpg"
+  />
+  <div class="container wrap">
+    <p>Try one of these pages instead:</p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/about">About us</a></li>
+      <li><a href="/compliance">Compliance</a></li>
+      <li><a href="/contact">Contact and request a quote</a></li>
+    </ul>
+  </div>
+</Layout>
+
+<style>
+  .wrap { padding-block: var(--space-7) var(--space-9); }
+  ul { padding-left: 1.2rem; display: grid; gap: var(--space-2); }
+</style>

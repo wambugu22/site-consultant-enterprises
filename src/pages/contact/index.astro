@@ -1,0 +1,381 @@
+---
+import Layout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import FormField from '../../components/FormField.astro';
+import { site } from '../../data/site.js';
+
+const projectTypes = ['Warehouse', 'Residential', 'Commercial', 'Renovation', 'External works', 'Other'];
+const timelines = ['Within 1 month', '1 to 3 months', '3 to 6 months', '6 to 12 months', 'More than 12 months', 'Not sure yet'];
+const budgets = ['Under KES 5 million', 'KES 5 to 15 million', 'KES 15 to 30 million', 'KES 30 to 60 million', 'Over KES 60 million', 'Prefer not to say'];
+const showDevNotice = import.meta.env.DEV && !site.whatsappConfirmed;
+---
+<Layout
+  title="Contact and request a quote | Site Consultant Enterprises"
+  description="Call, message or send us your building drawings and project details to request a quote. Site Consultant Enterprises Limited, Kigio Plaza, Thika."
+  includeSchema={true}
+>
+  <PageHeader
+    title="Contact us and request a quote"
+    intro="Tell us what you want to build and where. We will reply by phone or email."
+    image="/assets/projects/muthaiga-north-01-1280.webp"
+  />
+
+  {showDevNotice && (
+    <div class="container"><p class="dev-notice" role="note">Development only: the WhatsApp number is still the placeholder {site.whatsappNumber}. Set it in src/data/site.js. This notice does not appear on the live site.</p></div>
+  )}
+
+  <div class="container layout">
+    <aside class="details spec-ledger" aria-labelledby="details-title">
+      <h2 id="details-title">Talk to us</h2>
+      <dl>
+        <div>
+          <dt>Phone</dt>
+          <dd>
+            <a class="contact-item" href={site.phoneHref}>
+              <span class="c-ico c-ico--sky" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg></span>
+              <span>{site.phone}</span>
+            </a>
+          </dd>
+        </div>
+        <!-- OPEN ITEM: WhatsApp number is a placeholder until the client confirms it. See src/data/site.js. -->
+        <div>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a class="contact-item" href={site.whatsappHref} rel="noopener">
+              <span class="c-ico c-ico--gold" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.67-1.41 1.29-1.95 1.37-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.37z" /></svg></span>
+              <span>Message us on WhatsApp</span>
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>
+            <a class="contact-item email" href={`mailto:${site.email}`}>
+              <span class="c-ico c-ico--blue" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg></span>
+              <span>{site.email}</span>
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Visit us</dt>
+          <dd class="contact-item">
+            <span class="c-ico c-ico--gold" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" /></svg></span>
+            <address>{site.addressLines[0]}<br />{site.addressLines[1]}</address>
+          </dd>
+        </div>
+        <div>
+          <dt>Post</dt>
+          <dd class="contact-item">
+            <span class="c-ico c-ico--sky" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6H10v6H8V4h6V0H6v6H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z" /></svg></span>
+            <span>{site.postal}</span>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+
+    <section class="quote" aria-labelledby="quote-title">
+      <h2 id="quote-title">Request a quote</h2>
+      <p>All fields are required unless marked optional.</p>
+
+      <div id="form-summary" class="summary" role="alert" tabindex="-1" hidden></div>
+
+      <form
+        id="quote-form"
+        name="quote"
+        method="POST"
+        action="/api/contact"
+        data-max-mb={site.maxUploadMb}
+        data-dev={import.meta.env.DEV ? 'true' : 'false'}
+      >
+        <div class="trap" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <FormField id="name" label="Name">
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+        </FormField>
+
+        <FormField id="company" label="Company or organisation" optional>
+          <input id="company" name="company" type="text" autocomplete="organization" />
+        </FormField>
+
+        <div class="pair">
+          <FormField id="phone" label="Phone" hint="For example 0712 345 678">
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-hint phone-error" />
+          </FormField>
+          <FormField id="email" label="Email">
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+          </FormField>
+        </div>
+
+        <div class="pair">
+          <FormField id="projectType" label="Project type">
+            <select id="projectType" name="projectType" required aria-describedby="projectType-error">
+              <option value="">Choose a project type</option>
+              {projectTypes.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </FormField>
+          <FormField id="location" label="Project location" hint="Town or area, for example Thika">
+            <input id="location" name="location" type="text" required aria-describedby="location-hint location-error" />
+          </FormField>
+        </div>
+
+        <div class="pair">
+          <FormField id="timeline" label="Approximate timeline" hint="When you would like work to start">
+            <select id="timeline" name="timeline" required aria-describedby="timeline-hint timeline-error">
+              <option value="">Choose a timeline</option>
+              {timelines.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </FormField>
+          <FormField id="budget" label="Approximate budget range" optional>
+            <select id="budget" name="budget">
+              <option value="">Choose a range</option>
+              {budgets.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </FormField>
+        </div>
+
+        <FormField id="description" label="Project description" hint="What do you want built, and what should we know about the site?">
+          <textarea id="description" name="description" rows="6" required minlength="20" aria-describedby="description-hint description-error"></textarea>
+        </FormField>
+
+        <FormField id="file" label="Drawings or bill of quantities" optional hint={`One file, up to ${site.maxUploadMb} MB. PDF, Word, Excel, DWG, DXF, image or zip. For more files, email them to us.`}>
+          <input id="file" name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf,.jpg,.jpeg,.png,.zip" aria-describedby="file-hint file-error" />
+        </FormField>
+
+        <div class="submit">
+          <button class="button button--primary" type="submit" id="submit-btn">Send request</button>
+        </div>
+      </form>
+
+      <div id="confirmation" class="confirmation" role="status" tabindex="-1" hidden>
+        <h3>Thank you. We have your request.</h3>
+        <p>We will read your details and reply by phone or email.</p>
+        <p>If your project is urgent, call us on <a href={site.phoneHref}>{site.phone}</a>.</p>
+        <p><a href="/projects">See our projects while you wait</a></p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .dev-notice { margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4); background: #FFF3CD; border: 2px solid var(--color-ink); font-weight: 600; max-width: none; }
+
+  .layout { display: grid; gap: var(--space-7); padding-block: var(--space-7) var(--space-9); }
+  .layout > * { min-width: 0; }
+  @media (min-width: 60rem) { .layout { grid-template-columns: 1fr 1.8fr; gap: var(--space-8); align-items: start; } .details { position: sticky; top: calc(var(--header-h) + var(--space-5)); } }
+
+  .details { padding: var(--space-5); border: 2px solid var(--color-ink); border-top: 5px solid var(--color-yellow); box-shadow: 6px 6px 0 var(--color-sky); }
+  .details h2, .quote h2 { font-size: var(--step-2); }
+  .details dl { margin: 0; display: grid; }
+  .details dl > div { padding-block: var(--space-3); border-top: 1px solid var(--color-line); display: grid; gap: var(--space-1); min-width: 0; }
+  dt { color: var(--color-steel); font-weight: 600; }
+  dd { margin: 0; min-width: 0; }
+  .details a { font-weight: 600; }
+  .contact-item { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; min-width: 0; }
+  .contact-item > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .c-ico { display: inline-flex; align-items: center; justify-content: center; width: 1.85rem; height: 1.85rem; flex-shrink: 0; border-radius: 2px; }
+  .c-ico--sky { background: var(--color-sky); color: #fff; }
+  .c-ico--gold { background: var(--color-yellow); color: var(--color-ink); }
+  .c-ico--blue { background: var(--color-blue); color: #fff; }
+  .email { overflow-wrap: anywhere; word-break: break-word; }
+  address { font-style: normal; }
+
+  form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-5); }
+  form > *, .pair > * { min-width: 0; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  @media (min-width: 40rem) { .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+  input[type='text'], input[type='tel'], input[type='email'], select, textarea {
+    width: 100%; min-width: 0; max-width: 100%; min-height: 2.75rem; padding: var(--space-2) var(--space-3);
+    font: inherit; color: var(--color-ink); background: #fff;
+    border: 2px solid var(--color-steel); border-radius: 2px;
+  }
+  textarea { min-height: 9rem; resize: vertical; }
+  input[type='file'] { font: inherit; padding: var(--space-2) 0; width: 100%; min-width: 0; max-width: 100%; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: var(--focus); outline-offset: 2px; border-color: var(--color-blue); }
+  :global([aria-invalid='true']) { border-color: var(--color-error) !important; border-width: 3px !important; }
+
+  /* The honeypot stays off screen for people and screen readers. */
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .summary { margin-top: var(--space-4); padding: var(--space-4); border: 3px solid var(--color-error); background: #fff; }
+  .summary[hidden], .confirmation[hidden] { display: none; }
+  .summary h3 { color: var(--color-error); font-size: var(--step-1); margin-bottom: var(--space-2); }
+  .summary ul { margin: 0; padding-left: 1.2rem; }
+  .summary p { margin: 0 0 var(--space-2); }
+
+  .confirmation { margin-top: var(--space-5); padding: var(--space-5); background: #fff; border-left: 6px solid var(--color-blue); }
+  .confirmation h3 { font-size: var(--step-2); }
+  .confirmation :global(p:last-child) { margin-bottom: 0; }
+  .submit .button { width: 100%; }
+  @media (min-width: 40rem) { .submit .button { width: auto; min-width: 14rem; } }
+  .submit .button[disabled] { opacity: 0.7; cursor: progress; }
+</style>
+
+<script>
+  const form = document.getElementById('quote-form') as HTMLFormElement;
+  const summary = document.getElementById('form-summary')!;
+  const confirmation = document.getElementById('confirmation')!;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const maxMb = Number(form.dataset.maxMb || 7);
+  const phoneHref = 'tel:+254748989593';
+
+  // JavaScript shows our own messages, so turn off the browser's default bubbles.
+  form.noValidate = true;
+
+  type Rule = (el: HTMLInputElement & HTMLSelectElement & HTMLTextAreaElement) => string;
+  const rules: Record<string, Rule> = {
+    name: (el) => (el.value.trim() ? '' : 'Enter your name so we know who to reply to.'),
+    phone: (el) => {
+      const v = el.value.trim();
+      if (!v) return 'Enter a phone number we can reach you on, for example 0712 345 678.';
+      const digits = v.replace(/\D/g, '');
+      if (!/^[+\d\s()-]+$/.test(v) || digits.length < 9 || digits.length > 15)
+        return 'That phone number does not look right. Use 9 to 15 digits, for example 0712 345 678 or +254 712 345 678.';
+      return '';
+    },
+    email: (el) => {
+      const v = el.value.trim();
+      if (!v) return 'Enter your email address, for example name@example.com.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email address is not complete. It should look like name@example.com.';
+    },
+    projectType: (el) => (el.value ? '' : 'Choose a project type from the list. Choose Other if none fits.'),
+    location: (el) => (el.value.trim() ? '' : 'Tell us where the site is, for example Thika town or Muthaiga North, Nairobi.'),
+    timeline: (el) => (el.value ? '' : 'Choose roughly when you would like to start. Choose Not sure yet if you do not know.'),
+    description: (el) => {
+      const len = el.value.trim().length;
+      if (!len) return 'Describe what you want built. A couple of sentences is enough.';
+      return len < 20 ? 'Add a little more detail. A couple of sentences about what you want built helps us quote accurately.' : '';
+    },
+    file: (el) => {
+      const f = el.files && el.files[0];
+      if (!f) return '';
+      const mb = f.size / (1024 * 1024);
+      return mb > maxMb ? `That file is ${mb.toFixed(2)} MB and the limit is ${maxMb} MB. Choose a smaller file, or email it to us instead.` : '';
+    },
+  };
+
+  function field(id: string) {
+    return form.querySelector<HTMLInputElement & HTMLSelectElement & HTMLTextAreaElement>(`#${id}`)!;
+  }
+
+  function check(id: string): string {
+    const el = field(id);
+    const msg = rules[id](el);
+    const out = document.getElementById(`${id}-error`)!;
+    out.textContent = msg ? `Error: ${msg}` : '';
+    out.hidden = !msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return msg;
+  }
+
+  Object.keys(rules).forEach((id) => {
+    const el = field(id);
+    el.addEventListener('blur', () => { if (el.value || el.getAttribute('aria-invalid')) check(id); });
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) check(id); });
+    el.addEventListener('change', () => { if (id === 'file' || el.getAttribute('aria-invalid')) check(id); });
+  });
+
+  function showSummary(items: { id: string; label: string; msg: string }[], text?: string) {
+    summary.hidden = false;
+    if (text) {
+      summary.innerHTML = '';
+      const h = document.createElement('h3'); h.textContent = 'Your request did not send'; summary.append(h);
+      const p = document.createElement('p'); p.textContent = text; summary.append(p);
+      const c = document.createElement('p');
+      c.innerHTML = `You can also call us on <a href="${phoneHref}">+254 748 98 95 93</a>.`;
+      summary.append(c);
+    } else {
+      summary.innerHTML = '';
+      const h = document.createElement('h3');
+      h.textContent = items.length === 1 ? 'There is 1 thing to fix' : `There are ${items.length} things to fix`;
+      summary.append(h);
+      const ul = document.createElement('ul');
+      items.forEach((i) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${i.id}`; a.textContent = `${i.label}: ${i.msg}`;
+        a.addEventListener('click', (e) => { e.preventDefault(); field(i.id).focus(); });
+        li.append(a); ul.append(li);
+      });
+      summary.append(ul);
+    }
+    summary.focus();
+  }
+
+  const labels: Record<string, string> = {
+    name: 'Name', phone: 'Phone', email: 'Email', projectType: 'Project type', location: 'Project location',
+    timeline: 'Approximate timeline', description: 'Project description', file: 'File',
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const problems = Object.keys(rules)
+      .map((id) => ({ id, label: labels[id], msg: check(id) }))
+      .filter((p) => p.msg);
+
+    if (problems.length) {
+      showSummary(problems);
+      return;
+    }
+    summary.hidden = true;
+
+    // In Astro dev mode without Vercel API routes, validate and show a preview notice.
+    if (form.dataset.dev === 'true') {
+      showSummary([], 'Development preview: your answers passed every check. Quote submissions are active once deployed to Vercel (or running with vercel dev).');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending your request';
+
+    try {
+      const fd = new FormData(form);
+      const payload: Record<string, unknown> = {
+        name: fd.get('name'),
+        company: fd.get('company'),
+        phone: fd.get('phone'),
+        email: fd.get('email'),
+        projectType: fd.get('projectType'),
+        location: fd.get('location'),
+        timeline: fd.get('timeline'),
+        budget: fd.get('budget'),
+        description: fd.get('description'),
+        'bot-field': fd.get('bot-field'),
+      };
+
+      const fileInput = field('file') as HTMLInputElement;
+      const attached = fileInput.files?.[0];
+      if (attached) {
+        const dataBase64 = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || '');
+            resolve(result.includes(',') ? result.split(',')[1] : result);
+          };
+          reader.onerror = () => reject(new Error('Failed to read file'));
+          reader.readAsDataURL(attached);
+        });
+        payload.file = { name: attached.name, type: attached.type, dataBase64 };
+      }
+
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.hidden = true;
+      document.getElementById('form-summary')!.hidden = true;
+      confirmation.hidden = false;
+      confirmation.focus();
+      confirmation.scrollIntoView({ block: 'start' });
+    } catch {
+      showSummary([], 'Something went wrong while sending, and nothing was lost. Check your connection and press Send request again.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send request';
+    }
+  });
+</script>

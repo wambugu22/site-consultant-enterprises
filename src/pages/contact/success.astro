@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { site } from '../../data/site.js';
+---
+<Layout title="Request received | Site Consultant Enterprises" description="Your building or civil works quote request has been received by Site Consultant Enterprises Limited in Thika.">
+  <meta slot="head" name="robots" content="noindex" />
+  <PageHeader title="Thank you. We have your request." intro="We will read your details and reply by phone or email." image="/assets/projects/muthaiga-north-01-1280.webp" />
+  <div class="container wrap">
+    <p>If your project is urgent, call us on <a href={site.phoneHref}>{site.phone}</a>.</p>
+    <p><a href="/projects">See our projects</a></p>
+    <p><a href="/">Back to the home page</a></p>
+  </div>
+</Layout>
+
+<style>
+  .wrap { padding-block: var(--space-7) var(--space-9); }
+</style>

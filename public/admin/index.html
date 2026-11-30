@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Dashboard | Site Consultant Enterprises Limited</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <style>
+      :root {
+        --navy: #0e1b3d;
+        --sky: #0a84ff;
+        --blue: #1f6fd1;
+        --amber: #f2b705;
+        --ice: #e6f0fa;
+        --ink: #0e1b3d;
+        --steel: #4a5568;
+        --line: #d4dce6;
+        --bg: #f4f7fb;
+        --ok: #126e41;
+        --err: #b42318;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.25rem;
+        padding: 0.75rem 1.25rem;
+        background: var(--navy);
+        color: #fff;
+        border-bottom: 4px solid var(--amber);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .brand-dot {
+        width: 12px;
+        height: 12px;
+        background: var(--amber);
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      .top-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .btn, button {
+        font: inherit;
+        font-weight: 600;
+        padding: 0.5rem 0.9rem;
+        border-radius: 3px;
+        border: 2px solid var(--navy);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        background: #fff;
+        color: var(--navy);
+      }
+      .btn--primary { background: var(--amber); border-color: var(--amber); color: var(--navy); }
+      .btn--primary:hover { background: #ffd23f; }
+      .btn--sky { background: var(--sky); border-color: var(--sky); color: #fff; }
+      .btn--ghost { background: transparent; border-color: rgba(255,255,255,0.35); color: #fff; }
+      .btn--danger { background: #fff; border-color: var(--err); color: var(--err); }
+      .btn--sm { padding: 0.35rem 0.65rem; font-size: 0.875rem; }
+      button[disabled] { opacity: 0.6; cursor: wait; }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+      }
+      .login-card {
+        max-width: 420px;
+        margin: 3.5rem auto;
+        background: #fff;
+        border: 2px solid var(--navy);
+        border-top: 6px solid var(--amber);
+        box-shadow: 8px 8px 0 var(--sky);
+        padding: 1.75rem;
+      }
+      .login-card h1 { margin: 0 0 0.5rem; font-size: 1.45rem; }
+      .login-card p { margin: 0 0 1.25rem; color: var(--steel); }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 0.75rem;
+      }
+      .tab {
+        background: #fff;
+        border: 2px solid var(--line);
+        color: var(--navy);
+        padding: 0.5rem 0.9rem;
+        font-weight: 600;
+      }
+      .tab.is-active {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: #fff;
+        box-shadow: 3px 3px 0 var(--amber);
+      }
+
+      .panel {
+        background: #fff;
+        border: 2px solid var(--navy);
+        padding: 1.25rem;
+        box-shadow: 6px 6px 0 var(--ice);
+      }
+      .panel h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+      .panel-sub { margin: 0 0 1.25rem; color: var(--steel); font-size: 0.95rem; }
+
+      .field { display: grid; gap: 0.3rem; margin-bottom: 1rem; }
+      .field label { font-weight: 600; font-size: 0.92rem; }
+      .field small { color: var(--steel); font-size: 0.82rem; }
+      input[type='text'], input[type='password'], input[type='number'], select, textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 0.55rem 0.7rem;
+        border: 2px solid #94a3b8;
+        border-radius: 3px;
+        font: inherit;
+        background: #fff;
+        color: var(--ink);
+      }
+      textarea { min-height: 5.5rem; resize: vertical; }
+      .grid-2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+      @media (min-width: 46rem) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+      .card-list { display: grid; gap: 1rem; }
+      .item-card {
+        border: 2px solid var(--line);
+        border-left: 5px solid var(--sky);
+        padding: 1rem;
+        background: #fafcff;
+      }
+      .item-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        border-radius: 2px;
+        background: var(--ice);
+        color: var(--navy);
+      }
+      .badge--new { background: var(--amber); color: var(--navy); }
+
+      .notice {
+        padding: 0.75rem 1rem;
+        border-left: 5px solid var(--sky);
+        background: var(--ice);
+        margin-bottom: 1rem;
+        font-size: 0.92rem;
+      }
+      .notice--ok { border-left-color: var(--ok); background: #e8f7ef; color: #0c4d2d; }
+      .notice--err { border-left-color: var(--err); background: #fef2f2; color: #7f1d1d; }
+      [hidden] { display: none !important; }
+      .row-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; }
+      .img-preview { max-width: 140px; max-height: 95px; object-fit: cover; border: 1px solid var(--line); display: block; margin-top: 0.35rem; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Site Consultant Enterprises &mdash; Admin</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener">View Live Site</a>
+        <button id="logout-btn" class="btn btn--ghost btn--sm" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="status-banner" class="notice" hidden></div>
+
+      <!-- Login View -->
+      <section id="login-view" class="login-card" hidden>
+        <h1>Admin Sign In</h1>
+        <p>Enter your admin password to manage projects, quotes, team details, and contact settings.</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="admin-password">Admin Password</label>
+            <input id="admin-password" type="password" required autocomplete="current-password" />
+          </div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="app-view" hidden>
+        <nav class="tabs" aria-label="Admin sections">
+          <button class="tab is-active" data-tab="enquiries" type="button">Quote Enquiries</button>
+          <button class="tab" data-tab="projects" type="button">Projects</button>
+          <button class="tab" data-tab="settings" type="button">Contact &amp; Compliance</button>
+          <button class="tab" data-tab="about" type="button">Team &amp; Plant</button>
+          <button class="tab" data-tab="services" type="button">Services</button>
+        </nav>
+
+        <!-- Enquiries Tab -->
+        <div id="tab-enquiries" class="panel">
+          <h2>Quote Enquiries</h2>
+          <p class="panel-sub">Requests submitted through the /contact/ quote form.</p>
+          <div id="enquiries-list" class="card-list"></div>
+        </div>
+
+        <!-- Projects Tab -->
+        <div id="tab-projects" class="panel" hidden>
+          <div class="item-head">
+            <div>
+              <h2>Projects</h2>
+              <p class="panel-sub">Add, edit, publish, or remove projects. Saving commits to GitHub and updates the live Vercel site.</p>
+            </div>
+            <button id="new-project-btn" class="btn--primary" type="button">+ New Project</button>
+          </div>
+          <div id="projects-list" class="card-list"></div>
+          <form id="project-editor" hidden style="margin-top: 1.5rem; border-top: 2px solid var(--navy); padding-top: 1.25rem;">
+            <h3 id="project-editor-title">Edit Project</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="p-title">Project Title</label>
+                <input id="p-title" type="text" required />
+              </div>
+              <div class="field">
+                <label for="p-slug">URL Slug</label>
+                <input id="p-slug" type="text" required placeholder="e.g. thika-industrial-warehouse" />
+              </div>
+              <div class="field">
+                <label for="p-location">Location</label>
+                <input id="p-location" type="text" required />
+              </div>
+              <div class="field">
+                <label for="p-type">Type</label>
+                <select id="p-type">
+                  <option value="warehouse">Warehouse</option>
+                  <option value="residential">Residential</option>
+                  <option value="renovation">Renovation</option>
+                  <option value="civil-works">Civil Works</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-delivery">Delivery Method</label>
+                <input id="p-delivery" type="text" required />
+              </div>
+              <div class="field">
+                <label for="p-scope">Short Scope Label</label>
+                <input id="p-scope" type="text" required />
+              </div>
+              <div class="field">
+                <label for="p-timeline">Timeline</label>
+                <input id="p-timeline" type="text" required placeholder="e.g. 2024 – 2025" />
+              </div>
+              <div class="field">
+                <label for="p-startYear">Start Year</label>
+                <input id="p-startYear" type="number" required />
+              </div>
+              <div class="field">
+                <label for="p-value">Contract Value (optional)</label>
+                <input id="p-value" type="text" />
+              </div>
+              <div class="field">
+                <label><input id="p-showValue" type="checkbox" /> Show contract value publicly on site</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-summary">Summary</label>
+              <textarea id="p-summary" required></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="p-photo">Lead Photo Path</label>
+                <input id="p-photo" type="text" required />
+                <input id="p-photo-upload" type="file" accept="image/*" />
+                <small>Upload a new photo or keep an existing path.</small>
+              </div>
+              <div class="field">
+                <label for="p-order">Display Order</label>
+                <input id="p-order" type="number" value="10" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-scopeItems">Scope Items (one per line)</label>
+              <textarea id="p-scopeItems"></textarea>
+            </div>
+            <div class="field">
+              <label for="p-body">Project Write-up (Markdown)</label>
+              <textarea id="p-body" style="min-height: 8rem;"></textarea>
+            </div>
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save Project</button>
+              <button id="cancel-project-btn" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="tab-settings" class="panel" hidden>
+          <h2>Contact Details &amp; Compliance</h2>
+          <p class="panel-sub">Updates phone, WhatsApp, email, address, and the NCA compliance statement across the entire website.</p>
+          <form id="settings-form">
+            <div class="grid-2">
+              <div class="field">
+                <label for="s-name">Company Name</label>
+                <input id="s-name" type="text" required />
+              </div>
+              <div class="field">
+                <label for="s-phone">Phone (display)</label>
+                <input id="s-phone" type="text" required />
+              </div>
+              <div class="field">
+                <label for="s-wa">WhatsApp Number (digits only, e.g. 254748989593)</label>
+                <input id="s-wa" type="text" required />
+              </div>
+              <div class="field">
+                <label for="s-email">Email Address</label>
+                <input id="s-email" type="text" required />
+              </div>
+              <div class="field">
+                <label for="s-postal">Postal Address</label>
+                <input id="s-postal" type="text" required />
+              </div>
+              <div class="field">
+                <label for="s-maxUploadMb">Max Upload Size (MB)</label>
+                <input id="s-maxUploadMb" type="number" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-address">Office Address Lines (one per line)</label>
+              <textarea id="s-address"></textarea>
+            </div>
+            <div class="field">
+              <label for="s-compliance">NCA Compliance Statement</label>
+              <textarea id="s-compliance" required></textarea>
+            </div>
+            <button class="btn--primary" type="submit">Save Contact &amp; Compliance</button>
+          </form>
+        </div>
+
+        <!-- About Tab -->
+        <div id="tab-about" class="panel" hidden>
+          <h2>Team, Director &amp; Plant</h2>
+          <p class="panel-sub">Update leadership, site team bios/photos, and plant equipment.</p>
+          <form id="about-form">
+            <h3>Director</h3>
+            <div class="grid-2">
+              <div class="field"><label for="a-dir-name">Name</label><input id="a-dir-name" type="text" required /></div>
+              <div class="field"><label for="a-dir-role">Role</label><input id="a-dir-role" type="text" required /></div>
+            </div>
+            <div class="field"><label for="a-dir-text">Summary</label><textarea id="a-dir-text" required></textarea></div>
+
+            <h3>Team Members</h3>
+            <div id="about-team-list" class="card-list"></div>
+
+            <h3 style="margin-top: 1.5rem;">Plant &amp; Equipment</h3>
+            <div id="about-plant-list" class="card-list"></div>
+
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save Team &amp; Plant</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Services Tab -->
+        <div id="tab-services" class="panel" hidden>
+          <h2>Services</h2>
+          <p class="panel-sub">Edit service descriptions, deliverables, and photos.</p>
+          <form id="services-form">
+            <div id="services-list" class="card-list"></div>
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save Services</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const state = {
+        site: {},
+        about: {},
+        services: { services: [] },
+        enquiries: [],
+        projects: [],
+        editingSlug: null,
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const banner = $('status-banner');
+
+      function showBanner(msg, type = 'info') {
+        banner.textContent = msg;
+        banner.className = 'notice' + (type === 'ok' ? ' notice--ok' : type === 'err' ? ' notice--err' : '');
+        banner.hidden = false;
+      }
+
+      async function api(action, opts = {}) {
+        const res = await fetch(`/api/admin?action=${encodeURIComponent(action)}`, {
+          method: opts.method || 'GET',
+          headers: opts.body ? { 'Content-Type': 'application/json' } : undefined,
+          body: opts.body ? JSON.stringify(opts.body) : undefined,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        return data;
+      }
+
+      async function uploadFile(file) {
+        const dataBase64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const s = String(reader.result || '');
+            resolve(s.includes(',') ? s.split(',')[1] : s);
+          };
+          reader.onerror = () => reject(new Error('Could not read file.'));
+          reader.readAsDataURL(file);
+        });
+        const res = await api('uploadImage', {
+          method: 'POST',
+          body: { filename: file.name, dataBase64 },
+        });
+        return res.path;
+      }
+
+      function renderEnquiries() {
+        const root = $('enquiries-list');
+        root.innerHTML = '';
+        if (!state.enquiries.length) {
+          root.innerHTML = '<p>No quote enquiries recorded yet.</p>';
+          return;
+        }
+        state.enquiries.forEach((e) => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          const date = e.createdAt ? new Date(e.createdAt).toLocaleString() : '';
+          card.innerHTML = `
+            <div class="item-head">
+              <strong>${escapeHtml(e.name)} ${e.company ? `(${escapeHtml(e.company)})` : ''}</strong>
+              <span class="badge ${e.status === 'new' ? 'badge--new' : ''}">${escapeHtml(e.status || 'new')}</span>
+            </div>
+            <div><strong>Service:</strong> ${escapeHtml(e.service)} &middot; <strong>Location:</strong> ${escapeHtml(e.location)}</div>
+            <div><strong>Phone:</strong> ${escapeHtml(e.phone)} ${e.email ? `&middot; <strong>Email:</strong> ${escapeHtml(e.email)}` : ''}</div>
+            <div><strong>Timeline:</strong> ${escapeHtml(e.timeline)} ${e.budget ? `&middot; <strong>Budget:</strong> ${escapeHtml(e.budget)}` : ''}</div>
+            <p style="margin: 0.5rem 0;">${escapeHtml(e.description)}</p>
+            <small style="color: #4a5568;">Submitted: ${escapeHtml(date)} ${e.attachmentName ? `&middot; Attachment: ${escapeHtml(e.attachmentName)}` : ''}</small>
+            <div class="row-actions">
+              <button type="button" class="btn--sm" data-status="contacted" data-id="${escapeHtml(e.id)}">Mark Contacted</button>
+              <button type="button" class="btn--sm" data-status="archived" data-id="${escapeHtml(e.id)}">Archive</button>
+              <button type="button" class="btn--sm btn--danger" data-del="${escapeHtml(e.id)}">Delete</button>
+            </div>
+          `;
+          card.querySelectorAll('[data-status]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              try {
+                const res = await api('updateEnquiry', { method: 'POST', body: { id: btn.dataset.id, status: btn.dataset.status } });
+                state.enquiries = res.enquiries;
+                renderEnquiries();
+                showBanner('Enquiry updated.', 'ok');
+              } catch (err) { showBanner(err.message, 'err'); }
+            });
+          });
+          card.querySelector('[data-del]').addEventListener('click', async (ev) => {
+            if (!confirm('Delete this enquiry?')) return;
+            try {
+              const res = await api('updateEnquiry', { method: 'POST', body: { id: ev.target.dataset.del, delete: true } });
+              state.enquiries = res.enquiries;
+              renderEnquiries();
+              showBanner('Enquiry deleted.', 'ok');
+            } catch (err) { showBanner(err.message, 'err'); }
+          });
+          root.appendChild(card);
+        });
+      }
+
+      function renderProjects() {
+        const root = $('projects-list');
+        root.innerHTML = '';
+        state.projects.forEach((p) => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-head">
+              <strong>${escapeHtml(p.data.title || p.slug)}</strong>
+              <span class="badge">${escapeHtml(p.data.timeline || '')}</span>
+            </div>
+            <div>${escapeHtml(p.data.location || '')} &middot; ${escapeHtml(p.data.delivery || '')} &middot; Show value: <strong>${p.data.showValue ? 'Yes' : 'No'}</strong></div>
+            <div class="row-actions">
+              <button type="button" class="btn--sm btn--sky" data-edit="${escapeHtml(p.slug)}">Edit</button>
+              <button type="button" class="btn--sm btn--danger" data-delete="${escapeHtml(p.slug)}">Delete</button>
+            </div>
+          `;
+          card.querySelector('[data-edit]').addEventListener('click', () => openProjectEditor(p));
+          card.querySelector('[data-delete]').addEventListener('click', async () => {
+            if (!confirm(`Delete project "${p.data.title}"?`)) return;
+            try {
+              await api('deleteProject', { method: 'POST', body: { slug: p.slug } });
+              state.projects = state.projects.filter((x) => x.slug !== p.slug);
+              renderProjects();
+              showBanner('Project deleted. Vercel will rebuild shortly.', 'ok');
+            } catch (err) { showBanner(err.message, 'err'); }
+          });
+          root.appendChild(card);
+        });
+      }
+
+      function openProjectEditor(project = null) {
+        const form = $('project-editor');
+        form.hidden = false;
+        const d = project ? project.data : {};
+        state.editingSlug = project ? project.slug : null;
+        $('project-editor-title').textContent = project ? `Edit: ${d.title}` : 'New Project';
+        $('p-title').value = d.title || '';
+        $('p-slug').value = project ? project.slug : '';
+        $('p-slug').disabled = Boolean(project);
+        $('p-location').value = d.location || '';
+        $('p-type').value = d.type || 'warehouse';
+        $('p-delivery').value = d.delivery || 'Design and build';
+        $('p-scope').value = d.scope || '';
+        $('p-timeline').value = d.timeline || '';
+        $('p-startYear').value = d.startYear || new Date().getFullYear();
+        $('p-value').value = d.value || '';
+        $('p-showValue').checked = Boolean(d.showValue);
+        $('p-summary').value = d.summary || '';
+        $('p-photo').value = d.photo || '';
+        $('p-order').value = d.order || 10;
+        $('p-scopeItems').value = Array.isArray(d.scopeItems) ? d.scopeItems.join('\n') : '';
+        $('p-body').value = project ? project.body || '' : '';
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function renderSettings() {
+        const s = state.site || {};
+        $('s-name').value = s.name || '';
+        $('s-phone').value = s.phone || '';
+        $('s-wa').value = s.whatsappNumber || '';
+        $('s-email').value = s.email || '';
+        $('s-postal').value = s.postal || '';
+        $('s-maxUploadMb').value = s.maxUploadMb || 7;
+        $('s-address').value = Array.isArray(s.addressLines) ? s.addressLines.join('\n') : '';
+        $('s-compliance').value = s.complianceStatement || '';
+      }
+
+      function renderAbout() {
+        const a = state.about || {};
+        $('a-dir-name').value = a.director?.name || '';
+        $('a-dir-role').value = a.director?.role || '';
+        $('a-dir-text').value = a.director?.text || '';
+
+        const teamRoot = $('about-team-list');
+        teamRoot.innerHTML = '';
+        (a.team || []).forEach((m, idx) => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="grid-2">
+              <div class="field"><label>Name</label><input type="text" data-team-name="${idx}" value="${escapeAttr(m.name)}" /></div>
+              <div class="field"><label>Role</label><input type="text" data-team-role="${idx}" value="${escapeAttr(m.role)}" /></div>
+            </div>
+            <div class="field">
+              <label>Photo Path</label>
+              <input type="text" data-team-photo="${idx}" value="${escapeAttr(m.photo)}" />
+              <input type="file" accept="image/*" data-team-upload="${idx}" />
+            </div>
+            <div class="field"><label>Bio (one paragraph per line)</label><textarea data-team-text="${idx}">${escapeHtml((m.text || []).join('\n'))}</textarea></div>
+          `;
+          card.querySelector(`[data-team-upload="${idx}"]`).addEventListener('change', async (ev) => {
+            const f = ev.target.files?.[0];
+            if (!f) return;
+            try {
+              showBanner('Uploading photo...');
+              const path = await uploadFile(f);
+              card.querySelector(`[data-team-photo="${idx}"]`).value = path;
+              showBanner('Photo uploaded. Click Save Team & Plant to apply.', 'ok');
+            } catch (err) { showBanner(err.message, 'err'); }
+          });
+          teamRoot.appendChild(card);
+        });
+
+        const plantRoot = $('about-plant-list');
+        plantRoot.innerHTML = '';
+        (a.plant || []).forEach((row, idx) => {
+          const card = document.createElement('div');
+          card.className = 'item-card grid-2';
+          card.innerHTML = `
+            <div class="field"><label>Category</label><input type="text" data-plant-name="${idx}" value="${escapeAttr(row.name)}" /></div>
+            <div class="field"><label>Equipment Items</label><input type="text" data-plant-items="${idx}" value="${escapeAttr(row.items)}" /></div>
+          `;
+          plantRoot.appendChild(card);
+        });
+      }
+
+      function renderServices() {
+        const root = $('services-list');
+        root.innerHTML = '';
+        (state.services?.services || []).forEach((s, idx) => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="grid-2">
+              <div class="field"><label>Title</label><input type="text" data-srv-title="${idx}" value="${escapeAttr(s.title)}" /></div>
+              <div class="field"><label>Type Label</label><input type="text" data-srv-type="${idx}" value="${escapeAttr(s.typeLabel)}" /></div>
+            </div>
+            <div class="field"><label>Summary</label><textarea data-srv-summary="${idx}">${escapeHtml(s.summary)}</textarea></div>
+            <div class="field">
+              <label>Photo Path</label>
+              <input type="text" data-srv-img="${idx}" value="${escapeAttr(s.image?.src || '')}" />
+              <input type="file" accept="image/*" data-srv-upload="${idx}" />
+            </div>
+            <div class="field"><label>Deliverables (one per line)</label><textarea data-srv-deliv="${idx}">${escapeHtml((s.deliverables || []).join('\n'))}</textarea></div>
+          `;
+          card.querySelector(`[data-srv-upload="${idx}"]`).addEventListener('change', async (ev) => {
+            const f = ev.target.files?.[0];
+            if (!f) return;
+            try {
+              showBanner('Uploading service photo...');
+              const path = await uploadFile(f);
+              card.querySelector(`[data-srv-img="${idx}"]`).value = path;
+              showBanner('Photo uploaded. Click Save Services to apply.', 'ok');
+            } catch (err) { showBanner(err.message, 'err'); }
+          });
+          root.appendChild(card);
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function escapeAttr(s) {
+        return escapeHtml(s);
+      }
+
+      async function loadAll() {
+        showBanner('Loading site content from GitHub...');
+        const data = await api('load');
+        state.site = data.site;
+        state.about = data.about;
+        state.services = data.services;
+        state.enquiries = data.enquiries || [];
+        state.projects = data.projects || [];
+        renderEnquiries();
+        renderProjects();
+        renderSettings();
+        renderAbout();
+        renderServices();
+        banner.hidden = true;
+      }
+
+      async function init() {
+        try {
+          const sess = await api('session');
+          if (!sess.authenticated) {
+            $('login-view').hidden = false;
+            $('app-view').hidden = true;
+            $('logout-btn').hidden = true;
+            if (!sess.passwordConfigured) {
+              showBanner('Setup note: Add ADMIN_PASSWORD, GITHUB_TOKEN, and GITHUB_REPO in Vercel Project Settings -> Environment Variables.', 'info');
+            }
+            return;
+          }
+          $('login-view').hidden = true;
+          $('app-view').hidden = false;
+          $('logout-btn').hidden = false;
+          await loadAll();
+        } catch (err) {
+          $('login-view').hidden = false;
+          showBanner(err.message, 'err');
+        }
+      }
+
+      // Tabs
+      document.querySelectorAll('.tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          ['enquiries', 'projects', 'settings', 'about', 'services'].forEach((id) => {
+            $(`tab-${id}`).hidden = tab.dataset.tab !== id;
+          });
+        });
+      });
+
+      // Login / Logout
+      $('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          $('login-btn').disabled = true;
+          await api('login', { method: 'POST', body: { password: $('admin-password').value } });
+          $('admin-password').value = '';
+          banner.hidden = true;
+          await init();
+        } catch (err) {
+          showBanner(err.message, 'err');
+        } finally {
+          $('login-btn').disabled = false;
+        }
+      });
+
+      $('logout-btn').addEventListener('click', async () => {
+        await api('logout', { method: 'POST' });
+        location.reload();
+      });
+
+      // Project actions
+      $('new-project-btn').addEventListener('click', () => openProjectEditor(null));
+      $('cancel-project-btn').addEventListener('click', () => { $('project-editor').hidden = true; });
+      $('p-photo-upload').addEventListener('change', async (ev) => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        try {
+          showBanner('Uploading project photo...');
+          $('p-photo').value = await uploadFile(f);
+          showBanner('Photo uploaded. Click Save Project to publish.', 'ok');
+        } catch (err) { showBanner(err.message, 'err'); }
+      });
+
+      $('project-editor').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const slug = $('p-slug').value.trim();
+        const existing = state.projects.find((p) => p.slug === slug);
+        const data = {
+          ...(existing?.data || {}),
+          title: $('p-title').value.trim(),
+          location: $('p-location').value.trim(),
+          type: $('p-type').value,
+          delivery: $('p-delivery').value.trim(),
+          scope: $('p-scope').value.trim(),
+          timeline: $('p-timeline').value.trim(),
+          startYear: Number($('p-startYear').value),
+          value: $('p-value').value.trim() || undefined,
+          showValue: $('p-showValue').checked,
+          summary: $('p-summary').value.trim(),
+          photo: $('p-photo').value.trim(),
+          order: Number($('p-order').value || 10),
+          scopeItems: $('p-scopeItems').value.split('\n').map((s) => s.trim()).filter(Boolean),
+          gallery: existing?.data?.gallery || [],
+          milestones: existing?.data?.milestones || [],
+          services: existing?.data?.services || ['building-construction'],
+        };
+        try {
+          showBanner('Saving project to GitHub...');
+          await api('saveProject', { method: 'POST', body: { slug, data, body: $('p-body').value } });
+          $('project-editor').hidden = true;
+          await loadAll();
+          showBanner('Project saved to GitHub. Vercel will rebuild automatically.', 'ok');
+        } catch (err) { showBanner(err.message, 'err'); }
+      });
+
+      // Settings save
+      $('settings-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const site = {
+          ...state.site,
+          name: $('s-name').value.trim(),
+          phone: $('s-phone').value.trim(),
+          whatsappNumber: $('s-wa').value.trim(),
+          email: $('s-email').value.trim(),
+          postal: $('s-postal').value.trim(),
+          maxUploadMb: Number($('s-maxUploadMb').value || 7),
+          addressLines: $('s-address').value.split('\n').map((s) => s.trim()).filter(Boolean),
+          complianceStatement: $('s-compliance').value.trim(),
+        };
+        try {
+          showBanner('Saving contact & compliance settings...');
+          await api('saveSite', { method: 'POST', body: { site } });
+          state.site = site;
+          showBanner('Contact & compliance updated on GitHub. Vercel will rebuild automatically.', 'ok');
+        } catch (err) { showBanner(err.message, 'err'); }
+      });
+
+      // About save
+      $('about-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const about = { ...state.about };
+        about.director = {
+          name: $('a-dir-name').value.trim(),
+          role: $('a-dir-role').value.trim(),
+          text: $('a-dir-text').value.trim(),
+        };
+        about.team = (about.team || []).map((m, idx) => ({
+          ...m,
+          name: document.querySelector(`[data-team-name="${idx}"]`).value.trim(),
+          role: document.querySelector(`[data-team-role="${idx}"]`).value.trim(),
+          photo: document.querySelector(`[data-team-photo="${idx}"]`).value.trim(),
+          text: document.querySelector(`[data-team-text="${idx}"]`).value.split('\n').map((s) => s.trim()).filter(Boolean),
+        }));
+        about.plant = (about.plant || []).map((row, idx) => ({
+          name: document.querySelector(`[data-plant-name="${idx}"]`).value.trim(),
+          items: document.querySelector(`[data-plant-items="${idx}"]`).value.trim(),
+        }));
+        try {
+          showBanner('Saving team & plant...');
+          await api('saveAbout', { method: 'POST', body: { about } });
+          state.about = about;
+          showBanner('Team & plant saved to GitHub. Vercel will rebuild automatically.', 'ok');
+        } catch (err) { showBanner(err.message, 'err'); }
+      });
+
+      // Services save
+      $('services-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const services = {
+          services: (state.services?.services || []).map((s, idx) => ({
+            ...s,
+            title: document.querySelector(`[data-srv-title="${idx}"]`).value.trim(),
+            typeLabel: document.querySelector(`[data-srv-type="${idx}"]`).value.trim(),
+            summary: document.querySelector(`[data-srv-summary="${idx}"]`).value.trim(),
+            image: {
+              ...s.image,
+              src: document.querySelector(`[data-srv-img="${idx}"]`).value.trim(),
+            },
+            deliverables: document.querySelector(`[data-srv-deliv="${idx}"]`).value.split('\n').map((x) => x.trim()).filter(Boolean),
+          })),
+        };
+        try {
+          showBanner('Saving services...');
+          await api('saveServices', { method: 'POST', body: { services } });
+          state.services = services;
+          showBanner('Services saved to GitHub. Vercel will rebuild automatically.', 'ok');
+        } catch (err) { showBanner(err.message, 'err'); }
+      });
+
+      init();
+    </script>
+  </body>
+</html>

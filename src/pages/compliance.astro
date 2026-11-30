@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site.js';
+
+const commitments = [
+  ['Quality', 'Work is built to approved drawings, specifications and bills of quantities, with documented inspections.'],
+  ['Safety', 'Every worker is inducted, we follow safe working practices, and we keep a strong safety culture on every site.'],
+  ['Programme', 'We plan realistically, report progress regularly and give early notice of any risk to completion.'],
+  ['Integrity', 'We comply with the law and deal openly with clients, consultants and subcontractors.'],
+];
+---
+<Layout
+  title="Compliance and NCA registration | Site Consultant Enterprises"
+  description={`Site Consultant Enterprises Limited: ${site.complianceStatement}`}
+>
+  <PageHeader
+    title="Compliance"
+    intro="We are registered to build, and we work to clear standards on every site."
+    image="/assets/services/site-supervision.jpg"
+  />
+
+  <section class="nca container" aria-labelledby="nca-title">
+    <h2 id="nca-title">Registration</h2>
+    <div class="plaque spec-ledger">
+      <p class="statement">{site.complianceStatement}</p>
+      <p class="scope-note">Covers residential, commercial, industrial and institutional building works, refurbishment, and associated site and external works.</p>
+    </div>
+  </section>
+
+  <section class="request" aria-labelledby="request-title">
+    <div class="container">
+      <h2 id="request-title">Tax and company registration</h2>
+      <p>Tax and company registration details are available to clients on request. <a href="/contact">Contact us</a> and tell us what you need.</p>
+    </div>
+  </section>
+
+  <section class="commitments container" aria-labelledby="commit-title">
+    <h2 id="commit-title">How we work</h2>
+    <dl class="spec-ledger">
+      {commitments.map(([name, text]) => (
+        <div><dt>{name}</dt><dd>{text}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .nca { padding-block: var(--space-8) var(--space-6); display: grid; gap: var(--space-4); align-items: start; }
+  .nca h2 { margin: 0; }
+  .plaque { padding: var(--space-5) var(--space-6); border: 2px solid var(--color-ink); border-left: 6px solid var(--color-yellow); box-shadow: 6px 6px 0 var(--color-sky); }
+  .statement { font-stretch: var(--width-display); font-weight: 700; font-size: var(--step-2); line-height: 1.3; max-width: 36ch; margin: 0 0 var(--space-3); }
+  .scope-note { margin: 0; color: var(--color-steel); }
+  @media (min-width: 56rem) { .nca { grid-template-columns: 1fr 1.6fr; gap: var(--space-8); } }
+
+  .request { background: var(--color-surface); border-block: 1px solid var(--color-line); padding-block: var(--space-7); }
+  .request h2 { font-size: var(--step-2); }
+  .request p { font-size: var(--step-1); margin: 0; }
+
+  .commitments { padding-block: var(--space-8); display: grid; gap: var(--space-5); align-items: start; }
+  .commitments h2 { margin: 0; }
+  dl { margin: 0; display: grid; }
+  dl > div { display: grid; gap: var(--space-1); padding: var(--space-4); border-bottom: 1px solid var(--color-line); }
+  dl > div:last-child { border-bottom: 0; }
+  dt { font-weight: 700; font-size: var(--step-1); }
+  dd { margin: 0; max-width: 55ch; }
+  @media (min-width: 56rem) {
+    .commitments { grid-template-columns: 1fr 1.6fr; gap: var(--space-8); }
+    dl > div { grid-template-columns: 10rem 1fr; gap: var(--space-4); }
+  }
+</style>

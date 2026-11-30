@@ -1,0 +1,110 @@
+{
+  "services": [
+    {
+      "slug": "building-construction",
+      "title": "Building construction",
+      "type": "residential",
+      "typeLabel": "residential",
+      "summary": "Residential units, and commercial and institutional buildings, built to approved drawings and specifications.",
+      "deliverables": [
+        "Substructure excavation, foundations and ground beams",
+        "Reinforced concrete frames, slabs, columns and staircases",
+        "Masonry walling, plastering, tiling, joinery and finishes",
+        "Plumbing, drainage and electrical first and second fix"
+      ],
+      "image": {
+        "src": "/assets/services/building-construction.jpg",
+        "alt": "Workers on a Nairobi building site fixing timber formwork and steel reinforcement for a concrete structure."
+      }
+    },
+    {
+      "slug": "warehouses-industrial",
+      "title": "Warehouses and industrial structures",
+      "type": "warehouse",
+      "typeLabel": "warehouse",
+      "summary": "Warehouses and other industrial buildings, including steel-framed structures, from foundations to roofing and fittings.",
+      "deliverables": [
+        "Site clearance, pad foundations and reinforced floor slabs",
+        "Structural steel columns, portal frames and roof trusses",
+        "Industrial roof sheeting, gutters, downpipes and ventilation",
+        "Roller shutter bays, offices and external loading aprons"
+      ],
+      "image": {
+        "src": "/assets/services/warehouses-industrial.jpg",
+        "alt": "A large steel-framed warehouse rising on a cleared site, with the roof frame in place."
+      }
+    },
+    {
+      "slug": "design-and-build",
+      "title": "Design and build",
+      "type": null,
+      "typeLabel": null,
+      "summary": "One contract for both the design and the construction of your building.",
+      "detail": [
+        "With design and build, you do not have to manage a designer and a builder separately. We take responsibility for the design and the construction under one contract, so there is a single point of responsibility.",
+        "If something does not fit, or a problem comes up on site, there is no argument about whose job it was. One team answers for the cost, the programme, the quality and the safety of the work, and you deal with one contact from the first drawing to handover.",
+        "This suits clients who want a clear answer to the question: who is responsible? The answer is us."
+      ],
+      "deliverables": [
+        "Single contract and single point of responsibility from design to handover",
+        "Coordinated architectural, structural and services drawings",
+        "Early cost and programme alignment before site mobilisation"
+      ],
+      "image": {
+        "src": "/assets/services/design-and-build.jpg",
+        "alt": "Engineers wearing hard hats and high-visibility vests reviewing construction drawings together on site."
+      }
+    },
+    {
+      "slug": "renovation-refurbishment",
+      "title": "Renovation and refurbishment",
+      "type": "renovation",
+      "typeLabel": "renovation",
+      "summary": "Upgrading and repairing existing buildings, including school classrooms and administration blocks.",
+      "deliverables": [
+        "Roof repairs, re-sheeting, ceilings and weatherproofing",
+        "Structural masonry repairs, re-plastering and repainting",
+        "Window, door, floor screed and terrazzo replacement",
+        "Phased works planned around occupied schools and offices"
+      ],
+      "image": {
+        "src": "/assets/services/renovation-refurbishment.jpg",
+        "alt": "A builder in a hard hat and safety harness carrying out roof and structural refurbishment work."
+      }
+    },
+    {
+      "slug": "external-works",
+      "title": "External works",
+      "type": "civil-works",
+      "typeLabel": "civil works",
+      "summary": "Boundary walling and gates, drainage, paved areas, parking and landscaping.",
+      "deliverables": [
+        "Masonry and precast boundary walling with steel gates and gate houses",
+        "Cabro and concrete block paving for driveways and parking yards",
+        "Stormwater channels, culverts, kerbs and foul drainage lines",
+        "Site grading, topsoil placement and finishing landscaping"
+      ],
+      "image": {
+        "src": "/assets/services/external-works.jpg",
+        "alt": "Interlocking concrete paving blocks laid for an external yard and access walkway."
+      }
+    },
+    {
+      "slug": "site-supervision",
+      "title": "Site supervision and contract management",
+      "type": null,
+      "typeLabel": null,
+      "summary": "Daily supervision on site, with the contract, subcontractors, quality and safety managed for you.",
+      "deliverables": [
+        "Daily oversight by an experienced site agent and foreman",
+        "Setting out, levels and as-built checks with our in-house surveyor",
+        "Subcontractor scheduling, material checks and documented inspections",
+        "Regular progress reports and early notice of any programme risk"
+      ],
+      "image": {
+        "src": "/assets/services/site-supervision.jpg",
+        "alt": "A surveying instrument on a tripod overlooking earthworks and foundations on a housing development site."
+      }
+    }
+  ]
+}

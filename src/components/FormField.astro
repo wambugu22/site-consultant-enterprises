@@ -1,0 +1,19 @@
+---
+interface Props { id: string; label: string; optional?: boolean; hint?: string; }
+const { id, label, optional = false, hint } = Astro.props;
+---
+<div class="field" data-field={id}>
+  <label for={id}>{label}{optional && <span class="opt"> (optional)</span>}</label>
+  {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+  <slot />
+  <p class="error" id={`${id}-error`} hidden></p>
+</div>
+
+<style>
+  .field { display: grid; gap: var(--space-1); align-content: start; }
+  label { font-weight: 700; }
+  .opt { font-weight: 400; color: var(--color-steel); }
+  .hint { margin: 0; font-size: var(--step--1); color: var(--color-steel); }
+  .error { margin: var(--space-1) 0 0; color: var(--color-error); font-weight: 600; font-size: var(--step--1); max-width: 40ch; }
+  .error[hidden] { display: none; }
+</style>

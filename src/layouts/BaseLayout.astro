@@ -1,0 +1,95 @@
+---
+import '../styles/design.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  includeSchema?: boolean;
+}
+
+const {
+  title = 'Building and civil works contractor in Thika | Site Consultant Enterprises',
+  description = 'Building and civil works contractor in Thika, Kiambu County, Kenya. Registered with the National Construction Authority, Category NCA8.',
+  image = '/assets/og-image.jpg',
+  includeSchema = false,
+} = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://siteconsultantenterprises.co.ke';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL(image, siteOrigin).toString();
+
+const localBusinessSchema = includeSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': ['LocalBusiness', 'GeneralContractor'],
+      name: site.name,
+      description,
+      url: siteOrigin,
+      image: ogImageUrl,
+      telephone: '+254748989593',
+      email: site.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Kigio Plaza',
+        postOfficeBoxNumber: 'P.O. Box 260-01000',
+        addressLocality: 'Thika',
+        addressRegion: 'Kiambu County',
+        addressCountry: 'KE',
+      },
+      areaServed: ['Thika', 'Kiambu County', 'Nairobi', 'Mlolongo', 'Kenya'],
+    }
+  : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#0E1B3D" />
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-800.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jakarta-400.woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_KE" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {localBusinessSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    )}
+
+    <slot name="head" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
