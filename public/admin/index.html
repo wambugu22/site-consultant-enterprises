@@ -295,7 +295,7 @@
         margin-bottom: 1.35rem;
         background:
           linear-gradient(120deg, rgba(14, 27, 61, 0.92) 0%, rgba(10, 132, 255, 0.76) 100%),
-          url('/assets/services/warehouses-industrial.jpg') center / cover no-repeat;
+          url('/assets/services/warehouses-industrial.webp') center / cover no-repeat;
         box-shadow: 0 14px 32px rgba(14, 27, 61, 0.16);
         display: flex;
         flex-wrap: wrap;
@@ -896,7 +896,7 @@
       function escapeAttr(s) { return escapeHtml(s); }
 
       function photoThumbUrl(photo) {
-        if (!photo) return '/assets/services/building-construction.jpg';
+        if (!photo) return '/assets/services/building-construction.webp';
         if (photo.startsWith('/') || photo.startsWith('http')) return photo;
         return `/assets/projects/${photo}-1280.webp`;
       }
@@ -912,19 +912,48 @@
         return data;
       }
 
+      async function optimizeImageToWebp(file, maxDim = 1400, quality = 0.82) {
+        const bitmapUrl = URL.createObjectURL(file);
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error('Could not decode image file.'));
+            el.src = bitmapUrl;
+          });
+          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+          const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+          const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', quality));
+          if (!blob) throw new Error('WebP conversion failed in this browser.');
+
+          const dataBase64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const s = String(reader.result || '');
+              resolve(s.includes(',') ? s.split(',')[1] : s);
+            };
+            reader.onerror = () => reject(new Error('Could not read optimized WebP image.'));
+            reader.readAsDataURL(blob);
+          });
+          const webpName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+          return { filename: webpName, dataBase64 };
+        } finally {
+          URL.revokeObjectURL(bitmapUrl);
+        }
+      }
+
       async function uploadFile(file) {
-        const dataBase64 = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const s = String(reader.result || '');
-            resolve(s.includes(',') ? s.split(',')[1] : s);
-          };
-          reader.onerror = () => reject(new Error('Could not read file.'));
-          reader.readAsDataURL(file);
-        });
+        const optimized = await optimizeImageToWebp(file);
         const res = await api('uploadImage', {
           method: 'POST',
-          body: { filename: file.name, dataBase64 },
+          body: optimized,
         });
         return res.path;
       }
@@ -1244,7 +1273,7 @@
           const card = document.createElement('div');
           card.className = 'item-card project-card';
           card.innerHTML = `
-            <img class="thumb" data-srv-preview="${idx}" src="${escapeAttr(s.image?.src || '/assets/services/building-construction.jpg')}" alt="${escapeAttr(s.title)}" loading="lazy" />
+            <img class="thumb" data-srv-preview="${idx}" src="${escapeAttr(s.image?.src || '/assets/services/building-construction.webp')}" alt="${escapeAttr(s.title)}" loading="lazy" />
             <div>
               <div class="grid-2">
                 <div class="field"><label>Title</label><input type="text" data-srv-title="${idx}" value="${escapeAttr(s.title)}" /></div>

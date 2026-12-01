@@ -1,43 +1,61 @@
 ---
 import { site } from '../data/site.js';
 interface Props { title?: string; text?: string; }
-const { title = 'Tell us about your project.', text = 'Send us your drawings or a short description. We will reply with questions or a quotation.' } = Astro.props;
+const { title = 'Ready to start your project?', text = 'Send us your drawings or a short description. We will reply with clear questions or a quotation.' } = Astro.props;
 ---
-<section class="cta on-dark" aria-labelledby="cta-title">
-  <div class="cta__bg" aria-hidden="true">
-    <img src="/assets/projects/njiru-warehouse-01-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" />
-  </div>
-  <div class="container cta__inner">
-    <div>
-      <h2 id="cta-title">{title}</h2>
-      <p>{text}</p>
-    </div>
-    <div class="actions">
-      <a class="button button--primary" href="/contact">Request a quote</a>
-      <a class="phone" href={site.phoneHref}>
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="#F2B705"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg>
-        <span>Or call {site.phone}</span>
-      </a>
+<section class="cta-wrap reveal" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta on-dark">
+      <div class="cta__bg" aria-hidden="true">
+        <img src="/assets/projects/njiru-warehouse-01-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" />
+      </div>
+      <div class="cta__inner">
+        <div>
+          <h2 id="cta-title">{title}</h2>
+          <p>{text}</p>
+        </div>
+        <div class="actions">
+          <a class="button button--primary" href="/contact">Request a quote</a>
+          <a class="phone" href={site.phoneHref}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="#F2B705"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg>
+            <span>Call {site.phone}</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
+  .cta-wrap {
+    padding-block: var(--space-8);
+    background: var(--color-surface);
+  }
   .cta {
     position: relative;
     overflow: hidden;
-    background: var(--color-blue);
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-ink) 100%);
     color: #fff;
-    padding-block: var(--space-8);
-    border-top: 6px solid var(--color-yellow);
+    padding: var(--space-7) var(--space-5);
+    border: 2px solid var(--color-ink);
+    box-shadow: 0 20px 44px rgba(14, 27, 61, 0.18);
+  }
+  @media (min-width: 48rem) {
+    .cta { padding: var(--space-8) var(--space-7); }
   }
   .cta__bg { position: absolute; inset: 0; }
-  .cta__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.24; }
-  .cta__bg::after { content: ''; position: absolute; inset: 0; background: rgba(14, 27, 61, 0.72); }
+  .cta__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.16; }
+  .cta__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(14, 27, 61, 0.86) 0%, rgba(10, 132, 255, 0.58) 100%);
+  }
 
   .cta__inner { position: relative; z-index: 1; display: grid; gap: var(--space-5); align-items: center; }
-  h2 { margin-bottom: var(--space-2); }
-  p { margin: 0; color: #EEF1F5; }
+  h2 { margin-bottom: var(--space-2); color: #fff; }
+  p { margin: 0; color: #EEF1F5; max-width: 48ch; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
   .phone {
     display: inline-flex;

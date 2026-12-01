@@ -11,12 +11,12 @@ const related = (slug: string) => projects.filter((p) => p.data.services.include
 ---
 <Layout
   title="Building and civil works services in Thika | Site Consultant Enterprises"
-  description="Building construction, steel-framed warehouses, steel and metal fabrication, design and build, school renovations, external works and site supervision in Thika and Nairobi."
+  description="Building construction, steel-framed warehouses, steel and metal fabrication, design and build, school renovations, external works and site supervision countrywide across Kenya."
 >
   <PageHeader
     title="What we build"
     intro="We take on building and civil works as prime contractor, and we stay responsible from planning to handover."
-    image="/assets/services/building-construction.jpg"
+    image="/assets/services/building-construction.webp"
   />
 
   <div class="container jump">
@@ -34,10 +34,10 @@ const related = (slug: string) => projects.filter((p) => p.data.services.include
       <section class:list={['service', { flip: i % 2 === 1, 'featured on-dark': s.slug === 'design-and-build' }]} id={s.slug} aria-labelledby={`${s.slug}-title`}>
         {s.slug === 'design-and-build' && (
           <div class="featured__bg" aria-hidden="true">
-            <img src="/assets/services/design-and-build.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="" />
+            <img src="/assets/services/design-and-build.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" />
           </div>
         )}
-        <div class="container service__grid">
+        <div class="container service__grid reveal">
           <div class={`service__photo photo-frame ${frameClass}`}>
             <img src={s.image.src} alt={s.image.alt} width="1200" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
           </div>

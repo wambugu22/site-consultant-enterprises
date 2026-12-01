@@ -8,7 +8,7 @@
     {
       "name": "Felix Okeyo Orwa",
       "role": "Site agent and project manager",
-      "photo": "/assets/about/team-felix.jpg",
+      "photo": "/assets/about/team-felix.webp",
       "alt": "Architectural construction plans, measuring tape and fasteners prepared for contract and design review.",
       "text": [
         "BSc Civil Engineering (First Class Honours), Jomo Kenyatta University of Agriculture and Technology. MSc Management and Organizational Development, USIU-Africa.",
@@ -18,7 +18,7 @@
     {
       "name": "Fredrick Waweru Wacera",
       "role": "Site foreman",
-      "photo": "/assets/about/team-fredrick.jpg",
+      "photo": "/assets/about/team-fredrick.webp",
       "alt": "Site crew wearing hard hats and high-visibility vests finishing a reinforced concrete slab.",
       "text": [
         "Diploma in Civil Engineering and a certificate in AutoCAD.",
@@ -28,7 +28,7 @@
     {
       "name": "Wycliffe Mwaka Jumba",
       "role": "Surveyor",
-      "photo": "/assets/about/team-wycliffe.jpg",
+      "photo": "/assets/about/team-wycliffe.webp",
       "alt": "An optical total station surveying instrument set up on an active construction site.",
       "text": [
         "B.Tech Surveying Technology, Technical University of Kenya. Diploma in Land Surveying. Technician Member, Institution of Surveyors of Kenya.",
@@ -38,17 +38,17 @@
   ],
   "plantGallery": [
     {
-      "src": "/assets/about/plant-excavator.jpg",
+      "src": "/assets/about/plant-excavator.webp",
       "alt": "Hydraulic excavator bucket and boom operating on an earthworks site.",
       "caption": "Excavation and site clearance plant"
     },
     {
-      "src": "/assets/about/plant-roller.jpg",
+      "src": "/assets/about/plant-roller.webp",
       "alt": "Heavy three-drum steel road roller used for subgrade and sub-base compaction.",
       "caption": "Earthmoving and compaction rollers"
     },
     {
-      "src": "/assets/about/plant-surveying.jpg",
+      "src": "/assets/about/plant-surveying.webp",
       "alt": "Total station on a tripod overlooking earthworks at a residential construction site.",
       "caption": "In-house GNSS and total station surveying"
     }

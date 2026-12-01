@@ -13,7 +13,7 @@
         "Plumbing, drainage and electrical first and second fix"
       ],
       "image": {
-        "src": "/assets/services/building-construction.jpg",
+        "src": "/assets/services/building-construction.webp",
         "alt": "Workers on a Nairobi building site fixing timber formwork and steel reinforcement for a concrete structure."
       }
     },
@@ -30,7 +30,7 @@
         "Roller shutter bays, offices and external loading aprons"
       ],
       "image": {
-        "src": "/assets/services/warehouses-industrial.jpg",
+        "src": "/assets/services/warehouses-industrial.webp",
         "alt": "A large steel-framed warehouse rising on a cleared site, with the roof frame in place."
       }
     },
@@ -51,7 +51,7 @@
         "Early cost and programme alignment before site mobilisation"
       ],
       "image": {
-        "src": "/assets/services/design-and-build.jpg",
+        "src": "/assets/services/design-and-build.webp",
         "alt": "Engineers wearing hard hats and high-visibility vests reviewing construction drawings together on site."
       }
     },
@@ -68,7 +68,7 @@
         "Phased works planned around occupied schools and offices"
       ],
       "image": {
-        "src": "/assets/services/renovation-refurbishment.jpg",
+        "src": "/assets/services/renovation-refurbishment.webp",
         "alt": "A builder in a hard hat and safety harness carrying out roof and structural refurbishment work."
       }
     },
@@ -85,7 +85,7 @@
         "Site grading, topsoil placement and finishing landscaping"
       ],
       "image": {
-        "src": "/assets/services/external-works.jpg",
+        "src": "/assets/services/external-works.webp",
         "alt": "Interlocking concrete paving blocks laid for an external yard and access walkway."
       }
     },
@@ -102,7 +102,7 @@
         "Regular progress reports and early notice of any programme risk"
       ],
       "image": {
-        "src": "/assets/services/site-supervision.jpg",
+        "src": "/assets/services/site-supervision.webp",
         "alt": "A surveying instrument on a tripod overlooking earthworks and foundations on a housing development site."
       }
     },
@@ -119,9 +119,5 @@
         "Workshop fabrication, anti-rust priming and on-site welding erection"
       ],
       "image": {
-        "src": "/assets/services/warehouses-industrial.jpg",
-        "alt": "Fabricated structural steel roof trusses and columns erected on a commercial warehouse site."
-      }
-    }
-  ]
-}
+        "src": ".webp",
+        "alt": "Fabricated structural steel roof trusses and columns erected on a commercial ware

@@ -3,36 +3,37 @@ import { site } from '../data/site.js';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
+  <div class="footer-glow" aria-hidden="true"></div>
   <div class="container grid">
     <div class="about">
       <div class="brand-badge">
         <img src="/assets/logo.webp" width="171" height="52" alt="Site Consultant Enterprises Limited" loading="lazy" decoding="async" />
       </div>
-      <p>{site.complianceStatement}</p>
-      <p class="tag">
-        <svg class="tag-bolt" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+      <p class="compliance-text">{site.complianceStatement}</p>
+      <div class="tag-pill">
+        <svg class="tag-bolt" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none">
           <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#F2B705" stroke="#FFFFFF" stroke-width="1.5" />
           <circle cx="12" cy="12" r="3.5" fill="#0E1B3D" />
         </svg>
         <span>No loose screws here!</span>
-      </p>
+      </div>
     </div>
 
-    <div>
+    <div class="col">
       <h2>Contact</h2>
       <ul class="contact-list">
         <li>
           <a class="icon-link" href={site.phoneHref}>
             <span class="ico ico--sky" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg>
             </span>
-            <span>+254 748 98 95 93</span>
+            <span>{site.phone}</span>
           </a>
         </li>
         <li>
           <a class="icon-link" href={site.whatsappHref} rel="noopener">
             <span class="ico ico--gold" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.67-1.41 1.29-1.95 1.37-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.37z" /></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.67-1.41 1.29-1.95 1.37-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.37z" /></svg>
             </span>
             <span>WhatsApp</span>
           </a>
@@ -40,7 +41,7 @@ const year = new Date().getFullYear();
         <li>
           <a class="icon-link" href={`mailto:${site.email}`}>
             <span class="ico ico--blue" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" /></svg>
             </span>
             <span>{site.email}</span>
           </a>
@@ -48,107 +49,169 @@ const year = new Date().getFullYear();
       </ul>
     </div>
 
-    <div>
-      <h2>Address</h2>
+    <div class="col">
+      <h2>Office</h2>
       <ul class="address-list">
         <li>
           <span class="ico ico--gold" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" /></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" /></svg>
           </span>
           <address>
-            Kigio Plaza, Thika<br />
-            Kiambu County, Kenya
+            {site.addressLines.map((line, i) => (
+              <>{i > 0 && <br />}{line}</>
+            ))}
           </address>
         </li>
         <li>
           <span class="ico ico--sky" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6H10v6H8V4h6V0H6v6H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z" /></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 12H5V8h14v10z" /></svg>
           </span>
-          <span>P.O. Box 260-01000, Thika</span>
+          <span>{site.postal}</span>
         </li>
       </ul>
+      <p class="coverage-note">Serving clients countrywide across Kenya</p>
     </div>
 
-    <nav aria-label="Services">
+    <nav class="col" aria-label="Services">
       <h2>Services</h2>
       <ul class="page-list">
         <li><a href="/services#building-construction">Building construction</a></li>
-        <li><a href="/services#warehouses-industrial">Warehouses and industrial</a></li>
+        <li><a href="/services#warehouses-industrial">Warehouses &amp; industrial</a></li>
+        <li><a href="/services#fabrication">Steel &amp; metal fabrication</a></li>
         <li><a href="/services#design-and-build">Design and build</a></li>
-        <li><a href="/services#renovation-refurbishment">Renovation and refurbishment</a></li>
+        <li><a href="/services#renovation-refurbishment">Renovation &amp; refurbishment</a></li>
         <li><a href="/services#external-works">External works</a></li>
         <li><a href="/services#site-supervision">Site supervision</a></li>
-        <li><a href="/services#fabrication">Steel and metal fabrication</a></li>
       </ul>
     </nav>
   </div>
+
   <div class="container legal">
-    <p>&copy; {year} Site Consultant Enterprises Limited.</p>
+    <p>&copy; {year} {site.name}.</p>
     <p class="dev-credit">Developed by DevTech Group <a href="tel:+254718249497">0718249497</a></p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background: var(--color-ink);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(170deg, #091229 0%, var(--color-ink) 100%);
     color: #fff;
     padding-block: var(--space-8) var(--space-5);
-    border-top: 5px solid var(--color-yellow);
-    box-shadow: inset 0 4px 0 var(--color-sky);
+    border-top: 4px solid var(--color-yellow);
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(170deg, #091229 0%, var(--color-ink) 100%);
+    background-size: 2.5rem 2.5rem, 2.5rem 2.5rem, 100% 100%;
   }
-  .grid { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
-  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 64rem) { .grid { grid-template-columns: 1.4fr 1.6fr 1.1fr 0.9fr; } }
+  .footer-glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    right: -120px;
+    top: -140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10, 132, 255, 0.16), transparent 70%);
+    pointer-events: none;
+  }
+
+  .grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-6) var(--space-5);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (min-width: 44rem) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 68rem) {
+    .grid { grid-template-columns: 1.25fr 1.05fr 0.95fr 1.05fr; gap: var(--space-6); }
+  }
 
   .brand-badge {
     display: inline-block;
     background: #fff;
-    padding: var(--space-2) var(--space-3);
-    border-left: 4px solid var(--color-yellow);
-    margin-bottom: var(--space-4);
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    margin-bottom: var(--space-3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
   }
-  .brand-badge img { height: 2.5rem; width: auto; }
-
-  h2 {
-    font-size: var(--step-1);
-    font-family: var(--font-display);
-    margin-bottom: var(--space-4);
-    padding-bottom: var(--space-2);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+  .brand-badge img { display: block; height: auto; }
+  .compliance-text {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin: 0 0 var(--space-3);
+    max-width: 32ch;
   }
-
-  .tag {
+  .tag-pill {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(242, 183, 5, 0.14);
+    border: 1px solid rgba(242, 183, 5, 0.35);
     font-family: var(--font-display);
     font-weight: 700;
+    font-size: 0.86rem;
     color: var(--color-yellow);
-    margin-top: var(--space-3);
-    margin-bottom: 0;
+  }
+
+  .col h2 {
+    font-size: var(--step-0);
+    color: #fff;
+    margin: 0 0 var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .col h2::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-yellow);
+    display: inline-block;
   }
 
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin-bottom: var(--space-3); }
+  li:last-child { margin-bottom: 0; }
 
   .icon-link {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
     max-width: 100%;
-    color: #fff;
-    text-decoration-color: rgba(255, 255, 255, 0.45);
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.94rem;
     overflow-wrap: anywhere;
+    transition: color 0.15s ease, transform 0.15s ease;
   }
   .icon-link > span:last-child { min-width: 0; }
-  .icon-link:hover { text-decoration-color: var(--color-yellow); }
+  .icon-link:hover { color: var(--color-yellow); transform: translateX(2px); }
 
   .address-list li {
     display: flex;
     align-items: flex-start;
     gap: var(--space-3);
+    font-size: 0.94rem;
+    color: #e2e8f0;
   }
-  address { font-style: normal; line-height: 1.55; }
+  address { font-style: normal; line-height: 1.5; }
+  .coverage-note {
+    margin: var(--space-3) 0 0;
+    font-size: 0.84rem;
+    color: var(--color-yellow);
+    font-weight: 600;
+  }
 
   .ico {
     display: inline-flex;
@@ -157,41 +220,54 @@ const year = new Date().getFullYear();
     width: 2rem;
     height: 2rem;
     flex-shrink: 0;
-    border-radius: 2px;
+    border-radius: 8px;
   }
-  .ico--sky { background: var(--color-sky); color: #fff; }
-  .ico--gold { background: var(--color-yellow); color: var(--color-ink); }
-  .ico--blue { background: var(--color-blue); color: #fff; }
+  .ico--sky { background: rgba(10, 132, 255, 0.22); color: #7dd3fc; border: 1px solid rgba(10, 132, 255, 0.35); }
+  .ico--gold { background: rgba(242, 183, 5, 0.2); color: var(--color-yellow); border: 1px solid rgba(242, 183, 5, 0.35); }
+  .ico--blue { background: rgba(31, 111, 209, 0.28); color: #93c5fd; border: 1px solid rgba(31, 111, 209, 0.45); }
 
+  .page-list { display: grid; gap: 0.55rem; }
+  .page-list li { margin-bottom: 0; }
   .page-list a {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    color: #fff;
-    text-decoration-color: rgba(255, 255, 255, 0.45);
+    gap: 0.55rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.15s ease, transform 0.15s ease;
   }
   .page-list a::before {
     content: '';
-    width: 0.45rem;
-    height: 0.45rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
     background: var(--color-yellow);
     flex-shrink: 0;
+    transition: transform 0.15s ease, background-color 0.15s ease;
   }
-  .page-list a:hover { text-decoration-color: var(--color-yellow); }
+  .page-list a:hover { color: var(--color-yellow); transform: translateX(4px); }
+  .page-list a:hover::before { background: var(--color-sky); transform: scale(1.25); }
 
   .legal {
+    position: relative;
+    z-index: 1;
     margin-top: var(--space-7);
     padding-top: var(--space-4);
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #94a3b8;
     font-size: var(--step--1);
-    color: #D5DCE6;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: var(--space-3);
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
   }
   .legal p { margin: 0; }
-  .dev-credit a { color: var(--color-yellow); text-decoration-color: rgba(242, 183, 5, 0.55); font-weight: 600; }
-  .dev-credit a:hover { text-decoration-color: var(--color-yellow); }
+  .dev-credit a {
+    color: var(--color-yellow);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dev-credit a:hover { text-decoration: underline; }
 </style>

@@ -165,7 +165,7 @@ const showDevNotice = import.meta.env.DEV && !site.whatsappConfirmed;
   .layout > * { min-width: 0; }
   @media (min-width: 60rem) { .layout { grid-template-columns: 1fr 1.8fr; gap: var(--space-8); align-items: start; } .details { position: sticky; top: calc(var(--header-h) + var(--space-5)); } }
 
-  .details { padding: var(--space-5); border: 2px solid var(--color-ink); border-top: 5px solid var(--color-yellow); box-shadow: 6px 6px 0 var(--color-sky); }
+  .details { padding: var(--space-5); border: 1px solid var(--color-line); border-top: 5px solid var(--color-yellow); border-radius: 16px; box-shadow: 0 14px 32px rgba(14, 27, 61, 0.08); }
   .details h2, .quote h2 { font-size: var(--step-2); }
   .details dl { margin: 0; display: grid; }
   .details dl > div { padding-block: var(--space-3); border-top: 1px solid var(--color-line); display: grid; gap: var(--space-1); min-width: 0; }
@@ -189,7 +189,8 @@ const showDevNotice = import.meta.env.DEV && !site.whatsappConfirmed;
   input[type='text'], input[type='tel'], input[type='email'], select, textarea {
     width: 100%; min-width: 0; max-width: 100%; min-height: 2.75rem; padding: var(--space-2) var(--space-3);
     font: inherit; color: var(--color-ink); background: #fff;
-    border: 2px solid var(--color-steel); border-radius: 2px;
+    border: 1.5px solid var(--color-line); border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   textarea { min-height: 9rem; resize: vertical; }
   input[type='file'] { font: inherit; padding: var(--space-2) 0; width: 100%; min-width: 0; max-width: 100%; }

@@ -29,7 +29,7 @@ const filters = [['all', 'All projects'], ...Object.entries(typeLabels)];
 
     <ul class="list" id="project-list">
       {projects.map((p, idx) => (
-        <li class="row" data-type={p.data.type}>
+        <li class="row reveal" data-type={p.data.type}>
           <a class:list={['row__media', 'photo-frame', idx % 2 === 0 ? 'photo-frame--gold' : 'photo-frame--sky']} href={`/projects/${p.id}`} tabindex="-1" aria-hidden="true">
             <img src={photoWebp(p.data.photo)} srcset={photoSrcSet(p.data.photo)} sizes="(min-width: 64rem) 384px, (min-width: 48rem) 288px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="" />
           </a>
@@ -55,9 +55,9 @@ const filters = [['all', 'All projects'], ...Object.entries(typeLabels)];
 <style>
   .filter { display: none; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-6); }
   :global(.js) .filter { display: flex; }
-  .filter button { min-height: 2.75rem; padding: 0 var(--space-4); font: inherit; font-weight: 600; background: transparent; color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: 2px; cursor: pointer; }
-  .filter button:hover { background: #fff; }
-  .filter button[aria-pressed='true'] { background: var(--color-ink); color: #fff; }
+  .filter button { min-height: 2.75rem; padding: 0 var(--space-4); font: inherit; font-weight: 600; background: #fff; color: var(--color-ink); border: 1.5px solid var(--color-line); border-radius: 999px; cursor: pointer; transition: all 0.16s ease; }
+  .filter button:hover { border-color: var(--color-ink); }
+  .filter button[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; box-shadow: 0 6px 16px rgba(14, 27, 61, 0.15); }
   .status { margin: var(--space-4) 0 0; color: var(--color-steel); font-weight: 600; }
   :global(html:not(.js)) .status { display: none; }
 
