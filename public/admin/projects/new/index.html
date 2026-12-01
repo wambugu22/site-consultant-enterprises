@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Add / Edit Project | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to add or edit a project.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Project Editor</span>
+            <h1 id="editor-heading">Add New Project</h1>
+            <p>Create or update a project case study. Uploaded photos are automatically optimized to WebP.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <a class="btn btn--ghost btn--sm" href="/admin/projects/">&larr; Published Projects</a>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <form id="project-editor">
+            <div class="grid-2">
+              <div class="field"><label for="p-title">Project Title</label><input id="p-title" type="text" required /></div>
+              <div class="field"><label for="p-slug">URL Slug</label><input id="p-slug" type="text" required placeholder="e.g. thika-industrial-warehouse" /></div>
+              <div class="field"><label for="p-location">Location</label><input id="p-location" type="text" required /></div>
+              <div class="field">
+                <label for="p-type">Type</label>
+                <select id="p-type">
+                  <option value="warehouse">Warehouse</option>
+                  <option value="residential">Residential</option>
+                  <option value="renovation">Renovation</option>
+                  <option value="civil-works">Civil Works</option>
+                </select>
+              </div>
+              <div class="field"><label for="p-delivery">Delivery Method</label><input id="p-delivery" type="text" required /></div>
+              <div class="field"><label for="p-scope">Short Scope Label</label><input id="p-scope" type="text" required /></div>
+              <div class="field"><label for="p-timeline">Timeline</label><input id="p-timeline" type="text" required placeholder="e.g. 2024 – 2025" /></div>
+              <div class="field"><label for="p-startYear">Start Year</label><input id="p-startYear" type="number" required /></div>
+              <div class="field"><label for="p-value">Contract Value (optional)</label><input id="p-value" type="text" /></div>
+              <div class="field" style="align-content: center;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                  <input id="p-showValue" type="checkbox" style="width: auto;" />
+                  <span>Show contract value publicly on site</span>
+                </label>
+              </div>
+            </div>
+            <div class="field"><label for="p-summary">Summary</label><textarea id="p-summary" required></textarea></div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="p-photo">Lead Photo Path (auto-optimized to WebP on upload)</label>
+                <input id="p-photo" type="text" required />
+                <input id="p-photo-upload" type="file" accept="image/*" />
+                <img id="p-photo-preview" class="thumb" src="" alt="Project preview" hidden style="margin-top: 0.5rem; max-width: 180px;" />
+              </div>
+              <div class="field"><label for="p-order">Display Order</label><input id="p-order" type="number" value="10" /></div>
+            </div>
+            <div class="field"><label for="p-scopeItems">Scope Items (one per line)</label><textarea id="p-scopeItems"></textarea></div>
+            <div class="field"><label for="p-body">Project Write-up (Markdown)</label><textarea id="p-body" style="min-height: 8rem;"></textarea></div>
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save &amp; Publish Project</button>
+              <a class="btn" href="/admin/projects/">Cancel</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('project-editor');
+    </script>
+  </body>
+</html>

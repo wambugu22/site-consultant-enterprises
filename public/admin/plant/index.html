@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Plant &amp; Equipment | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to manage plant and equipment.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Machinery &amp; Fleet</span>
+            <h1>Plant &amp; Equipment</h1>
+            <p>Manage equipment categories and plant gallery photos shown on the About page.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <form id="plant-form">
+            <div class="panel-head">
+              <div>
+                <h2>Plant Gallery</h2>
+                <p class="panel-sub">Photos are automatically optimized to WebP when uploaded.</p>
+              </div>
+              <button id="add-gallery-btn" class="btn btn--sm btn--sky" type="button">+ Add Gallery Photo</button>
+            </div>
+            <div id="plant-gallery-list" class="card-list"></div>
+
+            <div class="panel-head" style="margin-top: 2rem;">
+              <div>
+                <h2>Equipment List</h2>
+                <p class="panel-sub">Add, edit, or remove plant categories.</p>
+              </div>
+              <button id="add-plant-btn" class="btn btn--sm btn--sky" type="button">+ Add Plant Category</button>
+            </div>
+            <div id="about-plant-list" class="card-list"></div>
+
+            <div class="row-actions" style="margin-top: 1.5rem;">
+              <button class="btn--primary" type="submit">Save Plant &amp; Equipment</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('plant');
+    </script>
+  </body>
+</html>

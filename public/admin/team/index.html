@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Team &amp; Plant | Admin Dashboard</title>
+    <title>Team | Admin Dashboard</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
     <link rel="stylesheet" href="/admin/admin.css" />
   </head>
@@ -14,7 +14,7 @@
       <section class="login-card">
         <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
         <h1>Welcome Back</h1>
-        <p>Sign in to manage leadership, team profiles, and plant equipment.</p>
+        <p>Sign in to manage leadership and team members.</p>
         <div id="login-banner" class="notice" hidden></div>
         <form id="login-form">
           <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
@@ -28,11 +28,12 @@
       <main class="main">
         <section class="hero-banner">
           <div>
-            <span class="hero-banner__tag">About Us</span>
-            <h1>Team &amp; Plant</h1>
-            <p>Update director details, site engineering team bios/photos, and plant equipment.</p>
+            <span class="hero-banner__tag">People</span>
+            <h1>Leadership &amp; Team</h1>
+            <p>Manage director details and add, edit, or remove site engineering team members.</p>
           </div>
           <div class="hero-banner__actions">
+            <button id="add-team-btn" class="btn--primary btn--sm" type="button">+ Add Team Member</button>
             <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
           </div>
         </section>
@@ -48,14 +49,16 @@
             </div>
             <div class="field"><label for="a-dir-text">Summary</label><textarea id="a-dir-text" required></textarea></div>
 
-            <h3 class="section-sub">Team Members</h3>
+            <div class="panel-head" style="margin-top: 1.5rem;">
+              <div>
+                <h2>Team Members</h2>
+                <p class="panel-sub">Add new employees or update existing bios and WebP photos.</p>
+              </div>
+            </div>
             <div id="about-team-list" class="card-list"></div>
 
-            <h3 class="section-sub">Plant &amp; Equipment</h3>
-            <div id="about-plant-list" class="card-list"></div>
-
-            <div class="row-actions">
-              <button class="btn--primary" type="submit">Save Team &amp; Plant</button>
+            <div class="row-actions" style="margin-top: 1.5rem;">
+              <button class="btn--primary" type="submit">Save Team</button>
             </div>
           </form>
         </section>

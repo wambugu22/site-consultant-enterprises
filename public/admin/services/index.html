@@ -30,9 +30,10 @@
           <div>
             <span class="hero-banner__tag">Capabilities</span>
             <h1>Services</h1>
-            <p>Edit service summaries, deliverables, and WebP photos.</p>
+            <p>Add new services, delete services, or edit summaries, deliverables, and WebP photos.</p>
           </div>
           <div class="hero-banner__actions">
+            <button id="add-service-btn" class="btn--primary btn--sm" type="button">+ Add Service</button>
             <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
           </div>
         </section>
@@ -42,7 +43,7 @@
         <section class="panel">
           <form id="services-form">
             <div id="services-list" class="card-list"></div>
-            <div class="row-actions">
+            <div class="row-actions" style="margin-top: 1.5rem;">
               <button class="btn--primary" type="submit">Save Services</button>
             </div>
           </form>
