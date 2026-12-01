@@ -14,7 +14,7 @@
       <section class="login-card">
         <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
         <h1>Welcome Back</h1>
-        <p>Sign in to manage services and photos.</p>
+        <p>Sign in to manage services.</p>
         <div id="login-banner" class="notice" hidden></div>
         <form id="login-form">
           <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
@@ -30,10 +30,10 @@
           <div>
             <span class="hero-banner__tag">Capabilities</span>
             <h1>Services</h1>
-            <p>Add new services, delete services, or edit summaries, deliverables, and WebP photos.</p>
+            <p>Add new services, edit details on a dedicated page, or remove services.</p>
           </div>
           <div class="hero-banner__actions">
-            <button id="add-service-btn" class="btn--primary btn--sm" type="button">+ Add Service</button>
+            <a class="btn btn--primary btn--sm" href="/admin/services/edit/">+ Add Service</a>
             <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
           </div>
         </section>
@@ -41,12 +41,13 @@
         <div id="status-banner" class="notice" hidden></div>
 
         <section class="panel">
-          <form id="services-form">
-            <div id="services-list" class="card-list"></div>
-            <div class="row-actions" style="margin-top: 1.5rem;">
-              <button class="btn--primary" type="submit">Save Services</button>
+          <div class="panel-head">
+            <div>
+              <h2>All Services</h2>
+              <p class="panel-sub">Click Edit Service to open the dedicated editor page.</p>
             </div>
-          </form>
+          </div>
+          <div id="services-list" class="card-list"></div>
         </section>
       </main>
     </div>

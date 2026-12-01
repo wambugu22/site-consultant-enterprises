@@ -94,6 +94,11 @@ async function uploadFile(file) {
 function renderSidebar(activePage) {
   const sidebar = $('admin-sidebar');
   if (!sidebar) return;
+  const activeNav = activePage === 'team-editor' ? 'team'
+    : activePage === 'service-editor' ? 'services'
+    : activePage === 'plant-editor' ? 'plant'
+    : activePage;
+
   const links = [
     { id: 'overview', href: '/admin/', label: 'Overview', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>' },
     { id: 'enquiries', href: '/admin/enquiries/', label: 'Quote Enquiries', countId: 'count-enquiries', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>' },
@@ -114,7 +119,7 @@ function renderSidebar(activePage) {
       <p class="sidebar__label">Workspace</p>
       <nav class="nav-list" aria-label="Admin sections">
         ${links.map((l) => `
-          <a class="nav-link ${l.id === activePage ? 'is-active' : ''}" href="${l.href}">
+          <a class="nav-link ${l.id === activeNav ? 'is-active' : ''}" href="${l.href}">
             <span class="nav-link__left">${l.icon}<span>${l.label}</span></span>
             ${l.countId ? `<span id="${l.countId}" class="nav-link__count">0</span>` : ''}
           </a>
@@ -397,76 +402,89 @@ function renderContactPage() {
   $('s-compliance').value = s.complianceStatement || '';
 }
 
-function renderTeamPage() {
+function renderTeamListPage() {
   const a = state.about || {};
-  if (!$('a-dir-name')) return;
-  $('a-dir-name').value = a.director?.name || '';
-  $('a-dir-role').value = a.director?.role || '';
-  $('a-dir-text').value = a.director?.text || '';
-
+  const dirRoot = $('director-summary');
   const teamRoot = $('about-team-list');
+  if (!dirRoot || !teamRoot) return;
+
+  dirRoot.innerHTML = `
+    <div class="item-card">
+      <div class="item-head">
+        <strong>${escapeHtml(a.director?.name || '')}</strong>
+        <span class="badge">${escapeHtml(a.director?.role || 'Director')}</span>
+      </div>
+      <p style="margin: 0.25rem 0 0.75rem; color: var(--steel);">${escapeHtml(a.director?.text || '')}</p>
+      <a class="btn btn--sm btn--sky" href="/admin/team/edit/?kind=director">Edit Director</a>
+    </div>
+  `;
+
   teamRoot.innerHTML = '';
   (a.team || []).forEach((m, idx) => {
     const card = document.createElement('div');
     card.className = 'item-card project-card';
     card.innerHTML = `
-      <img class="thumb" data-team-preview="${idx}" src="${escapeAttr(m.photo || '/assets/logo.webp')}" alt="${escapeAttr(m.name)}" loading="lazy" decoding="async" />
+      <img class="thumb" src="${escapeAttr(m.photo || '/assets/logo.webp')}" alt="${escapeAttr(m.name)}" loading="lazy" decoding="async" />
       <div>
         <div class="item-head">
-          <strong>${escapeHtml(m.name || 'New Team Member')}</strong>
-          <button type="button" class="btn--sm btn--danger" data-remove-team="${idx}">Remove</button>
+          <strong>${escapeHtml(m.name)}</strong>
+          <span class="badge">${escapeHtml(m.role)}</span>
         </div>
-        <div class="grid-2">
-          <div class="field"><label>Name</label><input type="text" data-team-name="${idx}" value="${escapeAttr(m.name)}" required /></div>
-          <div class="field"><label>Role</label><input type="text" data-team-role="${idx}" value="${escapeAttr(m.role)}" required /></div>
+        <p style="margin: 0.25rem 0 0; color: var(--steel); font-size: 0.92rem;">${escapeHtml((m.text || [])[0] || '')}</p>
+        <div class="row-actions">
+          <a class="btn btn--sm btn--sky" href="/admin/team/edit/?kind=member&index=${idx}">Edit Member</a>
+          <button type="button" class="btn--sm btn--danger" data-remove-team="${idx}">Delete</button>
         </div>
-        <div class="field">
-          <label>Photo Path (auto-optimized to WebP on upload)</label>
-          <input type="text" data-team-photo="${idx}" value="${escapeAttr(m.photo)}" />
-          <input type="file" accept="image/*" data-team-upload="${idx}" />
-        </div>
-        <div class="field"><label>Photo Alt Text</label><input type="text" data-team-alt="${idx}" value="${escapeAttr(m.alt || '')}" /></div>
-        <div class="field" style="margin-bottom: 0;"><label>Bio (one paragraph per line)</label><textarea data-team-text="${idx}">${escapeHtml((m.text || []).join('\n'))}</textarea></div>
       </div>
     `;
-    card.querySelector(`[data-team-upload="${idx}"]`).addEventListener('change', async (ev) => {
-      const f = ev.target.files?.[0];
-      if (!f) return;
+    card.querySelector(`[data-remove-team="${idx}"]`).addEventListener('click', async () => {
+      if (!confirm(`Delete team member "${m.name}"?`)) return;
       try {
-        showBanner('Optimizing photo to WebP and uploading...');
-        const { path, sizeKb } = await uploadFile(f);
-        card.querySelector(`[data-team-photo="${idx}"]`).value = path;
-        card.querySelector(`[data-team-preview="${idx}"]`).src = path;
-        showBanner(`Optimized to WebP (${sizeKb} KB) and uploaded. Click Save Team to publish.`, 'ok');
+        const nextAbout = { ...state.about, team: (state.about.team || []).filter((_, i) => i !== idx) };
+        showBanner('Removing team member...');
+        await api('saveAbout', { method: 'POST', body: { about: nextAbout } });
+        state.about = nextAbout;
+        renderTeamListPage();
+        showBanner('Team member removed. Vercel will rebuild automatically.', 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
-    });
-    card.querySelector(`[data-remove-team="${idx}"]`).addEventListener('click', () => {
-      if (!confirm(`Remove ${m.name || 'this team member'}?`)) return;
-      syncTeamInputsToState();
-      state.about.team.splice(idx, 1);
-      renderTeamPage();
     });
     teamRoot.appendChild(card);
   });
 }
 
-function syncTeamInputsToState() {
-  state.about.director = {
-    name: $('a-dir-name').value.trim(),
-    role: $('a-dir-role').value.trim(),
-    text: $('a-dir-text').value.trim(),
-  };
-  state.about.team = (state.about.team || []).map((m, idx) => ({
-    ...m,
-    name: document.querySelector(`[data-team-name="${idx}"]`)?.value.trim() ?? m.name,
-    role: document.querySelector(`[data-team-role="${idx}"]`)?.value.trim() ?? m.role,
-    photo: document.querySelector(`[data-team-photo="${idx}"]`)?.value.trim() ?? m.photo,
-    alt: document.querySelector(`[data-team-alt="${idx}"]`)?.value.trim() ?? m.alt,
-    text: (document.querySelector(`[data-team-text="${idx}"]`)?.value ?? '').split('\n').map((s) => s.trim()).filter(Boolean),
-  }));
+function renderTeamEditorPage() {
+  const params = new URLSearchParams(location.search);
+  const kind = params.get('kind') || 'member';
+  const idxParam = params.get('index');
+  const isDirector = kind === 'director';
+
+  if (isDirector) {
+    const d = state.about?.director || {};
+    if ($('team-editor-heading')) $('team-editor-heading').textContent = 'Edit Director';
+    $('dir-fields').hidden = false;
+    $('member-fields').hidden = true;
+    $('d-name').value = d.name || '';
+    $('d-role').value = d.role || '';
+    $('d-text').value = d.text || '';
+    return;
+  }
+
+  $('dir-fields').hidden = true;
+  $('member-fields').hidden = false;
+  const idx = idxParam !== null ? Number(idxParam) : -1;
+  const m = idx >= 0 ? (state.about?.team || [])[idx] : null;
+  if ($('team-editor-heading')) $('team-editor-heading').textContent = m ? `Edit: ${m.name}` : 'Add New Team Member';
+  $('m-name').value = m?.name || '';
+  $('m-role').value = m?.role || '';
+  $('m-photo').value = m?.photo || '/assets/about/company-site.webp';
+  $('m-alt').value = m?.alt || '';
+  $('m-text').value = Array.isArray(m?.text) ? m.text.join('\n') : '';
+  if ($('m-photo-preview')) {
+    $('m-photo-preview').src = m?.photo || '/assets/about/company-site.webp';
+  }
 }
 
-function renderPlantPage() {
+function renderPlantListPage() {
   const a = state.about || {};
   const galRoot = $('plant-gallery-list');
   const plantRoot = $('about-plant-list');
@@ -477,38 +495,27 @@ function renderPlantPage() {
     const card = document.createElement('div');
     card.className = 'item-card project-card';
     card.innerHTML = `
-      <img class="thumb" data-gal-preview="${idx}" src="${escapeAttr(g.src || '/assets/about/plant-excavator.webp')}" alt="${escapeAttr(g.caption)}" loading="lazy" decoding="async" />
+      <img class="thumb" src="${escapeAttr(g.src || '/assets/about/plant-excavator.webp')}" alt="${escapeAttr(g.caption)}" loading="lazy" decoding="async" />
       <div>
         <div class="item-head">
           <strong>${escapeHtml(g.caption || 'Plant Photo')}</strong>
-          <button type="button" class="btn--sm btn--danger" data-remove-gal="${idx}">Remove</button>
         </div>
-        <div class="field">
-          <label>Photo Path (auto-optimized to WebP on upload)</label>
-          <input type="text" data-gal-src="${idx}" value="${escapeAttr(g.src)}" />
-          <input type="file" accept="image/*" data-gal-upload="${idx}" />
-        </div>
-        <div class="grid-2">
-          <div class="field" style="margin-bottom: 0;"><label>Caption</label><input type="text" data-gal-cap="${idx}" value="${escapeAttr(g.caption)}" /></div>
-          <div class="field" style="margin-bottom: 0;"><label>Alt Text</label><input type="text" data-gal-alt="${idx}" value="${escapeAttr(g.alt)}" /></div>
+        <p style="margin: 0.25rem 0 0; color: var(--steel); font-size: 0.9rem;">${escapeHtml(g.alt || '')}</p>
+        <div class="row-actions">
+          <a class="btn btn--sm btn--sky" href="/admin/plant/edit/?kind=gallery&index=${idx}">Edit Photo</a>
+          <button type="button" class="btn--sm btn--danger" data-remove-gal="${idx}">Delete</button>
         </div>
       </div>
     `;
-    card.querySelector(`[data-gal-upload="${idx}"]`).addEventListener('change', async (ev) => {
-      const f = ev.target.files?.[0];
-      if (!f) return;
+    card.querySelector(`[data-remove-gal="${idx}"]`).addEventListener('click', async () => {
+      if (!confirm('Delete this plant photo?')) return;
       try {
-        showBanner('Optimizing plant photo to WebP...');
-        const { path, sizeKb } = await uploadFile(f);
-        card.querySelector(`[data-gal-src="${idx}"]`).value = path;
-        card.querySelector(`[data-gal-preview="${idx}"]`).src = path;
-        showBanner(`Optimized to WebP (${sizeKb} KB). Click Save Plant & Equipment to publish.`, 'ok');
+        const nextAbout = { ...state.about, plantGallery: (state.about.plantGallery || []).filter((_, i) => i !== idx) };
+        await api('saveAbout', { method: 'POST', body: { about: nextAbout } });
+        state.about = nextAbout;
+        renderPlantListPage();
+        showBanner('Plant photo deleted. Vercel will rebuild automatically.', 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
-    });
-    card.querySelector(`[data-remove-gal="${idx}"]`).addEventListener('click', () => {
-      syncPlantInputsToState();
-      state.about.plantGallery.splice(idx, 1);
-      renderPlantPage();
     });
     galRoot.appendChild(card);
   });
@@ -518,34 +525,55 @@ function renderPlantPage() {
     const card = document.createElement('div');
     card.className = 'item-card';
     card.innerHTML = `
-      <div class="grid-2">
-        <div class="field" style="margin-bottom: 0;"><label>Category</label><input type="text" data-plant-name="${idx}" value="${escapeAttr(row.name)}" required /></div>
-        <div class="field" style="margin-bottom: 0;"><label>Equipment Items</label><input type="text" data-plant-items="${idx}" value="${escapeAttr(row.items)}" required /></div>
+      <div class="item-head">
+        <strong>${escapeHtml(row.name)}</strong>
       </div>
-      <div class="row-actions"><button type="button" class="btn--sm btn--danger" data-remove-plant="${idx}">Remove Category</button></div>
+      <p style="margin: 0.25rem 0 0; color: var(--steel);">${escapeHtml(row.items)}</p>
+      <div class="row-actions">
+        <a class="btn btn--sm btn--sky" href="/admin/plant/edit/?kind=item&index=${idx}">Edit Category</a>
+        <button type="button" class="btn--sm btn--danger" data-remove-plant="${idx}">Delete</button>
+      </div>
     `;
-    card.querySelector(`[data-remove-plant="${idx}"]`).addEventListener('click', () => {
-      syncPlantInputsToState();
-      state.about.plant.splice(idx, 1);
-      renderPlantPage();
+    card.querySelector(`[data-remove-plant="${idx}"]`).addEventListener('click', async () => {
+      if (!confirm(`Delete plant category "${row.name}"?`)) return;
+      try {
+        const nextAbout = { ...state.about, plant: (state.about.plant || []).filter((_, i) => i !== idx) };
+        await api('saveAbout', { method: 'POST', body: { about: nextAbout } });
+        state.about = nextAbout;
+        renderPlantListPage();
+        showBanner('Plant category deleted. Vercel will rebuild automatically.', 'ok');
+      } catch (err) { showBanner(err.message, 'err'); }
     });
     plantRoot.appendChild(card);
   });
 }
 
-function syncPlantInputsToState() {
-  state.about.plantGallery = (state.about.plantGallery || []).map((g, idx) => ({
-    src: document.querySelector(`[data-gal-src="${idx}"]`)?.value.trim() ?? g.src,
-    caption: document.querySelector(`[data-gal-cap="${idx}"]`)?.value.trim() ?? g.caption,
-    alt: document.querySelector(`[data-gal-alt="${idx}"]`)?.value.trim() ?? g.alt,
-  }));
-  state.about.plant = (state.about.plant || []).map((row, idx) => ({
-    name: document.querySelector(`[data-plant-name="${idx}"]`)?.value.trim() ?? row.name,
-    items: document.querySelector(`[data-plant-items="${idx}"]`)?.value.trim() ?? row.items,
-  }));
+function renderPlantEditorPage() {
+  const params = new URLSearchParams(location.search);
+  const kind = params.get('kind') || 'item';
+  const idxParam = params.get('index');
+  const idx = idxParam !== null ? Number(idxParam) : -1;
+
+  if (kind === 'gallery') {
+    $('gal-fields').hidden = false;
+    $('plant-fields').hidden = true;
+    const g = idx >= 0 ? (state.about?.plantGallery || [])[idx] : null;
+    $('plant-editor-heading').textContent = g ? `Edit Photo: ${g.caption}` : 'Add Plant Gallery Photo';
+    $('g-src').value = g?.src || '/assets/about/plant-excavator.webp';
+    $('g-caption').value = g?.caption || '';
+    $('g-alt').value = g?.alt || '';
+    $('g-preview').src = g?.src || '/assets/about/plant-excavator.webp';
+  } else {
+    $('gal-fields').hidden = true;
+    $('plant-fields').hidden = false;
+    const row = idx >= 0 ? (state.about?.plant || [])[idx] : null;
+    $('plant-editor-heading').textContent = row ? `Edit Category: ${row.name}` : 'Add Plant Category';
+    $('pl-name').value = row?.name || '';
+    $('pl-items').value = row?.items || '';
+  }
 }
 
-function renderServicesPage() {
+function renderServicesListPage() {
   const root = $('services-list');
   if (!root) return;
   root.innerHTML = '';
@@ -553,68 +581,49 @@ function renderServicesPage() {
     const card = document.createElement('div');
     card.className = 'item-card project-card';
     card.innerHTML = `
-      <img class="thumb" data-srv-preview="${idx}" src="${escapeAttr(s.image?.src || '/assets/services/building-construction.webp')}" alt="${escapeAttr(s.title)}" loading="lazy" decoding="async" />
+      <img class="thumb" src="${escapeAttr(s.image?.src || '/assets/services/building-construction.webp')}" alt="${escapeAttr(s.title)}" loading="lazy" decoding="async" />
       <div>
         <div class="item-head">
-          <strong>${escapeHtml(s.title || 'New Service')}</strong>
-          <button type="button" class="btn--sm btn--danger" data-remove-srv="${idx}">Delete Service</button>
+          <strong>${escapeHtml(s.title)}</strong>
+          ${s.typeLabel ? `<span class="badge">${escapeHtml(s.typeLabel)}</span>` : ''}
         </div>
-        <div class="grid-2">
-          <div class="field"><label>Title</label><input type="text" data-srv-title="${idx}" value="${escapeAttr(s.title)}" required /></div>
-          <div class="field"><label>URL Slug</label><input type="text" data-srv-slug="${idx}" value="${escapeAttr(s.slug)}" required /></div>
-          <div class="field"><label>Type Label</label><input type="text" data-srv-type="${idx}" value="${escapeAttr(s.typeLabel || '')}" /></div>
-          <div class="field">
-            <label>Photo Path (auto-optimized to WebP)</label>
-            <input type="text" data-srv-img="${idx}" value="${escapeAttr(s.image?.src || '')}" />
-            <input type="file" accept="image/*" data-srv-upload="${idx}" />
-          </div>
+        <p style="margin: 0.25rem 0 0; color: var(--steel); font-size: 0.92rem;">${escapeHtml(s.summary)}</p>
+        <div class="row-actions">
+          <a class="btn btn--sm btn--sky" href="/admin/services/edit/?index=${idx}">Edit Service</a>
+          <a class="btn btn--sm" href="/services#${escapeAttr(s.slug)}" target="_blank" rel="noopener">Preview</a>
+          <button type="button" class="btn--sm btn--danger" data-remove-srv="${idx}">Delete</button>
         </div>
-        <div class="field"><label>Summary</label><textarea data-srv-summary="${idx}" required>${escapeHtml(s.summary)}</textarea></div>
-        <div class="field" style="margin-bottom: 0;"><label>Deliverables (one per line)</label><textarea data-srv-deliv="${idx}">${escapeHtml((s.deliverables || []).join('\n'))}</textarea></div>
       </div>
     `;
-    card.querySelector(`[data-srv-upload="${idx}"]`).addEventListener('change', async (ev) => {
-      const f = ev.target.files?.[0];
-      if (!f) return;
+    card.querySelector(`[data-remove-srv="${idx}"]`).addEventListener('click', async () => {
+      if (!confirm(`Delete service "${s.title}"?`)) return;
       try {
-        showBanner('Optimizing service photo to WebP...');
-        const { path, sizeKb } = await uploadFile(f);
-        card.querySelector(`[data-srv-img="${idx}"]`).value = path;
-        card.querySelector(`[data-srv-preview="${idx}"]`).src = path;
-        showBanner(`Optimized to WebP (${sizeKb} KB). Click Save Services to publish.`, 'ok');
+        const nextServices = { services: (state.services?.services || []).filter((_, i) => i !== idx) };
+        showBanner('Deleting service...');
+        await api('saveServices', { method: 'POST', body: { services: nextServices } });
+        state.services = nextServices;
+        updateSidebarCounts();
+        renderServicesListPage();
+        showBanner('Service deleted. Vercel will rebuild automatically.', 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
-    });
-    card.querySelector(`[data-remove-srv="${idx}"]`).addEventListener('click', () => {
-      if (!confirm(`Delete service "${s.title || 'this service'}"?`)) return;
-      syncServicesInputsToState();
-      state.services.services.splice(idx, 1);
-      renderServicesPage();
     });
     root.appendChild(card);
   });
 }
 
-function syncServicesInputsToState() {
-  state.services = {
-    services: (state.services?.services || []).map((s, idx) => {
-      const title = document.querySelector(`[data-srv-title="${idx}"]`)?.value.trim() ?? s.title;
-      const slugVal = document.querySelector(`[data-srv-slug="${idx}"]`)?.value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const typeLabel = document.querySelector(`[data-srv-type="${idx}"]`)?.value.trim() ?? '';
-      return {
-        ...s,
-        slug: slugVal,
-        title,
-        type: s.type ?? null,
-        typeLabel: typeLabel || null,
-        summary: document.querySelector(`[data-srv-summary="${idx}"]`)?.value.trim() ?? s.summary,
-        image: {
-          alt: s.image?.alt || title,
-          src: document.querySelector(`[data-srv-img="${idx}"]`)?.value.trim() ?? s.image?.src,
-        },
-        deliverables: (document.querySelector(`[data-srv-deliv="${idx}"]`)?.value ?? '').split('\n').map((x) => x.trim()).filter(Boolean),
-      };
-    }),
-  };
+function renderServiceEditorPage() {
+  const idxParam = new URLSearchParams(location.search).get('index');
+  const idx = idxParam !== null ? Number(idxParam) : -1;
+  const s = idx >= 0 ? (state.services?.services || [])[idx] : null;
+  if ($('srv-editor-heading')) $('srv-editor-heading').textContent = s ? `Edit: ${s.title}` : 'Add New Service';
+  $('sv-title').value = s?.title || '';
+  $('sv-slug').value = s?.slug || '';
+  $('sv-type').value = s?.typeLabel || '';
+  $('sv-summary').value = s?.summary || '';
+  $('sv-img').value = s?.image?.src || '/assets/services/building-construction.webp';
+  $('sv-alt').value = s?.image?.alt || '';
+  $('sv-deliv').value = Array.isArray(s?.deliverables) ? s.deliverables.join('\n') : '';
+  if ($('sv-preview')) $('sv-preview').src = s?.image?.src || '/assets/services/building-construction.webp';
 }
 
 function bindPageEvents(page) {
@@ -639,11 +648,8 @@ function bindPageEvents(page) {
         showBanner('Optimizing project photo to WebP and uploading...');
         const { path, sizeKb } = await uploadFile(f);
         $('p-photo').value = path;
-        if ($('p-photo-preview')) {
-          $('p-photo-preview').src = path;
-          $('p-photo-preview').hidden = false;
-        }
-        showBanner(`Optimized to WebP (${sizeKb} KB) and uploaded. Click Save Project to publish.`, 'ok');
+        if ($('p-photo-preview')) { $('p-photo-preview').src = path; $('p-photo-preview').hidden = false; }
+        showBanner(`Optimized to WebP (${sizeKb} KB) and uploaded. Click Save & Publish Project.`, 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
     });
     $('project-editor')?.addEventListener('submit', async (e) => {
@@ -672,8 +678,8 @@ function bindPageEvents(page) {
       try {
         showBanner('Saving project to GitHub...');
         await api('saveProject', { method: 'POST', body: { slug, data, body: $('p-body').value } });
-        showBanner('Project saved! Redirecting to Published Projects...', 'ok');
-        setTimeout(() => { location.href = '/admin/projects/'; }, 900);
+        showBanner('Project saved! Redirecting...', 'ok');
+        setTimeout(() => { location.href = '/admin/projects/'; }, 800);
       } catch (err) { showBanner(err.message, 'err'); }
     });
   }
@@ -701,77 +707,143 @@ function bindPageEvents(page) {
     });
   }
 
-  if (page === 'team') {
-    $('add-team-btn')?.addEventListener('click', () => {
-      syncTeamInputsToState();
-      state.about.team = state.about.team || [];
-      state.about.team.push({
-        name: '',
-        role: '',
-        photo: '/assets/about/company-site.webp',
-        alt: '',
-        text: [''],
-      });
-      renderTeamPage();
+  if (page === 'team-editor') {
+    $('m-photo-upload')?.addEventListener('change', async (ev) => {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      try {
+        showBanner('Optimizing photo to WebP...');
+        const { path, sizeKb } = await uploadFile(f);
+        $('m-photo').value = path;
+        $('m-photo-preview').src = path;
+        showBanner(`Optimized to WebP (${sizeKb} KB). Click Save to publish.`, 'ok');
+      } catch (err) { showBanner(err.message, 'err'); }
     });
-    $('about-form')?.addEventListener('submit', async (e) => {
+    $('team-editor-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      syncTeamInputsToState();
+      const params = new URLSearchParams(location.search);
+      const kind = params.get('kind') || 'member';
+      const idxParam = params.get('index');
+      const nextAbout = { ...state.about };
+
+      if (kind === 'director') {
+        nextAbout.director = {
+          name: $('d-name').value.trim(),
+          role: $('d-role').value.trim(),
+          text: $('d-text').value.trim(),
+        };
+      } else {
+        const entry = {
+          name: $('m-name').value.trim(),
+          role: $('m-role').value.trim(),
+          photo: $('m-photo').value.trim(),
+          alt: $('m-alt').value.trim() || $('m-name').value.trim(),
+          text: $('m-text').value.split('\n').map((s) => s.trim()).filter(Boolean),
+        };
+        const list = [...(nextAbout.team || [])];
+        if (idxParam !== null && Number(idxParam) >= 0) list[Number(idxParam)] = entry;
+        else list.push(entry);
+        nextAbout.team = list;
+      }
+
       try {
         showBanner('Saving team to GitHub...');
-        await api('saveAbout', { method: 'POST', body: { about: state.about } });
-        showBanner('Team saved to GitHub. Vercel will rebuild automatically.', 'ok');
+        await api('saveAbout', { method: 'POST', body: { about: nextAbout } });
+        showBanner('Saved! Redirecting...', 'ok');
+        setTimeout(() => { location.href = '/admin/team/'; }, 800);
       } catch (err) { showBanner(err.message, 'err'); }
     });
   }
 
-  if (page === 'plant') {
-    $('add-plant-btn')?.addEventListener('click', () => {
-      syncPlantInputsToState();
-      state.about.plant = state.about.plant || [];
-      state.about.plant.push({ name: '', items: '' });
-      renderPlantPage();
+  if (page === 'plant-editor') {
+    $('g-upload')?.addEventListener('change', async (ev) => {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      try {
+        showBanner('Optimizing plant photo to WebP...');
+        const { path, sizeKb } = await uploadFile(f);
+        $('g-src').value = path;
+        $('g-preview').src = path;
+        showBanner(`Optimized to WebP (${sizeKb} KB). Click Save to publish.`, 'ok');
+      } catch (err) { showBanner(err.message, 'err'); }
     });
-    $('add-gallery-btn')?.addEventListener('click', () => {
-      syncPlantInputsToState();
-      state.about.plantGallery = state.about.plantGallery || [];
-      state.about.plantGallery.push({ src: '/assets/about/plant-excavator.webp', caption: '', alt: '' });
-      renderPlantPage();
-    });
-    $('plant-form')?.addEventListener('submit', async (e) => {
+    $('plant-editor-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      syncPlantInputsToState();
+      const params = new URLSearchParams(location.search);
+      const kind = params.get('kind') || 'item';
+      const idxParam = params.get('index');
+      const nextAbout = { ...state.about };
+
+      if (kind === 'gallery') {
+        const entry = {
+          src: $('g-src').value.trim(),
+          caption: $('g-caption').value.trim(),
+          alt: $('g-alt').value.trim() || $('g-caption').value.trim(),
+        };
+        const list = [...(nextAbout.plantGallery || [])];
+        if (idxParam !== null && Number(idxParam) >= 0) list[Number(idxParam)] = entry;
+        else list.push(entry);
+        nextAbout.plantGallery = list;
+      } else {
+        const entry = { name: $('pl-name').value.trim(), items: $('pl-items').value.trim() };
+        const list = [...(nextAbout.plant || [])];
+        if (idxParam !== null && Number(idxParam) >= 0) list[Number(idxParam)] = entry;
+        else list.push(entry);
+        nextAbout.plant = list;
+      }
+
       try {
         showBanner('Saving plant & equipment to GitHub...');
-        await api('saveAbout', { method: 'POST', body: { about: state.about } });
-        showBanner('Plant & equipment saved to GitHub. Vercel will rebuild automatically.', 'ok');
+        await api('saveAbout', { method: 'POST', body: { about: nextAbout } });
+        showBanner('Saved! Redirecting...', 'ok');
+        setTimeout(() => { location.href = '/admin/plant/'; }, 800);
       } catch (err) { showBanner(err.message, 'err'); }
     });
   }
 
-  if (page === 'services') {
-    $('add-service-btn')?.addEventListener('click', () => {
-      syncServicesInputsToState();
-      state.services.services = state.services.services || [];
-      state.services.services.push({
-        slug: `service-${Date.now().toString().slice(-4)}`,
-        title: '',
-        type: null,
-        typeLabel: '',
-        summary: '',
-        deliverables: [''],
-        image: { src: '/assets/services/building-construction.webp', alt: '' },
-      });
-      renderServicesPage();
-    });
-    $('services-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      syncServicesInputsToState();
+  if (page === 'service-editor') {
+    $('sv-upload')?.addEventListener('change', async (ev) => {
+      const f = ev.target.files?.[0];
+      if (!f) return;
       try {
-        showBanner('Saving services...');
-        await api('saveServices', { method: 'POST', body: { services: state.services } });
-        updateSidebarCounts();
-        showBanner('Services saved to GitHub. Vercel will rebuild automatically.', 'ok');
+        showBanner('Optimizing service photo to WebP...');
+        const { path, sizeKb } = await uploadFile(f);
+        $('sv-img').value = path;
+        $('sv-preview').src = path;
+        showBanner(`Optimized to WebP (${sizeKb} KB). Click Save to publish.`, 'ok');
+      } catch (err) { showBanner(err.message, 'err'); }
+    });
+    $('service-editor-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idxParam = new URLSearchParams(location.search).get('index');
+      const title = $('sv-title').value.trim();
+      const slug = ($('sv-slug').value.trim() || title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const typeLabel = $('sv-type').value.trim();
+      const existingList = [...(state.services?.services || [])];
+      const existing = idxParam !== null && Number(idxParam) >= 0 ? existingList[Number(idxParam)] : null;
+
+      const entry = {
+        ...(existing || {}),
+        slug,
+        title,
+        type: existing?.type ?? null,
+        typeLabel: typeLabel || null,
+        summary: $('sv-summary').value.trim(),
+        deliverables: $('sv-deliv').value.split('\n').map((s) => s.trim()).filter(Boolean),
+        image: {
+          src: $('sv-img').value.trim(),
+          alt: $('sv-alt').value.trim() || title,
+        },
+      };
+
+      if (existing) existingList[Number(idxParam)] = entry;
+      else existingList.push(entry);
+
+      try {
+        showBanner('Saving service to GitHub...');
+        await api('saveServices', { method: 'POST', body: { services: { services: existingList } } });
+        showBanner('Service saved! Redirecting...', 'ok');
+        setTimeout(() => { location.href = '/admin/services/'; }, 800);
       } catch (err) { showBanner(err.message, 'err'); }
     });
   }
@@ -792,9 +864,12 @@ async function loadAndRender(page) {
   if (page === 'projects') renderProjectsListPage();
   if (page === 'project-editor') renderProjectEditorPage();
   if (page === 'contact') renderContactPage();
-  if (page === 'team') renderTeamPage();
-  if (page === 'plant') renderPlantPage();
-  if (page === 'services') renderServicesPage();
+  if (page === 'team') renderTeamListPage();
+  if (page === 'team-editor') renderTeamEditorPage();
+  if (page === 'plant') renderPlantListPage();
+  if (page === 'plant-editor') renderPlantEditorPage();
+  if (page === 'services') renderServicesListPage();
+  if (page === 'service-editor') renderServiceEditorPage();
 
   hideBanners();
 }

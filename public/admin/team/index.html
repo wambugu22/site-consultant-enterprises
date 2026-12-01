@@ -14,7 +14,7 @@
       <section class="login-card">
         <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
         <h1>Welcome Back</h1>
-        <p>Sign in to manage leadership and team members.</p>
+        <p>Sign in to view and manage team members.</p>
         <div id="login-banner" class="notice" hidden></div>
         <form id="login-form">
           <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
@@ -30,10 +30,10 @@
           <div>
             <span class="hero-banner__tag">People</span>
             <h1>Leadership &amp; Team</h1>
-            <p>Manage director details and add, edit, or remove site engineering team members.</p>
+            <p>Add new employees, edit bios on their own page, or remove team members.</p>
           </div>
           <div class="hero-banner__actions">
-            <button id="add-team-btn" class="btn--primary btn--sm" type="button">+ Add Team Member</button>
+            <a class="btn btn--primary btn--sm" href="/admin/team/edit/?kind=member">+ Add Team Member</a>
             <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
           </div>
         </section>
@@ -41,26 +41,18 @@
         <div id="status-banner" class="notice" hidden></div>
 
         <section class="panel">
-          <form id="about-form">
-            <h3 class="section-sub" style="margin-top: 0;">Director</h3>
-            <div class="grid-2">
-              <div class="field"><label for="a-dir-name">Name</label><input id="a-dir-name" type="text" required /></div>
-              <div class="field"><label for="a-dir-role">Role</label><input id="a-dir-role" type="text" required /></div>
-            </div>
-            <div class="field"><label for="a-dir-text">Summary</label><textarea id="a-dir-text" required></textarea></div>
+          <div class="panel-head">
+            <div><h2>Director</h2></div>
+          </div>
+          <div id="director-summary" class="card-list"></div>
 
-            <div class="panel-head" style="margin-top: 1.5rem;">
-              <div>
-                <h2>Team Members</h2>
-                <p class="panel-sub">Add new employees or update existing bios and WebP photos.</p>
-              </div>
+          <div class="panel-head" style="margin-top: 2rem;">
+            <div>
+              <h2>Team Members</h2>
+              <p class="panel-sub">Click Edit Member to open the dedicated profile editor.</p>
             </div>
-            <div id="about-team-list" class="card-list"></div>
-
-            <div class="row-actions" style="margin-top: 1.5rem;">
-              <button class="btn--primary" type="submit">Save Team</button>
-            </div>
-          </form>
+          </div>
+          <div id="about-team-list" class="card-list"></div>
         </section>
       </main>
     </div>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Edit Service | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to edit services.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Service Editor</span>
+            <h1 id="srv-editor-heading">Add New Service</h1>
+            <p>Update service details, deliverables, and WebP photo.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <a class="btn btn--ghost btn--sm" href="/admin/services/">&larr; Back to Services</a>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <form id="service-editor-form">
+            <div class="grid-2">
+              <div class="field"><label for="sv-title">Service Title</label><input id="sv-title" type="text" required /></div>
+              <div class="field"><label for="sv-slug">URL Slug (auto-generated if blank)</label><input id="sv-slug" type="text" placeholder="e.g. fabrication" /></div>
+              <div class="field"><label for="sv-type">Type Label (optional)</label><input id="sv-type" type="text" placeholder="e.g. warehouse, fabrication" /></div>
+              <div class="field"><label for="sv-alt">Photo Alt Text</label><input id="sv-alt" type="text" /></div>
+            </div>
+            <div class="field"><label for="sv-summary">Summary</label><textarea id="sv-summary" required></textarea></div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="sv-img">Photo Path (auto-optimized to WebP on upload)</label>
+                <input id="sv-img" type="text" required />
+                <input id="sv-upload" type="file" accept="image/*" />
+              </div>
+              <div class="field">
+                <label>Photo Preview</label>
+                <img id="sv-preview" class="thumb" src="/assets/services/building-construction.webp" alt="Service preview" style="max-width: 180px;" />
+              </div>
+            </div>
+            <div class="field"><label for="sv-deliv">Deliverables (one per line)</label><textarea id="sv-deliv" style="min-height: 7rem;"></textarea></div>
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save &amp; Publish Service</button>
+              <a class="btn" href="/admin/services/">Cancel</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('service-editor');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Edit Team | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to edit team profiles.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Team Editor</span>
+            <h1 id="team-editor-heading">Add New Team Member</h1>
+            <p>Update details and upload a photo (auto-optimized to WebP).</p>
+          </div>
+          <div class="hero-banner__actions">
+            <a class="btn btn--ghost btn--sm" href="/admin/team/">&larr; Back to Team</a>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <form id="team-editor-form">
+            <div id="dir-fields" hidden>
+              <div class="grid-2">
+                <div class="field"><label for="d-name">Director Name</label><input id="d-name" type="text" /></div>
+                <div class="field"><label for="d-role">Role</label><input id="d-role" type="text" /></div>
+              </div>
+              <div class="field"><label for="d-text">Summary</label><textarea id="d-text"></textarea></div>
+            </div>
+
+            <div id="member-fields" hidden>
+              <div class="grid-2">
+                <div class="field"><label for="m-name">Full Name</label><input id="m-name" type="text" /></div>
+                <div class="field"><label for="m-role">Role / Title</label><input id="m-role" type="text" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="m-photo">Photo Path (auto-optimized to WebP on upload)</label>
+                  <input id="m-photo" type="text" />
+                  <input id="m-photo-upload" type="file" accept="image/*" />
+                </div>
+                <div class="field">
+                  <label>Photo Preview</label>
+                  <img id="m-photo-preview" class="thumb" src="/assets/about/company-site.webp" alt="Team photo preview" style="max-width: 160px;" />
+                </div>
+              </div>
+              <div class="field"><label for="m-alt">Photo Alt Text</label><input id="m-alt" type="text" /></div>
+              <div class="field"><label for="m-text">Bio (one paragraph per line)</label><textarea id="m-text" style="min-height: 7rem;"></textarea></div>
+            </div>
+
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save &amp; Publish</button>
+              <a class="btn" href="/admin/team/">Cancel</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('team-editor');
+    </script>
+  </body>
+</html>
