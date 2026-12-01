@@ -105,6 +105,23 @@
         "src": "/assets/services/site-supervision.jpg",
         "alt": "A surveying instrument on a tripod overlooking earthworks and foundations on a housing development site."
       }
+    },
+    {
+      "slug": "fabrication",
+      "title": "Steel and metal fabrication",
+      "type": "warehouse",
+      "typeLabel": "fabrication",
+      "summary": "Custom structural steelwork, roof trusses, security grilles, gates and architectural metalwork fabricated to drawing and installed on site.",
+      "deliverables": [
+        "Structural steel trusses, portal frames, purlins and mezzanine decks",
+        "Heavy-duty sliding and swing gates, perimeter grilles and balustrades",
+        "Steel doors, window casements, staircases and canopy frames",
+        "Workshop fabrication, anti-rust priming and on-site welding erection"
+      ],
+      "image": {
+        "src": "/assets/services/warehouses-industrial.jpg",
+        "alt": "Fabricated structural steel roof trusses and columns erected on a commercial warehouse site."
+      }
     }
   ]
 }
