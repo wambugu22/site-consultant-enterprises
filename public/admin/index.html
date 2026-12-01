@@ -6,153 +6,338 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Admin Dashboard | Site Consultant Enterprises Limited</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="preload" href="/assets/fonts/outfit-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/jakarta-400.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/outfit-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'Outfit'; src: url('/assets/fonts/outfit-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+      @font-face { font-family: 'Plus Jakarta Sans'; src: url('/assets/fonts/jakarta-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'Plus Jakarta Sans'; src: url('/assets/fonts/jakarta-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+      @font-face { font-family: 'Plus Jakarta Sans'; src: url('/assets/fonts/jakarta-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+      @font-face { font-family: 'Plus Jakarta Sans'; src: url('/assets/fonts/jakarta-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'Space Grotesk'; src: url('/assets/fonts/space-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
       :root {
         --navy: #0e1b3d;
+        --navy-deep: #091229;
         --sky: #0a84ff;
         --blue: #1f6fd1;
         --amber: #f2b705;
+        --amber-hover: #ffd13b;
         --ice: #e6f0fa;
+        --surface: #ffffff;
+        --bg: #f1f5f9;
         --ink: #0e1b3d;
-        --steel: #4a5568;
-        --line: #d4dce6;
-        --bg: #f4f7fb;
+        --steel: #475569;
+        --line: #cbd5e1;
         --ok: #126e41;
+        --ok-bg: #e7f6ee;
         --err: #b42318;
+        --err-bg: #fef2f2;
+        --font-display: 'Outfit', system-ui, sans-serif;
+        --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+        --font-mono: 'Space Grotesk', system-ui, sans-serif;
       }
+
       * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
       body {
-        margin: 0;
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-family: var(--font-sans);
         background: var(--bg);
         color: var(--ink);
-        line-height: 1.5;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
       }
-      .topbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem 1.25rem;
-        padding: 0.75rem 1.25rem;
-        background: var(--navy);
-        color: #fff;
-        border-bottom: 4px solid var(--amber);
+      h1, h2, h3, h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+        margin: 0;
       }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        font-weight: 700;
-        font-size: 1rem;
-      }
-      .brand-dot {
-        width: 12px;
-        height: 12px;
-        background: var(--amber);
-        display: inline-block;
-        flex-shrink: 0;
-      }
-      .top-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem;
-        align-items: center;
-      }
+      [hidden] { display: none !important; }
+
+      /* Buttons */
       .btn, button {
-        font: inherit;
+        font-family: var(--font-sans);
         font-weight: 600;
-        padding: 0.5rem 0.9rem;
-        border-radius: 3px;
+        font-size: 0.92rem;
+        padding: 0.58rem 1rem;
+        border-radius: 4px;
         border: 2px solid var(--navy);
         cursor: pointer;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.4rem;
+        gap: 0.45rem;
         background: #fff;
         color: var(--navy);
+        transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
       }
-      .btn--primary { background: var(--amber); border-color: var(--amber); color: var(--navy); }
-      .btn--primary:hover { background: #ffd23f; }
+      .btn:hover, button:hover { transform: translateY(-1px); }
+      .btn--primary { background: var(--amber); border-color: var(--navy); color: var(--navy); box-shadow: 3px 3px 0 var(--navy); }
+      .btn--primary:hover { background: var(--amber-hover); }
       .btn--sky { background: var(--sky); border-color: var(--sky); color: #fff; }
-      .btn--ghost { background: transparent; border-color: rgba(255,255,255,0.35); color: #fff; }
+      .btn--sky:hover { background: var(--blue); border-color: var(--blue); }
+      .btn--ghost { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.28); color: #fff; }
+      .btn--ghost:hover { background: rgba(255,255,255,0.16); }
       .btn--danger { background: #fff; border-color: var(--err); color: var(--err); }
-      .btn--sm { padding: 0.35rem 0.65rem; font-size: 0.875rem; }
-      button[disabled] { opacity: 0.6; cursor: wait; }
+      .btn--danger:hover { background: var(--err-bg); }
+      .btn--sm { padding: 0.4rem 0.72rem; font-size: 0.84rem; box-shadow: none; }
+      button[disabled] { opacity: 0.6; cursor: wait; transform: none; }
 
-      .wrap {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 1.5rem 1rem 3rem;
+      /* Login Screen */
+      .login-shell {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background:
+          radial-gradient(circle at 15% 15%, rgba(10, 132, 255, 0.22), transparent 45%),
+          radial-gradient(circle at 85% 85%, rgba(242, 183, 5, 0.16), transparent 40%),
+          var(--navy);
       }
       .login-card {
-        max-width: 420px;
-        margin: 3.5rem auto;
+        width: 100%;
+        max-width: 430px;
         background: #fff;
         border: 2px solid var(--navy);
         border-top: 6px solid var(--amber);
-        box-shadow: 8px 8px 0 var(--sky);
-        padding: 1.75rem;
+        box-shadow: 10px 10px 0 var(--sky);
+        padding: 2rem;
+        border-radius: 4px;
       }
-      .login-card h1 { margin: 0 0 0.5rem; font-size: 1.45rem; }
-      .login-card p { margin: 0 0 1.25rem; color: var(--steel); }
+      .login-logo {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.45rem 0.75rem;
+        background: var(--ice);
+        border-radius: 4px;
+        margin-bottom: 1.25rem;
+      }
+      .login-logo img { height: 38px; width: auto; display: block; }
+      .login-card h1 { font-size: 1.65rem; margin-bottom: 0.35rem; }
+      .login-card p { margin: 0 0 1.4rem; color: var(--steel); font-size: 0.95rem; }
 
-      .tabs {
+      /* Dashboard Shell */
+      .shell {
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 62rem) {
+        .shell { grid-template-columns: 268px minmax(0, 1fr); }
+      }
+
+      /* Sidebar */
+      .sidebar {
+        background: var(--navy);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-bottom: 4px solid var(--amber);
+      }
+      @media (min-width: 62rem) {
+        .sidebar {
+          position: sticky;
+          top: 0;
+          height: 100svh;
+          border-bottom: none;
+          border-right: 4px solid var(--amber);
+        }
+      }
+      .sidebar__top { padding: 1.25rem; }
+      .sidebar__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.75rem;
+        background: #fff;
+        border-radius: 4px;
+        margin-bottom: 1.25rem;
+      }
+      .sidebar__brand img { height: 34px; width: auto; display: block; }
+      .sidebar__label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(230, 240, 250, 0.65);
+        margin: 0 0 0.6rem 0.25rem;
+      }
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      @media (min-width: 62rem) {
+        .nav-list { flex-direction: column; gap: 0.35rem; }
+      }
+      .tab {
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.04);
+        color: #e2e8f0;
+        padding: 0.62rem 0.85rem;
+        border-radius: 4px;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        text-align: left;
+      }
+      .tab:hover { background: rgba(255,255,255,0.11); color: #fff; transform: none; }
+      .tab.is-active {
+        background: var(--amber);
+        border-color: var(--amber);
+        color: var(--navy);
+        font-weight: 700;
+        box-shadow: 3px 3px 0 var(--sky);
+      }
+      .tab__left { display: inline-flex; align-items: center; gap: 0.55rem; }
+      .tab__count {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(14, 27, 61, 0.2);
+      }
+      .tab:not(.is-active) .tab__count { background: rgba(255,255,255,0.14); color: #fff; }
+      .sidebar__foot {
+        padding: 1rem 1.25rem 1.25rem;
+        border-top: 1px solid rgba(255,255,255,0.12);
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
-        margin-bottom: 1.25rem;
-        border-bottom: 2px solid var(--line);
-        padding-bottom: 0.75rem;
       }
-      .tab {
+      .sidebar__foot .btn { flex: 1 1 auto; }
+
+      /* Main Area */
+      .main {
+        min-width: 0;
+        padding: 1.5rem 1.25rem 3rem;
+        max-width: 1180px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      @media (min-width: 62rem) {
+        .main { padding: 2rem 2.25rem 4rem; }
+      }
+      .page-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .page-head h1 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+      .page-head p { margin: 0.25rem 0 0; color: var(--steel); font-size: 0.95rem; }
+
+      /* KPI Strip */
+      .kpi-grid {
+        display: grid;
+        gap: 0.9rem;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        margin-bottom: 1.5rem;
+      }
+      .kpi {
         background: #fff;
-        border: 2px solid var(--line);
-        color: var(--navy);
-        padding: 0.5rem 0.9rem;
-        font-weight: 600;
+        border: 2px solid var(--navy);
+        border-top: 4px solid var(--sky);
+        padding: 0.95rem 1.1rem;
+        border-radius: 4px;
+        box-shadow: 4px 4px 0 var(--ice);
       }
-      .tab.is-active {
-        background: var(--navy);
-        border-color: var(--navy);
-        color: #fff;
-        box-shadow: 3px 3px 0 var(--amber);
+      .kpi--amber { border-top-color: var(--amber); }
+      .kpi__label {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--steel);
+      }
+      .kpi__value {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.75rem;
+        line-height: 1.15;
+        margin-top: 0.2rem;
+        color: var(--navy);
       }
 
+      /* Panels & Forms */
       .panel {
         background: #fff;
         border: 2px solid var(--navy);
-        padding: 1.25rem;
+        border-radius: 4px;
+        padding: 1.35rem;
         box-shadow: 6px 6px 0 var(--ice);
       }
-      .panel h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
-      .panel-sub { margin: 0 0 1.25rem; color: var(--steel); font-size: 0.95rem; }
+      @media (min-width: 48rem) { .panel { padding: 1.75rem; } }
+      .panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 2px solid var(--ice);
+      }
+      .panel-head h2 { font-size: 1.35rem; }
+      .panel-sub { margin: 0.2rem 0 0; color: var(--steel); font-size: 0.92rem; }
 
-      .field { display: grid; gap: 0.3rem; margin-bottom: 1rem; }
-      .field label { font-weight: 600; font-size: 0.92rem; }
+      .field { display: grid; gap: 0.32rem; margin-bottom: 1rem; min-width: 0; }
+      .field label { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
       .field small { color: var(--steel); font-size: 0.82rem; }
       input[type='text'], input[type='password'], input[type='number'], select, textarea {
         width: 100%;
         min-width: 0;
-        padding: 0.55rem 0.7rem;
-        border: 2px solid #94a3b8;
-        border-radius: 3px;
-        font: inherit;
+        padding: 0.6rem 0.75rem;
+        border: 2px solid var(--line);
+        border-radius: 4px;
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
         background: #fff;
         color: var(--ink);
+        transition: border-color 0.15s ease;
       }
+      input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sky); }
+      input[type='file'] { font-family: var(--font-sans); font-size: 0.88rem; max-width: 100%; }
       textarea { min-height: 5.5rem; resize: vertical; }
-      .grid-2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-      @media (min-width: 46rem) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+      .grid-2 { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+      @media (min-width: 46rem) { .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
+      /* Cards */
       .card-list { display: grid; gap: 1rem; }
       .item-card {
         border: 2px solid var(--line);
         border-left: 5px solid var(--sky);
-        padding: 1rem;
-        background: #fafcff;
+        border-radius: 4px;
+        padding: 1.1rem;
+        background: #f8fafc;
+        min-width: 0;
+      }
+      .project-card {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+      }
+      @media (min-width: 44rem) {
+        .project-card { grid-template-columns: 148px minmax(0, 1fr); }
+      }
+      .thumb {
+        width: 100%;
+        height: 108px;
+        object-fit: cover;
+        border-radius: 3px;
+        border: 2px solid var(--navy);
+        background: var(--ice);
+        display: block;
       }
       .item-head {
         display: flex;
@@ -160,90 +345,178 @@
         justify-content: space-between;
         align-items: center;
         gap: 0.5rem;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.45rem;
       }
+      .item-head strong { font-family: var(--font-display); font-size: 1.08rem; }
       .badge {
+        font-family: var(--font-mono);
         display: inline-block;
-        padding: 0.15rem 0.5rem;
-        font-size: 0.78rem;
+        padding: 0.18rem 0.55rem;
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
         font-weight: 700;
-        border-radius: 2px;
+        border-radius: 3px;
         background: var(--ice);
         color: var(--navy);
       }
       .badge--new { background: var(--amber); color: var(--navy); }
+      .badge--contacted { background: var(--ok-bg); color: var(--ok); }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+        font-size: 0.9rem;
+        color: var(--steel);
+        margin-bottom: 0.45rem;
+      }
+      .meta-row a { color: var(--blue); font-weight: 600; text-decoration: none; }
+      .meta-row a:hover { text-decoration: underline; }
 
       .notice {
-        padding: 0.75rem 1rem;
+        padding: 0.85rem 1.1rem;
         border-left: 5px solid var(--sky);
+        border-radius: 4px;
         background: var(--ice);
-        margin-bottom: 1rem;
-        font-size: 0.92rem;
+        margin-bottom: 1.25rem;
+        font-size: 0.93rem;
+        font-weight: 500;
       }
-      .notice--ok { border-left-color: var(--ok); background: #e8f7ef; color: #0c4d2d; }
-      .notice--err { border-left-color: var(--err); background: #fef2f2; color: #7f1d1d; }
-      [hidden] { display: none !important; }
-      .row-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; }
-      .img-preview { max-width: 140px; max-height: 95px; object-fit: cover; border: 1px solid var(--line); display: block; margin-top: 0.35rem; }
+      .notice--ok { border-left-color: var(--ok); background: var(--ok-bg); color: #0c4d2d; }
+      .notice--err { border-left-color: var(--err); background: var(--err-bg); color: var(--err); }
+      .row-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.85rem; }
+      .section-sub { margin: 1.5rem 0 0.75rem; font-size: 1.1rem; color: var(--navy); }
     </style>
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Site Consultant Enterprises &mdash; Admin</span>
-      </div>
-      <div class="top-actions">
-        <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener">View Live Site</a>
-        <button id="logout-btn" class="btn btn--ghost btn--sm" type="button" hidden>Sign out</button>
-      </div>
-    </header>
-
-    <main class="wrap">
-      <div id="status-banner" class="notice" hidden></div>
-
-      <!-- Login View -->
-      <section id="login-view" class="login-card" hidden>
-        <h1>Admin Sign In</h1>
-        <p>Enter your admin password to manage projects, quotes, team details, and contact settings.</p>
+    <!-- Login View -->
+    <div id="login-view" class="login-shell" hidden>
+      <section class="login-card">
+        <div class="login-logo">
+          <img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" />
+        </div>
+        <h1>Admin Portal</h1>
+        <p>Sign in with your admin password to manage quote enquiries, projects, photos, team details, and contact settings.</p>
+        <div id="login-banner" class="notice" hidden></div>
         <form id="login-form">
           <div class="field">
             <label for="admin-password">Admin Password</label>
-            <input id="admin-password" type="password" required autocomplete="current-password" />
+            <input id="admin-password" type="password" required autocomplete="current-password" placeholder="Enter your admin password" />
           </div>
-          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In to Dashboard</button>
         </form>
+        <div style="margin-top: 1rem; text-align: center;">
+          <a href="/" style="font-size: 0.88rem; color: var(--blue); font-weight: 600; text-decoration: none;">&larr; Back to public website</a>
+        </div>
       </section>
+    </div>
 
-      <!-- Dashboard View -->
-      <section id="app-view" hidden>
-        <nav class="tabs" aria-label="Admin sections">
-          <button class="tab is-active" data-tab="enquiries" type="button">Quote Enquiries</button>
-          <button class="tab" data-tab="projects" type="button">Projects</button>
-          <button class="tab" data-tab="settings" type="button">Contact &amp; Compliance</button>
-          <button class="tab" data-tab="about" type="button">Team &amp; Plant</button>
-          <button class="tab" data-tab="services" type="button">Services</button>
-        </nav>
-
-        <!-- Enquiries Tab -->
-        <div id="tab-enquiries" class="panel">
-          <h2>Quote Enquiries</h2>
-          <p class="panel-sub">Requests submitted through the /contact/ quote form.</p>
-          <div id="enquiries-list" class="card-list"></div>
+    <!-- Dashboard Shell -->
+    <div id="app-view" class="shell" hidden>
+      <aside class="sidebar">
+        <div class="sidebar__top">
+          <div class="sidebar__brand">
+            <img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" />
+          </div>
+          <p class="sidebar__label">Workspace</p>
+          <nav class="nav-list" aria-label="Admin sections">
+            <button class="tab is-active" data-tab="enquiries" type="button">
+              <span class="tab__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>Quote Enquiries</span>
+              </span>
+              <span id="count-enquiries" class="tab__count">0</span>
+            </button>
+            <button class="tab" data-tab="projects" type="button">
+              <span class="tab__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+                <span>Projects</span>
+              </span>
+              <span id="count-projects" class="tab__count">0</span>
+            </button>
+            <button class="tab" data-tab="settings" type="button">
+              <span class="tab__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span>Contact &amp; NCA</span>
+              </span>
+            </button>
+            <button class="tab" data-tab="about" type="button">
+              <span class="tab__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                <span>Team &amp; Plant</span>
+              </span>
+            </button>
+            <button class="tab" data-tab="services" type="button">
+              <span class="tab__left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                <span>Services</span>
+              </span>
+              <span id="count-services" class="tab__count">0</span>
+            </button>
+          </nav>
         </div>
 
-        <!-- Projects Tab -->
-        <div id="tab-projects" class="panel" hidden>
-          <div class="item-head">
+        <div class="sidebar__foot">
+          <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener">View Live Site</a>
+          <button id="logout-btn" class="btn btn--ghost btn--sm" type="button">Sign out</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <h1>Site Control Dashboard</h1>
+            <p>Changes saved here commit directly to GitHub and automatically redeploy on Vercel.</p>
+          </div>
+          <button id="refresh-btn" class="btn btn--sm" type="button">Refresh Data</button>
+        </div>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi--amber">
+            <div class="kpi__label">New Enquiries</div>
+            <div id="kpi-new" class="kpi__value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__label">Projects</div>
+            <div id="kpi-projects" class="kpi__value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__label">Services</div>
+            <div id="kpi-services" class="kpi__value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__label">Team Members</div>
+            <div id="kpi-team" class="kpi__value">0</div>
+          </div>
+        </div>
+
+        <!-- Enquiries Tab -->
+        <section id="tab-enquiries" class="panel">
+          <div class="panel-head">
             <div>
-              <h2>Projects</h2>
-              <p class="panel-sub">Add, edit, publish, or remove projects. Saving commits to GitHub and updates the live Vercel site.</p>
+              <h2>Quote Enquiries</h2>
+              <p class="panel-sub">Requests submitted through the /contact/ quote form.</p>
+            </div>
+          </div>
+          <div id="enquiries-list" class="card-list"></div>
+        </section>
+
+        <!-- Projects Tab -->
+        <section id="tab-projects" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Projects Portfolio</h2>
+              <p class="panel-sub">Add, edit, upload photos, or toggle public contract value visibility.</p>
             </div>
             <button id="new-project-btn" class="btn--primary" type="button">+ New Project</button>
           </div>
           <div id="projects-list" class="card-list"></div>
-          <form id="project-editor" hidden style="margin-top: 1.5rem; border-top: 2px solid var(--navy); padding-top: 1.25rem;">
-            <h3 id="project-editor-title">Edit Project</h3>
+
+          <form id="project-editor" hidden style="margin-top: 1.5rem; border-top: 2px solid var(--navy); padding-top: 1.5rem;">
+            <h3 id="project-editor-title" style="margin-bottom: 1rem;">Edit Project</h3>
             <div class="grid-2">
               <div class="field">
                 <label for="p-title">Project Title</label>
@@ -286,8 +559,11 @@
                 <label for="p-value">Contract Value (optional)</label>
                 <input id="p-value" type="text" />
               </div>
-              <div class="field">
-                <label><input id="p-showValue" type="checkbox" /> Show contract value publicly on site</label>
+              <div class="field" style="align-content: center;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                  <input id="p-showValue" type="checkbox" style="width: auto;" />
+                  <span>Show contract value publicly on site</span>
+                </label>
               </div>
             </div>
             <div class="field">
@@ -319,88 +595,76 @@
               <button id="cancel-project-btn" type="button">Cancel</button>
             </div>
           </form>
-        </div>
+        </section>
 
         <!-- Settings Tab -->
-        <div id="tab-settings" class="panel" hidden>
-          <h2>Contact Details &amp; Compliance</h2>
-          <p class="panel-sub">Updates phone, WhatsApp, email, address, and the NCA compliance statement across the entire website.</p>
+        <section id="tab-settings" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Contact Details &amp; NCA Compliance</h2>
+              <p class="panel-sub">Updates phone, WhatsApp, email, address, and the NCA statement across the entire website.</p>
+            </div>
+          </div>
           <form id="settings-form">
             <div class="grid-2">
-              <div class="field">
-                <label for="s-name">Company Name</label>
-                <input id="s-name" type="text" required />
-              </div>
-              <div class="field">
-                <label for="s-phone">Phone (display)</label>
-                <input id="s-phone" type="text" required />
-              </div>
-              <div class="field">
-                <label for="s-wa">WhatsApp Number (digits only, e.g. 254748989593)</label>
-                <input id="s-wa" type="text" required />
-              </div>
-              <div class="field">
-                <label for="s-email">Email Address</label>
-                <input id="s-email" type="text" required />
-              </div>
-              <div class="field">
-                <label for="s-postal">Postal Address</label>
-                <input id="s-postal" type="text" required />
-              </div>
-              <div class="field">
-                <label for="s-maxUploadMb">Max Upload Size (MB)</label>
-                <input id="s-maxUploadMb" type="number" required />
-              </div>
+              <div class="field"><label for="s-name">Company Name</label><input id="s-name" type="text" required /></div>
+              <div class="field"><label for="s-phone">Phone (display)</label><input id="s-phone" type="text" required /></div>
+              <div class="field"><label for="s-wa">WhatsApp Number (digits only, e.g. 254748989593)</label><input id="s-wa" type="text" required /></div>
+              <div class="field"><label for="s-email">Email Address</label><input id="s-email" type="text" required /></div>
+              <div class="field"><label for="s-postal">Postal Address</label><input id="s-postal" type="text" required /></div>
+              <div class="field"><label for="s-maxUploadMb">Max Upload Size (MB)</label><input id="s-maxUploadMb" type="number" required /></div>
             </div>
-            <div class="field">
-              <label for="s-address">Office Address Lines (one per line)</label>
-              <textarea id="s-address"></textarea>
-            </div>
-            <div class="field">
-              <label for="s-compliance">NCA Compliance Statement</label>
-              <textarea id="s-compliance" required></textarea>
-            </div>
+            <div class="field"><label for="s-address">Office Address Lines (one per line)</label><textarea id="s-address"></textarea></div>
+            <div class="field"><label for="s-compliance">NCA Compliance Statement</label><textarea id="s-compliance" required></textarea></div>
             <button class="btn--primary" type="submit">Save Contact &amp; Compliance</button>
           </form>
-        </div>
+        </section>
 
         <!-- About Tab -->
-        <div id="tab-about" class="panel" hidden>
-          <h2>Team, Director &amp; Plant</h2>
-          <p class="panel-sub">Update leadership, site team bios/photos, and plant equipment.</p>
+        <section id="tab-about" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Team, Director &amp; Plant</h2>
+              <p class="panel-sub">Update leadership, site team bios/photos, and plant equipment.</p>
+            </div>
+          </div>
           <form id="about-form">
-            <h3>Director</h3>
+            <h3 class="section-sub" style="margin-top: 0;">Director</h3>
             <div class="grid-2">
               <div class="field"><label for="a-dir-name">Name</label><input id="a-dir-name" type="text" required /></div>
               <div class="field"><label for="a-dir-role">Role</label><input id="a-dir-role" type="text" required /></div>
             </div>
             <div class="field"><label for="a-dir-text">Summary</label><textarea id="a-dir-text" required></textarea></div>
 
-            <h3>Team Members</h3>
+            <h3 class="section-sub">Team Members</h3>
             <div id="about-team-list" class="card-list"></div>
 
-            <h3 style="margin-top: 1.5rem;">Plant &amp; Equipment</h3>
+            <h3 class="section-sub">Plant &amp; Equipment</h3>
             <div id="about-plant-list" class="card-list"></div>
 
             <div class="row-actions">
               <button class="btn--primary" type="submit">Save Team &amp; Plant</button>
             </div>
           </form>
-        </div>
+        </section>
 
         <!-- Services Tab -->
-        <div id="tab-services" class="panel" hidden>
-          <h2>Services</h2>
-          <p class="panel-sub">Edit service descriptions, deliverables, and photos.</p>
+        <section id="tab-services" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Services</h2>
+              <p class="panel-sub">Edit service descriptions, deliverables, and photos.</p>
+            </div>
+          </div>
           <form id="services-form">
             <div id="services-list" class="card-list"></div>
             <div class="row-actions">
               <button class="btn--primary" type="submit">Save Services</button>
             </div>
           </form>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
 
     <script>
       const state = {
@@ -413,12 +677,28 @@
       };
 
       const $ = (id) => document.getElementById(id);
-      const banner = $('status-banner');
 
       function showBanner(msg, type = 'info') {
-        banner.textContent = msg;
-        banner.className = 'notice' + (type === 'ok' ? ' notice--ok' : type === 'err' ? ' notice--err' : '');
-        banner.hidden = false;
+        const target = $('app-view').hidden ? $('login-banner') : $('status-banner');
+        target.textContent = msg;
+        target.className = 'notice' + (type === 'ok' ? ' notice--ok' : type === 'err' ? ' notice--err' : '');
+        target.hidden = false;
+      }
+
+      function hideBanners() {
+        $('login-banner').hidden = true;
+        $('status-banner').hidden = true;
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function escapeAttr(s) { return escapeHtml(s); }
+
+      function photoThumbUrl(photo) {
+        if (!photo) return '/assets/services/building-construction.jpg';
+        if (photo.startsWith('/') || photo.startsWith('http')) return photo;
+        return `/assets/projects/${photo}-1280.webp`;
       }
 
       async function api(action, opts = {}) {
@@ -449,31 +729,56 @@
         return res.path;
       }
 
+      function updateCounters() {
+        const newCount = state.enquiries.filter((e) => (e.status || 'new') === 'new').length;
+        const projCount = state.projects.length;
+        const srvCount = (state.services?.services || []).length;
+        const teamCount = (state.about?.team || []).length;
+
+        $('count-enquiries').textContent = String(newCount);
+        $('count-projects').textContent = String(projCount);
+        $('count-services').textContent = String(srvCount);
+
+        $('kpi-new').textContent = String(newCount);
+        $('kpi-projects').textContent = String(projCount);
+        $('kpi-services').textContent = String(srvCount);
+        $('kpi-team').textContent = String(teamCount);
+      }
+
       function renderEnquiries() {
         const root = $('enquiries-list');
         root.innerHTML = '';
         if (!state.enquiries.length) {
-          root.innerHTML = '<p>No quote enquiries recorded yet.</p>';
+          root.innerHTML = '<p style="color: var(--steel); margin: 0;">No quote enquiries recorded yet. Submissions from /contact/ will appear here automatically.</p>';
           return;
         }
         state.enquiries.forEach((e) => {
           const card = document.createElement('div');
           card.className = 'item-card';
           const date = e.createdAt ? new Date(e.createdAt).toLocaleString() : '';
+          const status = e.status || 'new';
+          const badgeClass = status === 'new' ? 'badge--new' : status === 'contacted' ? 'badge--contacted' : '';
           card.innerHTML = `
             <div class="item-head">
-              <strong>${escapeHtml(e.name)} ${e.company ? `(${escapeHtml(e.company)})` : ''}</strong>
-              <span class="badge ${e.status === 'new' ? 'badge--new' : ''}">${escapeHtml(e.status || 'new')}</span>
+              <strong>${escapeHtml(e.name)}${e.company ? ` &mdash; ${escapeHtml(e.company)}` : ''}</strong>
+              <span class="badge ${badgeClass}">${escapeHtml(status)}</span>
             </div>
-            <div><strong>Service:</strong> ${escapeHtml(e.service)} &middot; <strong>Location:</strong> ${escapeHtml(e.location)}</div>
-            <div><strong>Phone:</strong> ${escapeHtml(e.phone)} ${e.email ? `&middot; <strong>Email:</strong> ${escapeHtml(e.email)}` : ''}</div>
-            <div><strong>Timeline:</strong> ${escapeHtml(e.timeline)} ${e.budget ? `&middot; <strong>Budget:</strong> ${escapeHtml(e.budget)}` : ''}</div>
-            <p style="margin: 0.5rem 0;">${escapeHtml(e.description)}</p>
-            <small style="color: #4a5568;">Submitted: ${escapeHtml(date)} ${e.attachmentName ? `&middot; Attachment: ${escapeHtml(e.attachmentName)}` : ''}</small>
+            <div class="meta-row">
+              <span><strong>Service:</strong> ${escapeHtml(e.service)}</span>
+              <span><strong>Location:</strong> ${escapeHtml(e.location)}</span>
+              <span><strong>Timeline:</strong> ${escapeHtml(e.timeline)}</span>
+              ${e.budget ? `<span><strong>Budget:</strong> ${escapeHtml(e.budget)}</span>` : ''}
+            </div>
+            <div class="meta-row">
+              <span><strong>Phone:</strong> <a href="tel:${escapeAttr(e.phone)}">${escapeHtml(e.phone)}</a></span>
+              ${e.email ? `<span><strong>Email:</strong> <a href="mailto:${escapeAttr(e.email)}">${escapeHtml(e.email)}</a></span>` : ''}
+            </div>
+            <p style="margin: 0.4rem 0 0.5rem;">${escapeHtml(e.description)}</p>
+            <small style="color: var(--steel);">Submitted: ${escapeHtml(date)}${e.attachmentName ? ` &middot; Attachment: ${escapeHtml(e.attachmentName)}` : ''}</small>
             <div class="row-actions">
-              <button type="button" class="btn--sm" data-status="contacted" data-id="${escapeHtml(e.id)}">Mark Contacted</button>
-              <button type="button" class="btn--sm" data-status="archived" data-id="${escapeHtml(e.id)}">Archive</button>
-              <button type="button" class="btn--sm btn--danger" data-del="${escapeHtml(e.id)}">Delete</button>
+              <button type="button" class="btn--sm" data-status="contacted" data-id="${escapeAttr(e.id)}">Mark Contacted</button>
+              <button type="button" class="btn--sm" data-status="archived" data-id="${escapeAttr(e.id)}">Archive</button>
+              <button type="button" class="btn--sm btn--danger" data-del="${escapeAttr(e.id)}">Delete</button>
             </div>
           `;
           card.querySelectorAll('[data-status]').forEach((btn) => {
@@ -481,8 +786,9 @@
               try {
                 const res = await api('updateEnquiry', { method: 'POST', body: { id: btn.dataset.id, status: btn.dataset.status } });
                 state.enquiries = res.enquiries;
+                updateCounters();
                 renderEnquiries();
-                showBanner('Enquiry updated.', 'ok');
+                showBanner('Enquiry status updated.', 'ok');
               } catch (err) { showBanner(err.message, 'err'); }
             });
           });
@@ -491,6 +797,7 @@
             try {
               const res = await api('updateEnquiry', { method: 'POST', body: { id: ev.target.dataset.del, delete: true } });
               state.enquiries = res.enquiries;
+              updateCounters();
               renderEnquiries();
               showBanner('Enquiry deleted.', 'ok');
             } catch (err) { showBanner(err.message, 'err'); }
@@ -504,16 +811,26 @@
         root.innerHTML = '';
         state.projects.forEach((p) => {
           const card = document.createElement('div');
-          card.className = 'item-card';
+          card.className = 'item-card project-card';
           card.innerHTML = `
-            <div class="item-head">
-              <strong>${escapeHtml(p.data.title || p.slug)}</strong>
-              <span class="badge">${escapeHtml(p.data.timeline || '')}</span>
-            </div>
-            <div>${escapeHtml(p.data.location || '')} &middot; ${escapeHtml(p.data.delivery || '')} &middot; Show value: <strong>${p.data.showValue ? 'Yes' : 'No'}</strong></div>
-            <div class="row-actions">
-              <button type="button" class="btn--sm btn--sky" data-edit="${escapeHtml(p.slug)}">Edit</button>
-              <button type="button" class="btn--sm btn--danger" data-delete="${escapeHtml(p.slug)}">Delete</button>
+            <img class="thumb" src="${escapeAttr(photoThumbUrl(p.data.photo))}" alt="${escapeAttr(p.data.title || p.slug)}" loading="lazy" />
+            <div>
+              <div class="item-head">
+                <strong>${escapeHtml(p.data.title || p.slug)}</strong>
+                <span class="badge">${escapeHtml(p.data.timeline || '')}</span>
+              </div>
+              <div class="meta-row">
+                <span>${escapeHtml(p.data.location || '')}</span>
+                <span>&middot;</span>
+                <span>${escapeHtml(p.data.delivery || '')}</span>
+                <span>&middot;</span>
+                <span>Show value: <strong>${p.data.showValue ? 'Yes' : 'No'}</strong></span>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn--sm btn--sky" data-edit="${escapeAttr(p.slug)}">Edit Project</button>
+                <a class="btn btn--sm" href="/projects/${escapeAttr(p.slug)}/" target="_blank" rel="noopener">Preview</a>
+                <button type="button" class="btn--sm btn--danger" data-delete="${escapeAttr(p.slug)}">Delete</button>
+              </div>
             </div>
           `;
           card.querySelector('[data-edit]').addEventListener('click', () => openProjectEditor(p));
@@ -522,8 +839,9 @@
             try {
               await api('deleteProject', { method: 'POST', body: { slug: p.slug } });
               state.projects = state.projects.filter((x) => x.slug !== p.slug);
+              updateCounters();
               renderProjects();
-              showBanner('Project deleted. Vercel will rebuild shortly.', 'ok');
+              showBanner('Project deleted. Vercel will rebuild automatically.', 'ok');
             } catch (err) { showBanner(err.message, 'err'); }
           });
           root.appendChild(card);
@@ -577,27 +895,31 @@
         teamRoot.innerHTML = '';
         (a.team || []).forEach((m, idx) => {
           const card = document.createElement('div');
-          card.className = 'item-card';
+          card.className = 'item-card project-card';
           card.innerHTML = `
-            <div class="grid-2">
-              <div class="field"><label>Name</label><input type="text" data-team-name="${idx}" value="${escapeAttr(m.name)}" /></div>
-              <div class="field"><label>Role</label><input type="text" data-team-role="${idx}" value="${escapeAttr(m.role)}" /></div>
+            <img class="thumb" data-team-preview="${idx}" src="${escapeAttr(m.photo || '/assets/logo.webp')}" alt="${escapeAttr(m.name)}" loading="lazy" />
+            <div>
+              <div class="grid-2">
+                <div class="field"><label>Name</label><input type="text" data-team-name="${idx}" value="${escapeAttr(m.name)}" /></div>
+                <div class="field"><label>Role</label><input type="text" data-team-role="${idx}" value="${escapeAttr(m.role)}" /></div>
+              </div>
+              <div class="field">
+                <label>Photo Path</label>
+                <input type="text" data-team-photo="${idx}" value="${escapeAttr(m.photo)}" />
+                <input type="file" accept="image/*" data-team-upload="${idx}" />
+              </div>
+              <div class="field" style="margin-bottom: 0;"><label>Bio (one paragraph per line)</label><textarea data-team-text="${idx}">${escapeHtml((m.text || []).join('\n'))}</textarea></div>
             </div>
-            <div class="field">
-              <label>Photo Path</label>
-              <input type="text" data-team-photo="${idx}" value="${escapeAttr(m.photo)}" />
-              <input type="file" accept="image/*" data-team-upload="${idx}" />
-            </div>
-            <div class="field"><label>Bio (one paragraph per line)</label><textarea data-team-text="${idx}">${escapeHtml((m.text || []).join('\n'))}</textarea></div>
           `;
           card.querySelector(`[data-team-upload="${idx}"]`).addEventListener('change', async (ev) => {
             const f = ev.target.files?.[0];
             if (!f) return;
             try {
-              showBanner('Uploading photo...');
+              showBanner('Uploading team photo...');
               const path = await uploadFile(f);
               card.querySelector(`[data-team-photo="${idx}"]`).value = path;
-              showBanner('Photo uploaded. Click Save Team & Plant to apply.', 'ok');
+              card.querySelector(`[data-team-preview="${idx}"]`).src = path;
+              showBanner('Photo uploaded. Click Save Team & Plant to publish.', 'ok');
             } catch (err) { showBanner(err.message, 'err'); }
           });
           teamRoot.appendChild(card);
@@ -609,8 +931,8 @@
           const card = document.createElement('div');
           card.className = 'item-card grid-2';
           card.innerHTML = `
-            <div class="field"><label>Category</label><input type="text" data-plant-name="${idx}" value="${escapeAttr(row.name)}" /></div>
-            <div class="field"><label>Equipment Items</label><input type="text" data-plant-items="${idx}" value="${escapeAttr(row.items)}" /></div>
+            <div class="field" style="margin-bottom: 0;"><label>Category</label><input type="text" data-plant-name="${idx}" value="${escapeAttr(row.name)}" /></div>
+            <div class="field" style="margin-bottom: 0;"><label>Equipment Items</label><input type="text" data-plant-items="${idx}" value="${escapeAttr(row.items)}" /></div>
           `;
           plantRoot.appendChild(card);
         });
@@ -621,19 +943,22 @@
         root.innerHTML = '';
         (state.services?.services || []).forEach((s, idx) => {
           const card = document.createElement('div');
-          card.className = 'item-card';
+          card.className = 'item-card project-card';
           card.innerHTML = `
-            <div class="grid-2">
-              <div class="field"><label>Title</label><input type="text" data-srv-title="${idx}" value="${escapeAttr(s.title)}" /></div>
-              <div class="field"><label>Type Label</label><input type="text" data-srv-type="${idx}" value="${escapeAttr(s.typeLabel)}" /></div>
+            <img class="thumb" data-srv-preview="${idx}" src="${escapeAttr(s.image?.src || '/assets/services/building-construction.jpg')}" alt="${escapeAttr(s.title)}" loading="lazy" />
+            <div>
+              <div class="grid-2">
+                <div class="field"><label>Title</label><input type="text" data-srv-title="${idx}" value="${escapeAttr(s.title)}" /></div>
+                <div class="field"><label>Type Label</label><input type="text" data-srv-type="${idx}" value="${escapeAttr(s.typeLabel)}" /></div>
+              </div>
+              <div class="field"><label>Summary</label><textarea data-srv-summary="${idx}">${escapeHtml(s.summary)}</textarea></div>
+              <div class="field">
+                <label>Photo Path</label>
+                <input type="text" data-srv-img="${idx}" value="${escapeAttr(s.image?.src || '')}" />
+                <input type="file" accept="image/*" data-srv-upload="${idx}" />
+              </div>
+              <div class="field" style="margin-bottom: 0;"><label>Deliverables (one per line)</label><textarea data-srv-deliv="${idx}">${escapeHtml((s.deliverables || []).join('\n'))}</textarea></div>
             </div>
-            <div class="field"><label>Summary</label><textarea data-srv-summary="${idx}">${escapeHtml(s.summary)}</textarea></div>
-            <div class="field">
-              <label>Photo Path</label>
-              <input type="text" data-srv-img="${idx}" value="${escapeAttr(s.image?.src || '')}" />
-              <input type="file" accept="image/*" data-srv-upload="${idx}" />
-            </div>
-            <div class="field"><label>Deliverables (one per line)</label><textarea data-srv-deliv="${idx}">${escapeHtml((s.deliverables || []).join('\n'))}</textarea></div>
           `;
           card.querySelector(`[data-srv-upload="${idx}"]`).addEventListener('change', async (ev) => {
             const f = ev.target.files?.[0];
@@ -642,18 +967,12 @@
               showBanner('Uploading service photo...');
               const path = await uploadFile(f);
               card.querySelector(`[data-srv-img="${idx}"]`).value = path;
-              showBanner('Photo uploaded. Click Save Services to apply.', 'ok');
+              card.querySelector(`[data-srv-preview="${idx}"]`).src = path;
+              showBanner('Photo uploaded. Click Save Services to publish.', 'ok');
             } catch (err) { showBanner(err.message, 'err'); }
           });
           root.appendChild(card);
         });
-      }
-
-      function escapeHtml(s) {
-        return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-      function escapeAttr(s) {
-        return escapeHtml(s);
       }
 
       async function loadAll() {
@@ -664,12 +983,13 @@
         state.services = data.services;
         state.enquiries = data.enquiries || [];
         state.projects = data.projects || [];
+        updateCounters();
         renderEnquiries();
         renderProjects();
         renderSettings();
         renderAbout();
         renderServices();
-        banner.hidden = true;
+        hideBanners();
       }
 
       async function init() {
@@ -678,23 +998,22 @@
           if (!sess.authenticated) {
             $('login-view').hidden = false;
             $('app-view').hidden = true;
-            $('logout-btn').hidden = true;
             if (!sess.passwordConfigured) {
-              showBanner('Setup note: Add ADMIN_PASSWORD, GITHUB_TOKEN, and GITHUB_REPO in Vercel Project Settings -> Environment Variables.', 'info');
+              showBanner('Setup note: Add ADMIN_PASSWORD, GITHUB_TOKEN, and GITHUB_REPO in Vercel Environment Variables.', 'info');
             }
             return;
           }
           $('login-view').hidden = true;
           $('app-view').hidden = false;
-          $('logout-btn').hidden = false;
           await loadAll();
         } catch (err) {
           $('login-view').hidden = false;
-          showBanner(err.message, 'err');
+          if (!String(err.message || '').includes('(404)')) {
+            showBanner(err.message, 'err');
+          }
         }
       }
 
-      // Tabs
       document.querySelectorAll('.tab').forEach((tab) => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.tab').forEach((t) => t.classList.remove('is-active'));
@@ -705,14 +1024,15 @@
         });
       });
 
-      // Login / Logout
+      $('refresh-btn').addEventListener('click', () => loadAll().catch((err) => showBanner(err.message, 'err')));
+
       $('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         try {
           $('login-btn').disabled = true;
           await api('login', { method: 'POST', body: { password: $('admin-password').value } });
           $('admin-password').value = '';
-          banner.hidden = true;
+          hideBanners();
           await init();
         } catch (err) {
           showBanner(err.message, 'err');
@@ -726,7 +1046,6 @@
         location.reload();
       });
 
-      // Project actions
       $('new-project-btn').addEventListener('click', () => openProjectEditor(null));
       $('cancel-project-btn').addEventListener('click', () => { $('project-editor').hidden = true; });
       $('p-photo-upload').addEventListener('change', async (ev) => {
@@ -771,7 +1090,6 @@
         } catch (err) { showBanner(err.message, 'err'); }
       });
 
-      // Settings save
       $('settings-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const site = {
@@ -793,7 +1111,6 @@
         } catch (err) { showBanner(err.message, 'err'); }
       });
 
-      // About save
       $('about-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const about = { ...state.about };
@@ -821,7 +1138,6 @@
         } catch (err) { showBanner(err.message, 'err'); }
       });
 
-      // Services save
       $('services-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const services = {
