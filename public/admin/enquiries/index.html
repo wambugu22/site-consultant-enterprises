@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Quote Enquiries | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to view and manage quote enquiries.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Quote Leads</span>
+            <h1>Quote Enquiries</h1>
+            <p>Review incoming quote requests from /contact/, call or email clients directly, and update follow-up status.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>All Submissions</h2>
+              <p class="panel-sub">Filter requests by follow-up status.</p>
+            </div>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="filter-pill is-active" data-enq-filter="all">All</button>
+            <button type="button" class="filter-pill" data-enq-filter="new">New</button>
+            <button type="button" class="filter-pill" data-enq-filter="contacted">Contacted</button>
+            <button type="button" class="filter-pill" data-enq-filter="archived">Archived</button>
+          </div>
+          <div id="enquiries-list" class="card-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('enquiries');
+    </script>
+  </body>
+</html>

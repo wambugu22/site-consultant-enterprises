@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Services | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to manage services and photos.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Capabilities</span>
+            <h1>Services</h1>
+            <p>Edit service summaries, deliverables, and WebP photos.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <form id="services-form">
+            <div id="services-list" class="card-list"></div>
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save Services</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('services');
+    </script>
+  </body>
+</html>

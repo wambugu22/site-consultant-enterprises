@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Contact &amp; NCA | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to update contact details and compliance settings.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Settings</span>
+            <h1>Contact &amp; NCA Compliance</h1>
+            <p>Update your phone, WhatsApp, email, office address, and NCA registration statement across all pages.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Company Contact &amp; Compliance</h2>
+              <p class="panel-sub">Changes reflect in the header, footer, contact page, and compliance page.</p>
+            </div>
+          </div>
+          <form id="settings-form">
+            <div class="grid-2">
+              <div class="field"><label for="s-name">Company Name</label><input id="s-name" type="text" required /></div>
+              <div class="field"><label for="s-phone">Phone (display)</label><input id="s-phone" type="text" required /></div>
+              <div class="field"><label for="s-wa">WhatsApp Number (digits only, e.g. 254748989593)</label><input id="s-wa" type="text" required /></div>
+              <div class="field"><label for="s-email">Email Address</label><input id="s-email" type="text" required /></div>
+              <div class="field"><label for="s-postal">Postal Address</label><input id="s-postal" type="text" required /></div>
+              <div class="field"><label for="s-maxUploadMb">Max Upload Size (MB)</label><input id="s-maxUploadMb" type="number" required /></div>
+            </div>
+            <div class="field"><label for="s-address">Office Address Lines (one per line)</label><textarea id="s-address"></textarea></div>
+            <div class="field"><label for="s-compliance">NCA Compliance Statement</label><textarea id="s-compliance" required></textarea></div>
+            <button class="btn--primary" type="submit">Save Contact &amp; Compliance</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('contact');
+    </script>
+  </body>
+</html>

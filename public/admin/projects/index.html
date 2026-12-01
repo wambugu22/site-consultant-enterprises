@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Projects | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to manage projects and photos.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">Portfolio</span>
+            <h1>Projects</h1>
+            <p>Add new builds, edit project details, upload WebP photos, and control contract value visibility.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <button id="new-project-btn" class="btn--primary btn--sm" type="button">+ New Project</button>
+            <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Published Projects</h2>
+              <p class="panel-sub">Saving commits to GitHub and triggers an automatic Vercel rebuild.</p>
+            </div>
+          </div>
+          <div id="projects-list" class="card-list"></div>
+
+          <form id="project-editor" hidden style="margin-top: 1.5rem; border-top: 2px solid var(--line); padding-top: 1.5rem;">
+            <h3 id="project-editor-title" style="margin-bottom: 1rem;">Edit Project</h3>
+            <div class="grid-2">
+              <div class="field"><label for="p-title">Project Title</label><input id="p-title" type="text" required /></div>
+              <div class="field"><label for="p-slug">URL Slug</label><input id="p-slug" type="text" required placeholder="e.g. thika-industrial-warehouse" /></div>
+              <div class="field"><label for="p-location">Location</label><input id="p-location" type="text" required /></div>
+              <div class="field">
+                <label for="p-type">Type</label>
+                <select id="p-type">
+                  <option value="warehouse">Warehouse</option>
+                  <option value="residential">Residential</option>
+                  <option value="renovation">Renovation</option>
+                  <option value="civil-works">Civil Works</option>
+                </select>
+              </div>
+              <div class="field"><label for="p-delivery">Delivery Method</label><input id="p-delivery" type="text" required /></div>
+              <div class="field"><label for="p-scope">Short Scope Label</label><input id="p-scope" type="text" required /></div>
+              <div class="field"><label for="p-timeline">Timeline</label><input id="p-timeline" type="text" required placeholder="e.g. 2024 – 2025" /></div>
+              <div class="field"><label for="p-startYear">Start Year</label><input id="p-startYear" type="number" required /></div>
+              <div class="field"><label for="p-value">Contract Value (optional)</label><input id="p-value" type="text" /></div>
+              <div class="field" style="align-content: center;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                  <input id="p-showValue" type="checkbox" style="width: auto;" />
+                  <span>Show contract value publicly on site</span>
+                </label>
+              </div>
+            </div>
+            <div class="field"><label for="p-summary">Summary</label><textarea id="p-summary" required></textarea></div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="p-photo">Lead Photo Path (auto-optimized to WebP on upload)</label>
+                <input id="p-photo" type="text" required />
+                <input id="p-photo-upload" type="file" accept="image/*" />
+              </div>
+              <div class="field"><label for="p-order">Display Order</label><input id="p-order" type="number" value="10" /></div>
+            </div>
+            <div class="field"><label for="p-scopeItems">Scope Items (one per line)</label><textarea id="p-scopeItems"></textarea></div>
+            <div class="field"><label for="p-body">Project Write-up (Markdown)</label><textarea id="p-body" style="min-height: 8rem;"></textarea></div>
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save Project</button>
+              <button id="cancel-project-btn" type="button">Cancel</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('projects');
+    </script>
+  </body>
+</html>

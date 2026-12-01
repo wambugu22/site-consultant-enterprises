@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Team &amp; Plant | Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell" hidden>
+      <div class="login-bg" aria-hidden="true"></div>
+      <section class="login-card">
+        <div class="login-logo"><img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" /></div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to manage leadership, team profiles, and plant equipment.</p>
+        <div id="login-banner" class="notice" hidden></div>
+        <form id="login-form">
+          <div class="field"><label for="admin-password">Admin Password</label><input id="admin-password" type="password" required autocomplete="current-password" /></div>
+          <button id="login-btn" class="btn--primary" type="submit" style="width: 100%">Sign In</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="shell" hidden>
+      <aside id="admin-sidebar" class="sidebar"></aside>
+      <main class="main">
+        <section class="hero-banner">
+          <div>
+            <span class="hero-banner__tag">About Us</span>
+            <h1>Team &amp; Plant</h1>
+            <p>Update director details, site engineering team bios/photos, and plant equipment.</p>
+          </div>
+          <div class="hero-banner__actions">
+            <button id="refresh-btn" class="btn--ghost btn--sm" type="button">Sync Data</button>
+          </div>
+        </section>
+
+        <div id="status-banner" class="notice" hidden></div>
+
+        <section class="panel">
+          <form id="about-form">
+            <h3 class="section-sub" style="margin-top: 0;">Director</h3>
+            <div class="grid-2">
+              <div class="field"><label for="a-dir-name">Name</label><input id="a-dir-name" type="text" required /></div>
+              <div class="field"><label for="a-dir-role">Role</label><input id="a-dir-role" type="text" required /></div>
+            </div>
+            <div class="field"><label for="a-dir-text">Summary</label><textarea id="a-dir-text" required></textarea></div>
+
+            <h3 class="section-sub">Team Members</h3>
+            <div id="about-team-list" class="card-list"></div>
+
+            <h3 class="section-sub">Plant &amp; Equipment</h3>
+            <div id="about-plant-list" class="card-list"></div>
+
+            <div class="row-actions">
+              <button class="btn--primary" type="submit">Save Team &amp; Plant</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/admin/admin.js';
+      initAdminPage('team');
+    </script>
+  </body>
+</html>
