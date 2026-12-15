@@ -13,11 +13,11 @@ showValue: false
 photo: 'raimu-school-01'
 gallery:
   - src: '/assets/projects/raimu-school-01-1280.webp'
-    caption: 'Refurbished school classroom blocks with clean exterior finishes and roof weatherproofing.'
-  - src: '/assets/projects/raimu-school-02.webp'
-    caption: 'Upgraded classroom interior with repaired walls, fresh paintwork and durable floor finish.'
-  - src: '/assets/projects/raimu-school-03.webp'
     caption: 'Roof sheet replacement, timber purlin checks and ridge-cap weatherproofing works.'
+  - src: '/assets/projects/raimu-school-02.webp'
+    caption: 'Upgraded Kenyan classroom interior with repaired walls, fresh paintwork and durable floor finish.'
+  - src: '/assets/projects/raimu-school-03.webp'
+    caption: 'Freshly painted classroom interior with refurbished desks, windows and chalkboard.'
 milestones:
   - period: 'Condition survey & strip-out'
     detail: 'Assessed roof trusses, damaged sheeting, cracked plaster and worn classroom floors across the blocks.'
