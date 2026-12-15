@@ -5,6 +5,7 @@ const state = {
   enquiries: [],
   projects: [],
   enquiryFilter: 'all',
+  projectFilter: 'all',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -171,6 +172,7 @@ function renderOverview() {
     { key: 'residential', label: 'Residential', color: 'linear-gradient(180deg, #f2b705, #d97706)' },
     { key: 'renovation', label: 'Renovation', color: 'linear-gradient(180deg, #0e1b3d, #1e3a8a)' },
     { key: 'civil-works', label: 'Civil Works', color: 'linear-gradient(180deg, #10b981, #059669)' },
+    { key: 'fabrication', label: 'Fabrication', color: 'linear-gradient(180deg, #e89205, #b45309)' },
   ];
   const counts = cats.map((c) => state.projects.filter((p) => p.data?.type === c.key).length);
   const max = Math.max(1, ...counts);
@@ -320,8 +322,16 @@ function renderEnquiriesPage() {
 function renderProjectsListPage() {
   const root = $('projects-list');
   if (!root) return;
+  const filtered = state.projectFilter === 'all'
+    ? state.projects
+    : state.projects.filter((p) => p.data?.type === state.projectFilter);
+
   root.innerHTML = '';
-  state.projects.forEach((p) => {
+  if (!filtered.length) {
+    root.innerHTML = '<p style="color: var(--steel); margin: 0;">No projects in this category yet.</p>';
+    return;
+  }
+  filtered.forEach((p) => {
     const card = document.createElement('div');
     card.className = 'item-card project-card';
     card.innerHTML = `
@@ -750,6 +760,17 @@ function bindPageEvents(page) {
         btn.classList.add('is-active');
         state.enquiryFilter = btn.dataset.enqFilter;
         renderEnquiriesPage();
+      });
+    });
+  }
+
+  if (page === 'projects') {
+    document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-proj-filter]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.projectFilter = btn.dataset.projFilter;
+        renderProjectsListPage();
       });
     });
   }

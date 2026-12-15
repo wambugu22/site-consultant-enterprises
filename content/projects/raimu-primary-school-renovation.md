@@ -13,11 +13,9 @@ showValue: false
 photo: 'raimu-school-01'
 gallery:
   - src: '/assets/projects/raimu-school-01-1280.webp'
-    caption: 'Roof sheet replacement, timber purlin checks and ridge-cap weatherproofing works.'
+    caption: 'Raimu Primary School building exterior with completed plasterwork, steel doors, windows and fresh paintwork.'
   - src: '/assets/projects/raimu-school-02.webp'
-    caption: 'Upgraded Kenyan classroom interior with repaired walls, fresh paintwork and durable floor finish.'
-  - src: '/assets/projects/raimu-school-03.webp'
-    caption: 'Freshly painted classroom interior with refurbished desks, windows and chalkboard.'
+    caption: 'Exterior and freshly refurbished interior showing steel casement windows, wall finishes and fittings.'
 milestones:
   - period: 'Condition survey & strip-out'
     detail: 'Assessed roof trusses, damaged sheeting, cracked plaster and worn classroom floors across the blocks.'
