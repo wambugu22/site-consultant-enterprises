@@ -124,26 +124,39 @@ function renderSidebar(activePage) {
   ];
 
   sidebar.innerHTML = `
-    <div class="sidebar__top">
+    <div class="sidebar__bar">
       <a class="sidebar__brand" href="/admin/">
         <img src="/assets/logo.webp" alt="Site Consultant Enterprises Limited" />
         <span class="live-pill"><i></i>LIVE</span>
       </a>
-      <p class="sidebar__label">Workspace</p>
-      <nav class="nav-list" aria-label="Admin sections">
-        ${links.map((l) => `
-          <a class="nav-link ${l.id === activeNav ? 'is-active' : ''}" href="${l.href}">
-            <span class="nav-link__left">${l.icon}<span>${l.label}</span></span>
-            ${l.countId ? `<span id="${l.countId}" class="nav-link__count">0</span>` : ''}
-          </a>
-        `).join('')}
-      </nav>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="admin-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        <span>Menu</span>
+      </button>
     </div>
-    <div class="sidebar__foot">
-      <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener">View Live Site</a>
-      <button id="logout-btn" class="btn btn--ghost btn--sm" type="button">Sign out</button>
+    <div id="admin-drawer" class="sidebar__drawer">
+      <div class="sidebar__top">
+        <p class="sidebar__label">Workspace</p>
+        <nav class="nav-list" aria-label="Admin sections">
+          ${links.map((l) => `
+            <a class="nav-link ${l.id === activeNav ? 'is-active' : ''}" href="${l.href}">
+              <span class="nav-link__left">${l.icon}<span>${l.label}</span></span>
+              ${l.countId ? `<span id="${l.countId}" class="nav-link__count">0</span>` : ''}
+            </a>
+          `).join('')}
+        </nav>
+      </div>
+      <div class="sidebar__foot">
+        <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener">View Live Site</a>
+        <button id="logout-btn" class="btn btn--ghost btn--sm" type="button">Sign out</button>
+      </div>
     </div>
   `;
+
+  $('menu-toggle')?.addEventListener('click', () => {
+    const open = sidebar.classList.toggle('is-open');
+    $('menu-toggle').setAttribute('aria-expanded', String(open));
+  });
 
   $('logout-btn')?.addEventListener('click', async () => {
     await api('logout', { method: 'POST' });
