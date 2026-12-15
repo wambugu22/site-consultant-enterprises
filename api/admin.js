@@ -34,6 +34,11 @@ function parseProjectMd(raw) {
 
   function unquote(v) {
     const s = v.trim();
+    if (s.startsWith('[') && s.endsWith(']')) {
+      const inner = s.slice(1, -1).trim();
+      if (!inner) return [];
+      return inner.split(',').map((part) => unquote(part));
+    }
     if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) {
       return s.slice(1, -1).replace(/''/g, "'").replace(/\\"/g, '"');
     }
@@ -101,26 +106,46 @@ function serializeProjectMd(data, body = '') {
   lines.push(`showValue: ${Boolean(data.showValue)}`);
   lines.push(`photo: ${yamlStr(data.photo)}`);
 
-  lines.push('gallery:');
-  for (const g of data.gallery || []) {
-    lines.push(`  - src: ${yamlStr(g.src)}`);
-    lines.push(`    caption: ${yamlStr(g.caption)}`);
+  const gallery = Array.isArray(data.gallery) ? data.gallery.filter((g) => g && g.src) : [];
+  if (gallery.length) {
+    lines.push('gallery:');
+    for (const g of gallery) {
+      lines.push(`  - src: ${yamlStr(g.src)}`);
+      lines.push(`    caption: ${yamlStr(g.caption || '')}`);
+    }
+  } else {
+    lines.push('gallery: []');
   }
 
-  lines.push('milestones:');
-  for (const m of data.milestones || []) {
-    lines.push(`  - period: ${yamlStr(m.period)}`);
-    lines.push(`    detail: ${yamlStr(m.detail)}`);
+  const milestones = Array.isArray(data.milestones) ? data.milestones.filter((m) => m && (m.period || m.detail)) : [];
+  if (milestones.length) {
+    lines.push('milestones:');
+    for (const m of milestones) {
+      lines.push(`  - period: ${yamlStr(m.period || '')}`);
+      lines.push(`    detail: ${yamlStr(m.detail || '')}`);
+    }
+  } else {
+    lines.push('milestones: []');
   }
 
-  lines.push('services:');
-  for (const s of data.services || []) {
-    lines.push(`  - ${yamlStr(s)}`);
+  const services = Array.isArray(data.services) ? data.services.filter(Boolean) : [];
+  if (services.length) {
+    lines.push('services:');
+    for (const s of services) {
+      lines.push(`  - ${yamlStr(s)}`);
+    }
+  } else {
+    lines.push('services: []');
   }
 
-  lines.push('scopeItems:');
-  for (const item of data.scopeItems || []) {
-    lines.push(`  - ${yamlStr(item)}`);
+  const scopeItems = Array.isArray(data.scopeItems) ? data.scopeItems.filter(Boolean) : [];
+  if (scopeItems.length) {
+    lines.push('scopeItems:');
+    for (const item of scopeItems) {
+      lines.push(`  - ${yamlStr(item)}`);
+    }
+  } else {
+    lines.push('scopeItems: []');
   }
 
   lines.push(`order: ${Number(data.order || 10)}`);
@@ -246,11 +271,13 @@ export default async function handler(req, res) {
     }
 
     if (action === 'saveProject') {
-      const slug = String(body.slug || '')
+      const rawSlug = String(body.slug || body.data?.title || '');
+      const slug = rawSlug
         .toLowerCase()
         .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/-+/g, '-')
         .replace(/^-|-$/g, '');
-      if (!slug) return res.status(400).json({ error: 'Valid project slug is required.' });
+      if (!slug) return res.status(400).json({ error: 'Project title or URL slug is required.' });
 
       const filePath = `content/projects/${slug}.md`;
       const existing = await getFile(filePath);

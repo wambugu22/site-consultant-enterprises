@@ -30,7 +30,7 @@
           <div>
             <span class="hero-banner__tag">Project Editor</span>
             <h1 id="editor-heading">Add New Project</h1>
-            <p>Create or update a project case study. Uploaded photos are automatically optimized to WebP.</p>
+            <p>Create or update a project case study. Uploaded photos are automatically optimized to WebP and published to GitHub + Vercel.</p>
           </div>
           <div class="hero-banner__actions">
             <a class="btn btn--ghost btn--sm" href="/admin/projects/">&larr; Published Projects</a>
@@ -42,11 +42,11 @@
         <section class="panel">
           <form id="project-editor">
             <div class="grid-2">
-              <div class="field"><label for="p-title">Project Title</label><input id="p-title" type="text" required /></div>
-              <div class="field"><label for="p-slug">URL Slug</label><input id="p-slug" type="text" required placeholder="e.g. thika-industrial-warehouse" /></div>
-              <div class="field"><label for="p-location">Location</label><input id="p-location" type="text" required /></div>
+              <div class="field"><label for="p-title">Project Title</label><input id="p-title" type="text" required placeholder="e.g. Commercial Warehouse, Ruiru" /></div>
+              <div class="field"><label for="p-slug">URL Slug (auto-filled from title)</label><input id="p-slug" type="text" placeholder="e.g. commercial-warehouse-ruiru" /></div>
+              <div class="field"><label for="p-location">Location</label><input id="p-location" type="text" required placeholder="e.g. Ruiru, Kiambu County" /></div>
               <div class="field">
-                <label for="p-type">Type</label>
+                <label for="p-type">Category</label>
                 <select id="p-type">
                   <option value="warehouse">Warehouse</option>
                   <option value="residential">Residential</option>
@@ -54,11 +54,13 @@
                   <option value="civil-works">Civil Works</option>
                 </select>
               </div>
-              <div class="field"><label for="p-delivery">Delivery Method</label><input id="p-delivery" type="text" required /></div>
-              <div class="field"><label for="p-scope">Short Scope Label</label><input id="p-scope" type="text" required /></div>
+              <div class="field"><label for="p-delivery">Delivery Method</label><input id="p-delivery" type="text" required placeholder="e.g. Design and build, or Prime contractor" /></div>
+              <div class="field"><label for="p-client">Client (optional)</label><input id="p-client" type="text" placeholder="e.g. ABC Logistics Ltd" /></div>
+              <div class="field"><label for="p-scope">Short Scope Label</label><input id="p-scope" type="text" required placeholder="e.g. Steel-framed warehouse and external paving" /></div>
               <div class="field"><label for="p-timeline">Timeline</label><input id="p-timeline" type="text" required placeholder="e.g. 2024 – 2025" /></div>
               <div class="field"><label for="p-startYear">Start Year</label><input id="p-startYear" type="number" required /></div>
-              <div class="field"><label for="p-value">Contract Value (optional)</label><input id="p-value" type="text" /></div>
+              <div class="field"><label for="p-endYear">End Year (optional)</label><input id="p-endYear" type="number" placeholder="Leave blank if ongoing" /></div>
+              <div class="field"><label for="p-value">Contract Value (optional)</label><input id="p-value" type="text" placeholder="e.g. KES 45 million" /></div>
               <div class="field" style="align-content: center;">
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
                   <input id="p-showValue" type="checkbox" style="width: auto;" />
@@ -66,20 +68,53 @@
                 </label>
               </div>
             </div>
-            <div class="field"><label for="p-summary">Summary</label><textarea id="p-summary" required></textarea></div>
+
+            <div class="field"><label for="p-summary">Short Summary</label><textarea id="p-summary" required placeholder="1–2 sentences shown on project cards."></textarea></div>
+
             <div class="grid-2">
               <div class="field">
-                <label for="p-photo">Lead Photo Path (auto-optimized to WebP on upload)</label>
-                <input id="p-photo" type="text" required />
+                <label for="p-photo">Lead Photo (upload or paste path)</label>
                 <input id="p-photo-upload" type="file" accept="image/*" />
-                <img id="p-photo-preview" class="thumb" src="" alt="Project preview" hidden style="margin-top: 0.5rem; max-width: 180px;" />
+                <input id="p-photo" type="text" placeholder="/assets/services/building-construction.webp" />
+                <small>Uploaded photos are automatically resized and converted to WebP.</small>
               </div>
-              <div class="field"><label for="p-order">Display Order</label><input id="p-order" type="number" value="10" /></div>
+              <div class="field">
+                <label>Lead Photo Preview</label>
+                <img id="p-photo-preview" class="thumb" src="/assets/services/building-construction.webp" alt="Project preview" style="max-width: 200px;" />
+              </div>
             </div>
-            <div class="field"><label for="p-scopeItems">Scope Items (one per line)</label><textarea id="p-scopeItems"></textarea></div>
-            <div class="field"><label for="p-body">Project Write-up (Markdown)</label><textarea id="p-body" style="min-height: 8rem;"></textarea></div>
-            <div class="row-actions">
-              <button class="btn--primary" type="submit">Save &amp; Publish Project</button>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Related Services</label>
+                <div id="p-services-checks" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;"></div>
+              </div>
+              <div class="field"><label for="p-order">Display Order (lower shows first)</label><input id="p-order" type="number" value="10" /></div>
+            </div>
+
+            <div class="field"><label for="p-scopeItems">Scope Items (one per line)</label><textarea id="p-scopeItems" placeholder="Site clearance and foundations&#10;Structural steel frame&#10;Roofing and drainage"></textarea></div>
+            <div class="field"><label for="p-body">Full Project Write-up (Markdown)</label><textarea id="p-body" style="min-height: 7rem;" placeholder="Describe the project scope, delivery approach, and outcome."></textarea></div>
+
+            <div class="panel-head" style="margin-top: 1.5rem;">
+              <div>
+                <h3>Project Gallery Photos</h3>
+                <p class="panel-sub">Optional extra photos shown on the project page.</p>
+              </div>
+              <button id="add-proj-gallery-btn" class="btn btn--sm btn--sky" type="button">+ Add Gallery Photo</button>
+            </div>
+            <div id="p-gallery-list" class="card-list"></div>
+
+            <div class="panel-head" style="margin-top: 1.5rem;">
+              <div>
+                <h3>Key Milestones</h3>
+                <p class="panel-sub">Optional timeline stages shown on the project page.</p>
+              </div>
+              <button id="add-proj-milestone-btn" class="btn btn--sm btn--sky" type="button">+ Add Milestone</button>
+            </div>
+            <div id="p-milestones-list" class="card-list"></div>
+
+            <div class="row-actions" style="margin-top: 1.75rem;">
+              <button id="save-project-btn" class="btn--primary" type="submit">Save &amp; Publish Project</button>
               <a class="btn" href="/admin/projects/">Cancel</a>
             </div>
           </form>

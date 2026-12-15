@@ -359,12 +359,97 @@ function renderProjectsListPage() {
   });
 }
 
+let projGalleryDraft = [];
+let projMilestonesDraft = [];
+let slugManuallyEdited = false;
+
+function toSlug(text) {
+  return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function renderProjGalleryDraft() {
+  const root = $('p-gallery-list');
+  if (!root) return;
+  root.innerHTML = '';
+  projGalleryDraft.forEach((g, idx) => {
+    const card = document.createElement('div');
+    card.className = 'item-card project-card';
+    card.innerHTML = `
+      <img class="thumb" data-pg-preview="${idx}" src="${escapeAttr(g.src || '/assets/services/building-construction.webp')}" alt="Gallery preview" loading="lazy" decoding="async" />
+      <div>
+        <div class="item-head">
+          <strong>Gallery Photo ${idx + 1}</strong>
+          <button type="button" class="btn--sm btn--danger" data-pg-del="${idx}">Remove</button>
+        </div>
+        <div class="field">
+          <label>Photo (upload auto-converts to WebP)</label>
+          <input type="file" accept="image/*" data-pg-upload="${idx}" />
+          <input type="text" data-pg-src="${idx}" value="${escapeAttr(g.src || '')}" placeholder="/assets/uploads/..." />
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label>Caption</label>
+          <input type="text" data-pg-cap="${idx}" value="${escapeAttr(g.caption || '')}" placeholder="Describe this stage or view" />
+        </div>
+      </div>
+    `;
+    card.querySelector(`[data-pg-src="${idx}"]`).addEventListener('input', (ev) => {
+      projGalleryDraft[idx].src = ev.target.value.trim();
+      card.querySelector(`[data-pg-preview="${idx}"]`).src = photoThumbUrl(projGalleryDraft[idx].src);
+    });
+    card.querySelector(`[data-pg-cap="${idx}"]`).addEventListener('input', (ev) => {
+      projGalleryDraft[idx].caption = ev.target.value;
+    });
+    card.querySelector(`[data-pg-upload="${idx}"]`).addEventListener('change', async (ev) => {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      try {
+        showBanner('Optimizing gallery photo to WebP...');
+        const { path, sizeKb } = await uploadFile(f);
+        projGalleryDraft[idx].src = path;
+        card.querySelector(`[data-pg-src="${idx}"]`).value = path;
+        card.querySelector(`[data-pg-preview="${idx}"]`).src = path;
+        showBanner(`Gallery photo optimized to WebP (${sizeKb} KB).`, 'ok');
+      } catch (err) { showBanner(err.message, 'err'); }
+    });
+    card.querySelector(`[data-pg-del="${idx}"]`).addEventListener('click', () => {
+      projGalleryDraft.splice(idx, 1);
+      renderProjGalleryDraft();
+    });
+    root.appendChild(card);
+  });
+}
+
+function renderProjMilestonesDraft() {
+  const root = $('p-milestones-list');
+  if (!root) return;
+  root.innerHTML = '';
+  projMilestonesDraft.forEach((m, idx) => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.innerHTML = `
+      <div class="grid-2">
+        <div class="field" style="margin-bottom: 0;"><label>Period / Stage</label><input type="text" data-pm-period="${idx}" value="${escapeAttr(m.period || '')}" placeholder="e.g. Q1 2025 or Structural phase" /></div>
+        <div class="field" style="margin-bottom: 0;"><label>Detail</label><input type="text" data-pm-detail="${idx}" value="${escapeAttr(m.detail || '')}" placeholder="What was completed" /></div>
+      </div>
+      <div class="row-actions"><button type="button" class="btn--sm btn--danger" data-pm-del="${idx}">Remove Milestone</button></div>
+    `;
+    card.querySelector(`[data-pm-period="${idx}"]`).addEventListener('input', (ev) => { projMilestonesDraft[idx].period = ev.target.value; });
+    card.querySelector(`[data-pm-detail="${idx}"]`).addEventListener('input', (ev) => { projMilestonesDraft[idx].detail = ev.target.value; });
+    card.querySelector(`[data-pm-del="${idx}"]`).addEventListener('click', () => {
+      projMilestonesDraft.splice(idx, 1);
+      renderProjMilestonesDraft();
+    });
+    root.appendChild(card);
+  });
+}
+
 function renderProjectEditorPage() {
   const form = $('project-editor');
   if (!form) return;
   const slugParam = new URLSearchParams(location.search).get('slug');
   const project = slugParam ? state.projects.find((p) => p.slug === slugParam) : null;
   const d = project ? project.data : {};
+  slugManuallyEdited = Boolean(project);
 
   if ($('editor-heading')) $('editor-heading').textContent = project ? `Edit: ${d.title}` : 'Add New Project';
   $('p-title').value = d.title || '';
@@ -372,21 +457,50 @@ function renderProjectEditorPage() {
   $('p-slug').disabled = Boolean(project);
   $('p-location').value = d.location || '';
   $('p-type').value = d.type || 'warehouse';
-  $('p-delivery').value = d.delivery || 'Design and build';
+  $('p-delivery').value = d.delivery || 'Prime contractor';
+  if ($('p-client')) $('p-client').value = d.client || '';
   $('p-scope').value = d.scope || '';
   $('p-timeline').value = d.timeline || '';
   $('p-startYear').value = d.startYear || new Date().getFullYear();
+  if ($('p-endYear')) $('p-endYear').value = d.endYear || '';
   $('p-value').value = d.value || '';
   $('p-showValue').checked = Boolean(d.showValue);
   $('p-summary').value = d.summary || '';
+  const leadPhoto = d.photo || '/assets/services/building-construction.webp';
   $('p-photo').value = d.photo || '';
-  if ($('p-photo-preview') && d.photo) {
-    $('p-photo-preview').src = photoThumbUrl(d.photo);
-    $('p-photo-preview').hidden = false;
+  if ($('p-photo-preview')) {
+    $('p-photo-preview').src = photoThumbUrl(leadPhoto);
   }
-  $('p-order').value = d.order || 10;
+  $('p-order').value = d.order ?? (state.projects.length + 1);
   $('p-scopeItems').value = Array.isArray(d.scopeItems) ? d.scopeItems.join('\n') : '';
   $('p-body').value = project ? project.body || '' : '';
+
+  const checksRoot = $('p-services-checks');
+  if (checksRoot) {
+    const selected = Array.isArray(d.services) ? d.services : ['building-construction'];
+    const allServices = (state.services?.services || []).length
+      ? state.services.services
+      : [
+          { slug: 'building-construction', title: 'Building construction' },
+          { slug: 'warehouses-industrial', title: 'Warehouses and industrial' },
+          { slug: 'fabrication', title: 'Steel and metal fabrication' },
+          { slug: 'design-and-build', title: 'Design and build' },
+          { slug: 'renovation-refurbishment', title: 'Renovation and refurbishment' },
+          { slug: 'external-works', title: 'External works' },
+          { slug: 'site-supervision', title: 'Site supervision' },
+        ];
+    checksRoot.innerHTML = allServices.map((s) => `
+      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; cursor: pointer;">
+        <input type="checkbox" name="p-service" value="${escapeAttr(s.slug)}" ${selected.includes(s.slug) ? 'checked' : ''} style="width: auto;" />
+        <span>${escapeHtml(s.title)}</span>
+      </label>
+    `).join('');
+  }
+
+  projGalleryDraft = Array.isArray(d.gallery) ? d.gallery.map((g) => ({ ...g })) : [];
+  projMilestonesDraft = Array.isArray(d.milestones) ? d.milestones.map((m) => ({ ...m })) : [];
+  renderProjGalleryDraft();
+  renderProjMilestonesDraft();
 }
 
 function renderContactPage() {
@@ -641,6 +755,19 @@ function bindPageEvents(page) {
   }
 
   if (page === 'project-editor') {
+    $('p-title')?.addEventListener('input', () => {
+      if (!slugManuallyEdited && !$('p-slug').disabled) {
+        $('p-slug').value = toSlug($('p-title').value);
+      }
+    });
+    $('p-slug')?.addEventListener('input', () => {
+      slugManuallyEdited = Boolean($('p-slug').value.trim());
+    });
+    $('p-photo')?.addEventListener('input', () => {
+      if ($('p-photo-preview')) {
+        $('p-photo-preview').src = photoThumbUrl($('p-photo').value.trim());
+      }
+    });
     $('p-photo-upload')?.addEventListener('change', async (ev) => {
       const f = ev.target.files?.[0];
       if (!f) return;
@@ -648,39 +775,61 @@ function bindPageEvents(page) {
         showBanner('Optimizing project photo to WebP and uploading...');
         const { path, sizeKb } = await uploadFile(f);
         $('p-photo').value = path;
-        if ($('p-photo-preview')) { $('p-photo-preview').src = path; $('p-photo-preview').hidden = false; }
+        if ($('p-photo-preview')) $('p-photo-preview').src = path;
         showBanner(`Optimized to WebP (${sizeKb} KB) and uploaded. Click Save & Publish Project.`, 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
     });
+    $('add-proj-gallery-btn')?.addEventListener('click', () => {
+      projGalleryDraft.push({ src: '/assets/services/building-construction.webp', caption: '' });
+      renderProjGalleryDraft();
+    });
+    $('add-proj-milestone-btn')?.addEventListener('click', () => {
+      projMilestonesDraft.push({ period: '', detail: '' });
+      renderProjMilestonesDraft();
+    });
     $('project-editor')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const slug = $('p-slug').value.trim();
+      const saveBtn = $('save-project-btn');
+      const title = $('p-title').value.trim();
+      const slug = toSlug($('p-slug').value.trim() || title);
+      if (!slug) {
+        showBanner('Please enter a project title.', 'err');
+        return;
+      }
       const existing = state.projects.find((p) => p.slug === slug);
+      const checkedServices = Array.from(document.querySelectorAll('input[name="p-service"]:checked')).map((el) => el.value);
+      const endYearRaw = $('p-endYear')?.value.trim();
       const data = {
         ...(existing?.data || {}),
-        title: $('p-title').value.trim(),
+        title,
         location: $('p-location').value.trim(),
         type: $('p-type').value,
         delivery: $('p-delivery').value.trim(),
+        client: $('p-client')?.value.trim() || undefined,
         scope: $('p-scope').value.trim(),
         timeline: $('p-timeline').value.trim(),
-        startYear: Number($('p-startYear').value),
+        startYear: Number($('p-startYear').value || new Date().getFullYear()),
+        endYear: endYearRaw ? Number(endYearRaw) : undefined,
         value: $('p-value').value.trim() || undefined,
         showValue: $('p-showValue').checked,
         summary: $('p-summary').value.trim(),
-        photo: $('p-photo').value.trim(),
+        photo: $('p-photo').value.trim() || '/assets/services/building-construction.webp',
         order: Number($('p-order').value || 10),
         scopeItems: $('p-scopeItems').value.split('\n').map((s) => s.trim()).filter(Boolean),
-        gallery: existing?.data?.gallery || [],
-        milestones: existing?.data?.milestones || [],
-        services: existing?.data?.services || ['building-construction'],
+        gallery: projGalleryDraft.filter((g) => g.src && g.src.trim()),
+        milestones: projMilestonesDraft.filter((m) => (m.period && m.period.trim()) || (m.detail && m.detail.trim())),
+        services: checkedServices.length ? checkedServices : ['building-construction'],
       };
       try {
+        if (saveBtn) saveBtn.disabled = true;
         showBanner('Saving project to GitHub...');
         await api('saveProject', { method: 'POST', body: { slug, data, body: $('p-body').value } });
-        showBanner('Project saved! Redirecting...', 'ok');
-        setTimeout(() => { location.href = '/admin/projects/'; }, 800);
-      } catch (err) { showBanner(err.message, 'err'); }
+        showBanner('Project saved to GitHub! Vercel will publish it shortly. Redirecting...', 'ok');
+        setTimeout(() => { location.href = '/admin/projects/'; }, 900);
+      } catch (err) {
+        showBanner(err.message, 'err');
+        if (saveBtn) saveBtn.disabled = false;
+      }
     });
   }
 
