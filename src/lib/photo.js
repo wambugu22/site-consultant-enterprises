@@ -1,7 +1,7 @@
 /** Returns the project photograph path in public/assets/projects, or a custom uploaded path. */
 export function photoSrc(name) {
   if (name.startsWith('/') || name.startsWith('http')) return name;
-  return `/assets/projects/${name}.jpg`;
+  return `/assets/projects/${name}-1280.webp`;
 }
 
 export function photoWebp(name) {

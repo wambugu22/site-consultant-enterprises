@@ -3,6 +3,7 @@ export const typeLabels = {
   residential: 'Residential',
   renovation: 'Renovation',
   'civil-works': 'Civil works',
+  fabrication: 'Fabrication',
 };
 
 /** Year text for cards: "2022 to 2023", or "From 2022" when there is no end year. */

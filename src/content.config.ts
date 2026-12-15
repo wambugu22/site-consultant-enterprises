@@ -6,7 +6,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     location: z.string(),
-    type: z.enum(['warehouse', 'residential', 'renovation', 'civil-works']),
+    type: z.enum(['warehouse', 'residential', 'renovation', 'civil-works', 'fabrication']),
     delivery: z.string(),
     scope: z.string(),
     summary: z.string(),

@@ -109,7 +109,7 @@
     {
       "slug": "fabrication",
       "title": "Steel and metal fabrication",
-      "type": "warehouse",
+      "type": "fabrication",
       "typeLabel": "fabrication",
       "summary": "Custom structural steelwork, roof trusses, security grilles, gates and architectural metalwork fabricated to drawing and installed on site.",
       "deliverables": [
@@ -119,8 +119,8 @@
         "Workshop fabrication, anti-rust priming and on-site welding erection"
       ],
       "image": {
-        "src": "/assets/services/warehouses-industrial.webp",
-        "alt": "Fabricated structural steel roof trusses and columns erected on a commercial warehouse site."
+        "src": "/assets/services/fabrication.webp",
+        "alt": "Steel fabricator grinding and preparing structural steel beams in a fabrication workshop."
       }
     }
   ]
