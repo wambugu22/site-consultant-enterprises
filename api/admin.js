@@ -15,6 +15,7 @@ import {
 
 async function readJson(req) {
   if (req.body && typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string') return req.body ? JSON.parse(req.body) : {};
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const raw = Buffer.concat(chunks).toString('utf8');
@@ -296,10 +297,22 @@ export default async function handler(req, res) {
     }
 
     if (action === 'uploadImage') {
-      const rawName = String(body.filename || 'photo.jpg').toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
-      const filename = `${Date.now()}-${rawName}`;
+      const cleanB64 = String(body.dataBase64 || '')
+        .replace(/^data:[^;]+;base64,/, '')
+        .replace(/\s+/g, '');
+      if (!cleanB64) {
+        return res.status(400).json({ error: 'No image data received. Please select a valid image file.' });
+      }
+      const base = String(body.filename || 'photo.webp')
+        .toLowerCase()
+        .replace(/\.[^.]+$/, '')
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '') || 'photo';
+      const ext = /\.jpe?g$/i.test(String(body.filename || '')) ? 'jpg' : 'webp';
+      const filename = `${Date.now()}-${base}.${ext}`;
       const filePath = `public/assets/uploads/${filename}`;
-      await putFile(filePath, body.dataBase64, `Admin: upload ${filename}`, undefined, true);
+      await putFile(filePath, cleanB64, `Admin: upload ${filename}`, undefined, true);
       return res.status(200).json({ ok: true, path: `/assets/uploads/${filename}` });
     }
 

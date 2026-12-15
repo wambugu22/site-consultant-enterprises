@@ -10,11 +10,11 @@ timeline: 'Completed 2026.'
 startYear: 2026
 endYear: 2026
 showValue: false
-photo: 'raimu-school-01'
+photo: 'raimu-primary-01'
 gallery:
-  - src: '/assets/projects/raimu-school-01-1280.webp'
+  - src: '/assets/projects/raimu-primary-01-1280.webp'
     caption: 'Raimu Primary School building exterior with completed plasterwork, steel doors, windows and fresh paintwork.'
-  - src: '/assets/projects/raimu-school-02.webp'
+  - src: '/assets/projects/raimu-primary-02.webp'
     caption: 'Exterior and freshly refurbished interior showing steel casement windows, wall finishes and fittings.'
 milestones:
   - period: 'Condition survey & strip-out'

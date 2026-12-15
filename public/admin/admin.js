@@ -41,18 +41,23 @@ async function api(action, opts = {}) {
     headers: opts.body ? { 'Content-Type': 'application/json' } : undefined,
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
-  const data = await res.json().catch(() => ({}));
+  const text = await res.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch { data = { error: text.slice(0, 180) }; }
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 }
 
-async function optimizeImageToWebp(file, maxDim = 1280, quality = 0.8) {
+async function optimizeImageToWebp(file, maxDim = 1280, quality = 0.78) {
+  if (!file || !file.type.startsWith('image/')) {
+    throw new Error('Please choose a valid image file (JPG, PNG, or WebP).');
+  }
   const bitmapUrl = URL.createObjectURL(file);
   try {
     const img = await new Promise((resolve, reject) => {
       const el = new Image();
       el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error('Could not decode image file.'));
+      el.onerror = () => reject(new Error('Could not decode this image. Try a standard JPG, PNG, or WebP file.'));
       el.src = bitmapUrl;
     });
     const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
@@ -61,23 +66,30 @@ async function optimizeImageToWebp(file, maxDim = 1280, quality = 0.8) {
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
-    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
 
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', quality));
-    if (!blob) throw new Error('WebP conversion failed in this browser.');
+    let mime = 'image/webp';
+    let blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', quality));
+    if (!blob || blob.type !== 'image/webp') {
+      mime = 'image/jpeg';
+      blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+    }
+    if (!blob) throw new Error('Image compression failed in this browser.');
 
-    const dataBase64 = await new Promise((resolve, reject) => {
+    const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => {
-        const s = String(reader.result || '');
-        resolve(s.includes(',') ? s.split(',')[1] : s);
-      };
-      reader.onerror = () => reject(new Error('Could not read optimized WebP image.'));
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Could not read optimized image.'));
       reader.readAsDataURL(blob);
     });
-    const webpName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+    const dataBase64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+    const ext = mime === 'image/webp' ? '.webp' : '.jpg';
+    const cleanBase = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9-]+/g, '-').replace(/^-|-$/g, '') || 'photo';
     const sizeKb = Math.max(1, Math.round(blob.size / 1024));
-    return { filename: webpName, dataBase64, sizeKb };
+    return { filename: cleanBase + ext, dataBase64, dataUrl, sizeKb };
   } finally {
     URL.revokeObjectURL(bitmapUrl);
   }
@@ -89,7 +101,7 @@ async function uploadFile(file) {
     method: 'POST',
     body: { filename: optimized.filename, dataBase64: optimized.dataBase64 },
   });
-  return { path: res.path, sizeKb: optimized.sizeKb };
+  return { path: res.path, sizeKb: optimized.sizeKb, previewUrl: optimized.dataUrl };
 }
 
 function renderSidebar(activePage) {
@@ -414,10 +426,10 @@ function renderProjGalleryDraft() {
       if (!f) return;
       try {
         showBanner('Optimizing gallery photo to WebP...');
-        const { path, sizeKb } = await uploadFile(f);
+        const { path, sizeKb, previewUrl } = await uploadFile(f);
         projGalleryDraft[idx].src = path;
         card.querySelector(`[data-pg-src="${idx}"]`).value = path;
-        card.querySelector(`[data-pg-preview="${idx}"]`).src = path;
+        card.querySelector(`[data-pg-preview="${idx}"]`).src = previewUrl;
         showBanner(`Gallery photo optimized to WebP (${sizeKb} KB).`, 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
     });
@@ -794,9 +806,9 @@ function bindPageEvents(page) {
       if (!f) return;
       try {
         showBanner('Optimizing project photo to WebP and uploading...');
-        const { path, sizeKb } = await uploadFile(f);
+        const { path, sizeKb, previewUrl } = await uploadFile(f);
         $('p-photo').value = path;
-        if ($('p-photo-preview')) $('p-photo-preview').src = path;
+        if ($('p-photo-preview')) $('p-photo-preview').src = previewUrl;
         showBanner(`Optimized to WebP (${sizeKb} KB) and uploaded. Click Save & Publish Project.`, 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
     });
@@ -883,9 +895,9 @@ function bindPageEvents(page) {
       if (!f) return;
       try {
         showBanner('Optimizing photo to WebP...');
-        const { path, sizeKb } = await uploadFile(f);
+        const { path, sizeKb, previewUrl } = await uploadFile(f);
         $('m-photo').value = path;
-        $('m-photo-preview').src = path;
+        $('m-photo-preview').src = previewUrl;
         showBanner(`Optimized to WebP (${sizeKb} KB). Click Save to publish.`, 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
     });
@@ -931,9 +943,9 @@ function bindPageEvents(page) {
       if (!f) return;
       try {
         showBanner('Optimizing plant photo to WebP...');
-        const { path, sizeKb } = await uploadFile(f);
+        const { path, sizeKb, previewUrl } = await uploadFile(f);
         $('g-src').value = path;
-        $('g-preview').src = path;
+        $('g-preview').src = previewUrl;
         showBanner(`Optimized to WebP (${sizeKb} KB). Click Save to publish.`, 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
     });
@@ -977,9 +989,9 @@ function bindPageEvents(page) {
       if (!f) return;
       try {
         showBanner('Optimizing service photo to WebP...');
-        const { path, sizeKb } = await uploadFile(f);
+        const { path, sizeKb, previewUrl } = await uploadFile(f);
         $('sv-img').value = path;
-        $('sv-preview').src = path;
+        $('sv-preview').src = previewUrl;
         showBanner(`Optimized to WebP (${sizeKb} KB). Click Save to publish.`, 'ok');
       } catch (err) { showBanner(err.message, 'err'); }
     });
